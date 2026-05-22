@@ -757,8 +757,36 @@ const news = [
   .about {
     padding: clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
     background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Blob jaune flou en haut à droite */
+  .about::before {
+    content: '';
+    position: absolute;
+    top: 10%; right: -100px;
+    width: 340px; height: 340px;
+    background: rgba(255, 207, 6, 0.2);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Pattern de points discret en bas à gauche */
+  .about::after {
+    content: '';
+    position: absolute;
+    bottom: 8%; left: 1.5rem;
+    width: 140px; height: 140px;
+    background-image: radial-gradient(circle, rgba(55, 92, 15, 0.22) 1.6px, transparent 1.7px);
+    background-size: 16px 16px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
   }
   .about__inner {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     gap: clamp(2.5rem, 6vw, 5rem);
@@ -786,8 +814,34 @@ const news = [
      ========================================= */
   .services {
     padding: clamp(3rem, 7vw, 5rem) 0 clamp(5rem, 10vw, 8rem);
-    background: #fff;
+    background: var(--color-bg-alt);
+    position: relative;
+    overflow: hidden;
   }
+  /* Numéro géant en filigrane vert (façon block__num--right des pages services) */
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 6%; left: -80px;
+    width: 280px; height: 280px;
+    background: rgba(55, 92, 15, 0.12);
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .services::after {
+    content: '';
+    position: absolute;
+    bottom: 12%; right: -60px;
+    width: 240px; height: 240px;
+    background: rgba(255, 207, 6, 0.18);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .services .container { position: relative; z-index: 1; }
   .service {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -920,7 +974,33 @@ const news = [
   .formations {
     padding: clamp(5rem, 10vw, 8rem) 0;
     background: #fff;
+    position: relative;
+    overflow: hidden;
   }
+  .formations::before {
+    content: '';
+    position: absolute;
+    top: 8%; right: -90px;
+    width: 320px; height: 320px;
+    background: rgba(255, 207, 6, 0.18);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .formations::after {
+    content: '';
+    position: absolute;
+    bottom: 5%; left: 2rem;
+    width: 140px; height: 140px;
+    background-image: radial-gradient(circle, rgba(55, 92, 15, 0.22) 1.6px, transparent 1.7px);
+    background-size: 16px 16px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+    transform: rotate(45deg);
+  }
+  .formations .container { position: relative; z-index: 1; }
   .formations__card {
     background: linear-gradient(160deg, var(--color-green) 0%, #2a4708 100%);
     color: #fff;
