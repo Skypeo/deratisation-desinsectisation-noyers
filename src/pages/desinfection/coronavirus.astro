@@ -1,0 +1,772 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../../data/navigation';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgLieux from '../../assets/coronavirus/IMG_20200326_094702_SAS_BONNY_d_sinfection_usine_Auxerre___Copie-494cb2ff-2880w.jpg';
+import imgTechniques from '../../assets/coronavirus/IMG_20200506_144425_SAS_BONNY_traitement_contre_le_COVID_19-ef10c000-2880w.jpg';
+---
+
+<Layout
+  title="Désinfection Coronavirus (Covid-19) à Auxerre — SAS Bonny Thomas"
+  description="SAS Bonny Thomas — Désinfection Coronavirus (Covid-19) à Noyers (Yonne 89) : lieux publics, entreprises, logements. Nébulisation et injection d'ozone, biocides homologués."
+>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <svg class="hero__pattern" aria-hidden="true">
+      <defs>
+        <pattern id="heroDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1" fill="rgba(255,255,255,0.18)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#heroDots)"/>
+    </svg>
+
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <span class="hero__deco hero__deco--1" aria-hidden="true"></span>
+    <span class="hero__deco hero__deco--2" aria-hidden="true"></span>
+
+    <div class="hero__stamp" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <path id="stampPath" d="M 110,110 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"/>
+        </defs>
+        <g class="hero__stamp-rotate">
+          <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,207,6,0.55)" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,207,6,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
+          <text font-family="Open Sans, sans-serif" font-size="13.5" font-weight="700" fill="var(--color-yellow)" letter-spacing="6">
+            <textPath href="#stampPath" startOffset="0">
+              COVID-19 • BIOCIDES HOMOLOGUÉS • OZONE •
+            </textPath>
+          </text>
+        </g>
+        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,207,6,0.7)" stroke-width="2"/>
+        <g transform="translate(110 110)">
+          <text text-anchor="middle" y="-14" font-family="Merriweather, serif" font-weight="900" font-size="22" fill="var(--color-yellow)" letter-spacing="3">SAS</text>
+          <text text-anchor="middle" y="10" font-family="Merriweather, serif" font-weight="900" font-size="18" fill="rgba(255,255,255,0.95)" letter-spacing="1.5">BONNY</text>
+          <line x1="-26" y1="18" x2="26" y2="18" stroke="var(--color-yellow)" stroke-width="1.5"/>
+          <text text-anchor="middle" y="34" font-family="Open Sans, sans-serif" font-weight="700" font-size="10" fill="rgba(255,255,255,0.78)" letter-spacing="2.5">YONNE · 89</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container hero__content">
+      <nav class="crumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/desinfection">Désinfection</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Coronavirus</span>
+      </nav>
+
+      <span class="hero__chip">
+        <span class="hero__chip-dot" aria-hidden="true"></span>
+        Covid-19 · Préventif &amp; curatif
+      </span>
+
+      <h1 class="hero__title">
+        Effectuez une
+        <span class="hero__hl">
+          désinfection Coronavirus
+          <svg class="hero__hl-stroke" viewBox="0 0 420 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 80 4, 220 4, 418 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        de vos espaces à Auxerre
+      </h1>
+      <p class="hero__sub">
+        Lieux publics, entreprises, logements — nébulisation et injection d'ozone, biocides homologués, dans le respect de l'environnement et la protection des personnes.
+      </p>
+      <div class="hero__actions">
+        <a href={`tel:${contact.phoneRaw}`} class="btn btn--yellow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Je contacte SAS Bonny
+        </a>
+        <a href={`mailto:${contact.email}`} class="btn btn--ghost-light">Devis gratuit</a>
+      </div>
+
+      <ul class="hero__stats" aria-label="Garanties">
+        <li>
+          <span class="hero__stat-num">+52%</span>
+          <span class="hero__stat-lab">Ozone vs chlore</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">24/7</span>
+          <span class="hero__stat-lab">Intervention</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">100%</span>
+          <span class="hero__stat-lab">Biocides homologués</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro">
+    <svg class="intro__dots intro__dots--tl" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsTL" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-green)" opacity="0.18"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsTL)"/>
+    </svg>
+    <svg class="intro__dots intro__dots--br" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsBR" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-yellow)" opacity="0.55"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsBR)"/>
+    </svg>
+
+    <div class="container intro__inner">
+      <span class="intro__deco" aria-hidden="true">
+        <svg width="60" height="14" viewBox="0 0 60 14" fill="none">
+          <path d="M2 8 C 12 3, 28 3, 58 7" stroke="var(--color-yellow)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h2 class="intro__kicker">Je contacte SAS Bonny</h2>
+      <p class="intro__lead">
+        Notre entreprise de désinfection assure la <strong>désinfection Coronavirus des lieux publics</strong>, la désinfection coronavirus pour les <strong>entreprises</strong> (désinfection de locaux, désinfection de locaux professionnels, désinfection de matériels professionnels, désinfection de locaux commerciaux, désinfection hôtels, désinfection restaurants, désinfection de bureaux, désinfection de salles de sport, désinfection salles de réunion, désinfection de sanitaires, désinfection entrepôts), ainsi que la <strong>désinfection dans les logements</strong>.
+      </p>
+      <p class="intro__lead">
+        SAS Bonny utilise des <strong>biocides homologués</strong> pour effectuer la désinfection dans le respect de l'environnement et la protection des personnes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== BLOC 01 — LIEUX D'INTERVENTION ===================== -->
+  <section class="block">
+    <span class="block__num" aria-hidden="true">01</span>
+    <span class="block__blob block__blob--y" aria-hidden="true"></span>
+    <div class="container block__inner">
+      <div class="block__media">
+        <span class="block__corner block__corner--tl" aria-hidden="true"></span>
+        <span class="block__corner block__corner--br" aria-hidden="true"></span>
+        <Image src={imgLieux} alt="Désinfection d'une usine à Auxerre par SAS Bonny" class="block__img" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="block__text">
+        <span class="block__eyebrow">Lieux d'intervention</span>
+        <h2 class="block__title">La désinfection Coronavirus</h2>
+        <p>
+          Notre entreprise intervient dans les <strong>lieux avec lesquels une personne contaminée peut avoir été en contact</strong> comme des maisons ou locaux professionnels.
+        </p>
+        <p>
+          La désinfection Coronavirus d'un <strong>logement</strong> (appartement, maison) ou d'une <strong>chambre d'hôtel</strong> à la suite d'une contamination Coronavirus d'un proche, d'un client ou d'un visiteur.
+        </p>
+        <p>
+          La désinfection Coronavirus de vos <strong>locaux</strong> suite ou en prévention d'une contamination Coronavirus : bureau, guichet, administration, commerce, magasin, restaurant, boulangerie.
+        </p>
+        <p>
+          La désinfection dans les <strong>entreprises</strong> et les locaux où se croisent et se côtoient les hommes et femmes indispensables à la continuité de votre activité professionnelle et à la survie de votre entreprise, mais susceptibles d'être potentiellement contaminés par le Coronavirus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BADGES ===================== -->
+  <section class="badges">
+    <svg class="badges__pattern" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><pattern id="badgeDots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="var(--color-green)" opacity="0.12"/></pattern></defs>
+      <rect width="120" height="120" fill="url(#badgeDots)"/>
+    </svg>
+    <span class="badges__deco-line" aria-hidden="true"></span>
+    <span class="badges__deco-dot" aria-hidden="true"></span>
+
+    <div class="container">
+      <h2 class="badges__title">
+        Nos
+        <span class="badges__hl">engagements
+          <svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 60 4, 140 4, 258 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h2>
+      <ul class="badges__list">
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-devis-paper" d="M18 10h20l10 10v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+              <polyline class="i-devis-corner" points="38 10 38 20 48 20"/>
+              <line class="i-devis-l1" x1="22" y1="32" x2="40" y2="32"/>
+              <line class="i-devis-l2" x1="22" y1="40" x2="40" y2="40"/>
+              <circle class="i-devis-plus" cx="44" cy="48" r="8" fill="var(--color-yellow)" stroke="none"/>
+              <line class="i-devis-plus-h" x1="40" y1="48" x2="48" y2="48" stroke="var(--color-green)"/>
+              <line class="i-devis-plus-v" x1="44" y1="44" x2="44" y2="52" stroke="var(--color-green)"/>
+            </svg>
+          </div>
+          <span class="badge__label">Devis gratuit</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="32" cy="34" r="18"/>
+              <line x1="32" y1="18" x2="32" y2="21"/>
+              <line x1="32" y1="47" x2="32" y2="50"/>
+              <line x1="14" y1="34" x2="17" y2="34"/>
+              <line x1="47" y1="34" x2="50" y2="34"/>
+              <g class="i-clock-hands">
+                <line class="i-hand i-hand--h" x1="32" y1="34" x2="32" y2="25"/>
+                <line class="i-hand i-hand--m" x1="32" y1="34" x2="40" y2="34"/>
+              </g>
+              <circle cx="32" cy="34" r="1.6" fill="currentColor" stroke="none"/>
+              <g class="i-orbit">
+                <g class="i-sun-mini" stroke-width="2.2">
+                  <circle cx="32" cy="10" r="4" fill="var(--color-yellow)" stroke="none"/>
+                  <line x1="32" y1="2" x2="32" y2="4" stroke="var(--color-yellow)"/>
+                  <line x1="40" y1="10" x2="42" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="24" y1="10" x2="22" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="26.5" y1="4.5" x2="25" y2="3" stroke="var(--color-yellow)"/>
+                  <line x1="37.5" y1="4.5" x2="39" y2="3" stroke="var(--color-yellow)"/>
+                </g>
+                <path class="i-moon-mini" d="M32 50a5 5 0 1 0 5 5 4 4 0 0 1-5-5z" fill="rgba(55,92,15,0.25)" stroke="var(--color-green)" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="badge__label">24h/24 et 7j/7</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-mouse-body" d="M 4 40 C 6 32, 14 26, 22 26 C 32 26, 56 28, 56 40 C 56 48, 48 50, 40 50 L 18 50 C 10 50, 2 46, 4 40 Z" fill="rgba(55,92,15,0.1)"/>
+              <circle class="i-mouse-ear" cx="22" cy="20" r="6.5" fill="rgba(55,92,15,0.18)"/>
+              <circle cx="22" cy="20" r="2.8" fill="rgba(55,92,15,0.42)" stroke="none"/>
+              <circle class="i-mouse-eye" cx="14" cy="34" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="5.5" cy="40" r="1.8" fill="currentColor" stroke="none"/>
+              <line class="i-mouse-whisker" x1="6" y1="42" x2="-1" y2="44"/>
+              <line class="i-mouse-whisker" x1="7" y1="44" x2="0" y2="48"/>
+              <path class="i-mouse-tail" d="M 56 44 C 64 44, 64 30, 56 28"/>
+              <path class="i-mouse-heart" d="M 46 8 c 0-2.2 1.8-4 4-4 s 4 1.8 4 4 c 0 2.4-3 5.2-4 6.2 c -1-1-4-3.8-4-6.2 z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Bien-être animal</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="i-leaf">
+                <path d="M 56 6
+                         C 30 6, 8 26, 8 46
+                         C 8 54, 14 58, 22 58
+                         C 44 58, 58 38, 56 14
+                         C 56 10, 56 8, 56 6 Z"
+                      fill="rgba(55,92,15,0.14)"/>
+                <path class="i-leaf-stem" d="M 8 58 L 4 62"/>
+                <path class="i-leaf-vein" d="M 54 8 C 40 18, 26 32, 12 54"/>
+                <path class="i-leaf-vein-s" d="M 46 18 L 50 12"/>
+                <path class="i-leaf-vein-s" d="M 36 28 L 46 24"/>
+                <path class="i-leaf-vein-s" d="M 26 38 L 42 36"/>
+                <path class="i-leaf-vein-s" d="M 18 48 L 32 46"/>
+              </g>
+              <path class="i-drop" d="M 14 14 C 14 11, 17 8, 17 8 C 17 8, 20 11, 20 14 A 3 3 0 0 1 14 14 Z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Agréé Certibiocide<br/>traitements raisonnés</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== BLOC 02 — TECHNIQUES ===================== -->
+  <section class="block block--alt">
+    <span class="block__num block__num--right" aria-hidden="true">02</span>
+    <span class="block__blob block__blob--g" aria-hidden="true"></span>
+    <div class="container block__inner block__inner--reverse">
+      <div class="block__media">
+        <span class="block__corner block__corner--tr" aria-hidden="true"></span>
+        <span class="block__corner block__corner--bl" aria-hidden="true"></span>
+        <Image src={imgTechniques} alt="Traitement contre le COVID-19 par SAS Bonny" class="block__img" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="block__text">
+        <span class="block__eyebrow">Nos 2 techniques</span>
+        <h2 class="block__title">Les techniques de désinfection Coronavirus</h2>
+        <p>
+          Suite à l'épidémie de Covid-19 en France, l'entreprise SAS Bonny vous propose des prestations de désinfection des locaux pour lutter au mieux contre cette pandémie.
+        </p>
+        <p>
+          <strong>Deux solutions vous sont proposées en préventif ou en curatif</strong> :
+        </p>
+
+        <ul class="methods">
+          <li>
+            <span class="methods__badge methods__badge--y" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12c5-7 13-7 18 0"/>
+                <path d="M3 17c5-7 13-7 18 0"/>
+                <circle cx="6" cy="8" r="1.2" fill="currentColor"/>
+                <circle cx="14" cy="6" r="1.2" fill="currentColor"/>
+                <circle cx="18" cy="9" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Nébulisation</h3>
+              <p>Injection d'un <strong>brouillard léger désinfectant</strong> (virucide, bactéricide, fongicide et antiseptique) dans les endroits à traiter.</p>
+            </div>
+          </li>
+          <li>
+            <span class="methods__badge methods__badge--g" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Injection d'ozone</h3>
+              <p>Procédé <strong>totalement naturel</strong> dont l'action est <strong>52 % plus puissante que le chlore</strong>.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p>
+          N'hésitez pas à nous contacter pour plus d'informations. SAS Bonny se tient à votre disposition <strong>24h/24 et 7j/7</strong> pour vous apporter son expertise.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AUTRES SOUS-PAGES ===================== -->
+  <section class="related">
+    <div class="container">
+      <header class="related__head">
+        <span class="related__eyebrow">Voir aussi</span>
+        <h2 class="related__title">Nos autres prestations en <span class="related__hl">désinfection</span></h2>
+      </header>
+      <ul class="related__list">
+        <li><a href="/desinfection/maisons-et-locaux">Maisons &amp; locaux</a></li>
+        <li><a href="/desinfection">Toute la désinfection</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <FinalCTA
+    eyebrow="Suspicion de contamination ?"
+    title="Une désinfection *Covid-19* rapide, en préventif ou en curatif."
+    subtitle="Logements, hôtels, bureaux, commerces, restaurants… Nébulisation ou ozone, biocides homologués. Diagnostic offert dans toute l'Yonne."
+  />
+</Layout>
+
+<style>
+  /* ===== Boutons partagés ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.55rem; padding: 0.95rem 1.6rem;
+    font-family: var(--font-sans); font-weight: 700;
+    font-size: 0.92rem; letter-spacing: 0.01em;
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer; text-align: center; line-height: 1.25;
+  }
+  @media (max-width: 700px) {
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.88rem; }
+    .hero__actions .btn { width: 100%; }
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--yellow {
+    background: var(--color-yellow); color: var(--color-green);
+    box-shadow: 0 8px 20px -5px rgba(255, 207, 6, 0.5);
+  }
+  .btn--yellow:hover { background: #f5c200; box-shadow: 0 12px 28px -5px rgba(255, 207, 6, 0.65); }
+  .btn--ghost-light {
+    background: rgba(255, 255, 255, 0.08); color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .btn--ghost-light:hover { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; margin: 1rem;
+    border-radius: var(--r-xl);
+    min-height: clamp(460px, 62vh, 600px);
+    display: flex; align-items: center;
+    overflow: hidden; color: #fff;
+    box-shadow: var(--shadow-lg);
+    background:
+      radial-gradient(circle at 85% 18%, rgba(255, 207, 6, 0.22), transparent 50%),
+      radial-gradient(circle at 12% 92%, rgba(255, 255, 255, 0.06), transparent 45%),
+      linear-gradient(135deg, #1f3506 0%, var(--color-green) 50%, #4a7515 100%);
+  }
+  .hero__pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; z-index: 1; pointer-events: none; }
+  .hero__grid {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image: repeating-linear-gradient(60deg, transparent 0, transparent 80px, rgba(255,255,255,0.045) 80px, rgba(255,255,255,0.045) 81px);
+    mask-image: linear-gradient(135deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+  .hero__blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none; }
+  .hero__blob--1 { width: 360px; height: 360px; background: rgba(255, 207, 6, 0.28); top: -110px; right: 14%; animation: blobFloat 14s ease-in-out infinite alternate; }
+  .hero__blob--2 { width: 260px; height: 260px; background: rgba(255, 255, 255, 0.08); bottom: -80px; left: 18%; animation: blobFloat 18s ease-in-out infinite alternate-reverse; }
+  .hero__blob--3 { width: 200px; height: 200px; background: rgba(74, 117, 21, 0.6); top: 40%; left: -60px; animation: blobFloat 22s ease-in-out infinite alternate; }
+  @keyframes blobFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px,-30px) scale(1.1); } }
+
+  .hero__deco { position: absolute; background: var(--color-yellow); border-radius: 2px; z-index: 1; opacity: 0.7; }
+  .hero__deco--1 { width: 80px; height: 4px; top: 22%; left: 4%; transform: rotate(-12deg); animation: decoSlide 7s ease-in-out infinite alternate; }
+  .hero__deco--2 { width: 50px; height: 4px; bottom: 18%; right: 36%; transform: rotate(20deg); opacity: 0.5; animation: decoSlide 9s ease-in-out infinite alternate-reverse; }
+  @keyframes decoSlide { 0% { transform: rotate(-12deg) translateX(0); } 100% { transform: rotate(-12deg) translateX(20px); } }
+
+  .hero__content { position: relative; z-index: 3; max-width: 820px; padding-top: 3rem; padding-bottom: 3.5rem; }
+
+  .crumb {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem; font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .crumb a { color: rgba(255, 255, 255, 0.75); transition: color 0.2s ease; }
+  .crumb a:hover { color: var(--color-yellow); }
+  .crumb span[aria-hidden] { color: rgba(255, 207, 6, 0.8); }
+  .crumb [aria-current="page"] { color: #fff; }
+
+  .hero__chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 1rem; border-radius: var(--r-pill);
+    background: rgba(255, 207, 6, 0.18);
+    border: 1px solid rgba(255, 207, 6, 0.4);
+    color: var(--color-yellow);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .hero__chip-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-yellow);
+    box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.6);
+    animation: chipPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes chipPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7); }
+    50%      { box-shadow: 0 0 0 6px rgba(255, 207, 6, 0); }
+  }
+  .hero__title {
+    font-family: var(--font-serif); font-weight: 900; color: #fff;
+    font-size: clamp(1.55rem, 2.8vw, 2.4rem);
+    line-height: 1.15; letter-spacing: -0.015em;
+    margin-top: 1.5rem; max-width: 30ch;
+  }
+  .hero__hl { position: relative; display: inline-block; color: var(--color-yellow); white-space: nowrap; font-style: italic; }
+  .hero__hl-stroke { position: absolute; left: 0; right: 0; bottom: -0.15em; width: 100%; height: 0.35em; overflow: visible; }
+  .hero__hl-stroke path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: heroUnderline 1.8s ease-out 0.4s forwards; }
+  @keyframes heroUnderline { to { stroke-dashoffset: 0; } }
+  .hero__sub { margin-top: 1.25rem; font-size: clamp(1rem, 1.3vw, 1.1rem); color: rgba(255, 255, 255, 0.82); max-width: 60ch; line-height: 1.6; }
+  .hero__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hero__stats {
+    margin: 3rem 0 0; padding: 0; list-style: none;
+    display: flex; gap: clamp(1.5rem, 4vw, 3rem);
+    padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.18); max-width: 560px;
+  }
+  .hero__stats li { display: flex; flex-direction: column; }
+  .hero__stat-num { font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--color-yellow); line-height: 1; }
+  .hero__stat-lab { margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600; color: rgba(255, 255, 255, 0.7); letter-spacing: 0.04em; }
+
+  .hero__stamp {
+    position: absolute; right: clamp(-30px, 2vw, 30px); top: 50%;
+    transform: translateY(-50%);
+    width: clamp(200px, 22vw, 300px); height: clamp(200px, 22vw, 300px);
+    z-index: 2; pointer-events: none;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
+  }
+  .hero__stamp svg { width: 100%; height: 100%; }
+  .hero__stamp-rotate { transform-origin: 110px 110px; animation: stampSpin 30s linear infinite; }
+  @keyframes stampSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  @media (max-width: 1100px) {
+    .hero__stamp { opacity: 0.2; right: -140px; width: clamp(220px, 28vw, 320px); height: clamp(220px, 28vw, 320px); }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: clamp(460px, 80vh, 600px); }
+    .hero__stamp { display: none; }
+    .hero__title { font-size: clamp(1.5rem, 6.2vw, 2rem); max-width: 24ch; }
+    .hero__sub { font-size: 0.95rem; }
+    .hero__stats { gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; }
+    .hero__stat-num { font-size: 1.3rem; }
+    .hero__stat-lab { font-size: 0.7rem; }
+  }
+
+  /* ===== INTRO ===== */
+  .intro { position: relative; padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem); background: #fff; overflow: hidden; }
+  .intro__dots { position: absolute; width: 120px; height: 120px; pointer-events: none; }
+  .intro__dots--tl { top: 1.5rem; left: 1.5rem; }
+  .intro__dots--br { bottom: 1.5rem; right: 1.5rem; transform: rotate(45deg); }
+  .intro__inner { max-width: 920px; margin: 0 auto; position: relative; }
+  .intro__deco { display: flex; justify-content: center; margin-bottom: 1.25rem; }
+  .intro__kicker {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    line-height: 1.25;
+    color: var(--color-green);
+    text-align: center;
+    margin: 0 0 1.5rem;
+    font-weight: 800;
+  }
+  .intro__lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--color-text);
+    text-align: center;
+    margin: 0 auto 1.25rem;
+    max-width: 780px;
+  }
+  .intro__lead strong { color: var(--color-green); font-weight: 700; }
+
+  /* ===== BLOCS ===== */
+  .block { position: relative; padding: clamp(3rem, 6vw, 5rem) 0; background: #fff; overflow: hidden; }
+  .block--alt { background: var(--color-bg-alt); }
+
+  .block__num {
+    position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(-0.5rem, 0vw, 0.5rem);
+    font-family: var(--font-serif); font-weight: 900;
+    font-size: clamp(8rem, 16vw, 14rem); line-height: 0.8;
+    color: var(--color-yellow); opacity: 0.13;
+    letter-spacing: -0.05em; pointer-events: none; z-index: 0; user-select: none;
+  }
+  .block__num--right { left: auto; right: clamp(-0.5rem, 0vw, 0.5rem); color: var(--color-green); opacity: 0.09; }
+
+  .block__blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; }
+  .block__blob--y { width: 280px; height: 280px; background: rgba(255, 207, 6, 0.22); top: 30%; right: -80px; }
+  .block__blob--g { width: 240px; height: 240px; background: rgba(55, 92, 15, 0.15); bottom: -60px; left: 10%; }
+
+  .block__corner { position: absolute; width: 32px; height: 32px; z-index: 2; pointer-events: none; }
+  .block__corner--tl { top: -8px; left: -8px; border-top: 3px solid var(--color-yellow); border-left: 3px solid var(--color-yellow); border-top-left-radius: calc(var(--r-lg) + 8px); }
+  .block__corner--br { bottom: -8px; right: -8px; border-bottom: 3px solid var(--color-yellow); border-right: 3px solid var(--color-yellow); border-bottom-right-radius: calc(var(--r-lg) + 8px); }
+  .block__corner--tr { top: -8px; right: -8px; border-top: 3px solid var(--color-yellow); border-right: 3px solid var(--color-yellow); border-top-right-radius: calc(var(--r-lg) + 8px); }
+  .block__corner--bl { bottom: -8px; left: -8px; border-bottom: 3px solid var(--color-yellow); border-left: 3px solid var(--color-yellow); border-bottom-left-radius: calc(var(--r-lg) + 8px); }
+
+  .block__inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+  }
+  .block__inner--reverse .block__media { order: 2; }
+
+  .block__media {
+    aspect-ratio: 4 / 3; overflow: hidden;
+    border-radius: var(--r-xl); background: var(--color-green);
+    box-shadow: var(--shadow-md); position: relative;
+  }
+  .block__media::after {
+    content: ''; position: absolute; inset: 0;
+    border-radius: var(--r-xl);
+    box-shadow: inset 0 0 0 6px rgba(255, 207, 6, 0.4);
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .block__media:hover::after { opacity: 1; }
+  .block__img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--r-xl);
+    transition: transform 0.7s ease;
+  }
+  .block__media:hover .block__img { transform: scale(1.04); }
+
+  .block__text { display: flex; flex-direction: column; gap: 1rem; }
+  .block__eyebrow {
+    align-self: flex-start;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.22);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .block__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.18; color: var(--color-ink);
+    margin: 0.25rem 0 0.5rem;
+  }
+  .block__text p { font-size: 1rem; line-height: 1.75; color: var(--color-text); margin: 0; }
+  .block__text p strong { color: var(--color-green); font-weight: 700; }
+
+  /* ===== METHODS (2 cartes nébulisation/ozone) ===== */
+  .methods {
+    list-style: none; padding: 0; margin: 0.25rem 0;
+    display: flex; flex-direction: column; gap: 0.85rem;
+  }
+  .methods li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.15rem;
+    background: #fff;
+    border: 1px solid rgba(55, 92, 15, 0.18);
+    border-left: 4px solid var(--color-green);
+    border-radius: var(--r-md);
+    box-shadow: 0 6px 18px -12px rgba(31, 53, 6, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .methods li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px rgba(31, 53, 6, 0.28);
+  }
+  .methods__badge {
+    flex-shrink: 0;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .methods__badge svg { width: 22px; height: 22px; }
+  .methods__badge--y { background: var(--color-yellow); color: var(--color-green); }
+  .methods__badge--g { background: rgba(55, 92, 15, 0.12); color: var(--color-green); }
+  .methods li h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem; font-weight: 800;
+    color: var(--color-green);
+  }
+  .methods li p {
+    margin: 0 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.55 !important;
+    color: var(--color-text) !important;
+  }
+
+  @media (max-width: 900px) {
+    .block__inner { grid-template-columns: 1fr; }
+    .block__inner--reverse .block__media { order: 0; }
+  }
+
+  /* ===== BADGES ===== */
+  .badges { padding: clamp(4rem, 8vw, 6.5rem) 0; background: #fff; position: relative; overflow: hidden; }
+  .badges__pattern { position: absolute; top: 1rem; right: 1rem; width: 160px; height: 160px; opacity: 0.6; pointer-events: none; }
+  .badges__deco-line { position: absolute; bottom: 18%; left: 6%; width: 70px; height: 4px; border-radius: 2px; background: var(--color-yellow); transform: rotate(-15deg); opacity: 0.7; pointer-events: none; }
+  .badges__deco-dot { position: absolute; bottom: 12%; left: 12%; width: 12px; height: 12px; border-radius: 50%; background: var(--color-green); opacity: 0.18; pointer-events: none; }
+  .badges__title {
+    font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink); text-align: center;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem); position: relative;
+  }
+  .badges__hl { position: relative; display: inline-block; color: var(--color-green); font-style: italic; }
+  .badges__hl svg { position: absolute; left: 0; right: 0; bottom: -0.18em; width: 100%; height: 0.36em; overflow: visible; }
+  .badges__hl svg path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: badgesUnderline 1.8s ease-out 0.2s forwards; }
+  @keyframes badgesUnderline { to { stroke-dashoffset: 0; } }
+  .badges__list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 0; margin: 0; }
+  .badge {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.25rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-bg-alt);
+    border-radius: var(--r-lg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .badge::before {
+    content: ''; position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-yellow), transparent);
+    transition: transform 0.4s ease;
+  }
+  .badge:hover { transform: translateY(-6px); background: #fff; box-shadow: var(--shadow-md); }
+  .badge:hover::before { transform: translateX(-50%) scaleX(1); }
+  .badge__icon { width: 96px; height: 96px; color: var(--color-green); display: inline-flex; align-items: center; justify-content: center; }
+  .badge__icon svg { width: 100%; height: 100%; overflow: visible; }
+  .badge__label { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--color-ink); text-align: center; line-height: 1.35; }
+  @media (max-width: 900px) { .badges__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .badges__list { grid-template-columns: 1fr; } }
+
+  /* Animations icônes */
+  .i-devis-l1 { stroke-dasharray: 18; stroke-dashoffset: 18; animation: devisDraw 3.4s ease-in-out infinite; }
+  .i-devis-l2 { stroke-dasharray: 18; stroke-dashoffset: 18; animation: devisDraw 3.4s ease-in-out infinite 0.4s; }
+  .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v { transform-origin: 44px 48px; animation: devisPlus 2.4s ease-in-out infinite; }
+  .badge:hover .i-devis-plus, .badge:hover .i-devis-plus-h, .badge:hover .i-devis-plus-v { animation-duration: 1.2s; }
+  @keyframes devisDraw { 0%, 20% { stroke-dashoffset: 18; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+  @keyframes devisPlus { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  .i-clock-hands { transform-origin: 32px 34px; animation: clockSpin 6s linear infinite; }
+  .i-orbit { transform-origin: 32px 32px; animation: orbitSpin 8s linear infinite; }
+  .i-sun-mini { transform-origin: 32px 10px; animation: tinySpin 4s linear infinite; }
+  @keyframes clockSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes tinySpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+  .i-mouse-ear { transform-origin: 24px 20px; animation: mouseEar 2.6s ease-in-out infinite; }
+  .i-mouse-eye { transform-origin: 14px 34px; animation: mouseBlink 4s ease-in-out infinite; }
+  .i-mouse-tail { stroke-dasharray: 36; stroke-dashoffset: 0; transform-origin: 56px 44px; animation: mouseTail 2.4s ease-in-out infinite; }
+  .i-mouse-whisker { transform-origin: 6px 43px; animation: mouseWhisker 1.8s ease-in-out infinite; }
+  .i-mouse-heart { transform-origin: 50px 10px; animation: heartBeat 1.2s ease-in-out infinite; }
+  @keyframes mouseEar { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.15) rotate(-6deg); } 60% { transform: scale(1.05) rotate(4deg); } }
+  @keyframes mouseBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.15); } }
+  @keyframes mouseTail { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-1px); } }
+  @keyframes mouseWhisker { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+  @keyframes heartBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.2); } 50% { transform: scale(0.95); } 75% { transform: scale(1.15); } }
+
+  .i-leaf { transform-origin: 30px 56px; animation: leafSway 4s ease-in-out infinite; }
+  .i-leaf-vein { stroke-dasharray: 90; stroke-dashoffset: 90; animation: leafVein 4.2s ease-in-out infinite; }
+  .i-leaf-vein-s { stroke-dasharray: 22; stroke-dashoffset: 22; animation: leafVeinSmall 4.2s ease-in-out infinite; }
+  .i-leaf-vein-s:nth-of-type(2) { animation-delay: 0.25s; }
+  .i-leaf-vein-s:nth-of-type(3) { animation-delay: 0.5s; }
+  .i-leaf-vein-s:nth-of-type(4) { animation-delay: 0.75s; }
+  .i-drop { transform-origin: 17px 8px; animation: dropFall 3s ease-in infinite; }
+  @keyframes leafSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  @keyframes leafVein { 0%, 20% { stroke-dashoffset: 80; } 55%, 100% { stroke-dashoffset: 0; } }
+  @keyframes leafVeinSmall { 0%, 30% { stroke-dashoffset: 18; } 60%, 100% { stroke-dashoffset: 0; } }
+  @keyframes dropFall {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    55% { transform: translateY(16px) scale(0.95); opacity: 1; }
+    72% { transform: translateY(22px) scale(1.3, 0.5); opacity: 0.3; }
+    73%, 92% { transform: translateY(0) scale(0); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .i-devis-l1, .i-devis-l2, .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v,
+    .i-clock-hands, .i-orbit, .i-sun-mini,
+    .i-mouse-ear, .i-mouse-eye, .i-mouse-tail, .i-mouse-whisker, .i-mouse-heart,
+    .i-leaf, .i-leaf-vein, .i-leaf-vein-s, .i-drop,
+    .hero__blob, .hero__chip-dot, .hero__deco, .hero__stamp-rotate, .hero__hl-stroke path,
+    .badges__hl svg path {
+      animation: none !important;
+    }
+  }
+
+  /* ===== RELATED ===== */
+  .related { padding: clamp(3rem, 6vw, 4.5rem) 0; background: #fff; border-top: 1px solid rgba(0, 0, 0, 0.05); }
+  .related__head { text-align: center; margin-bottom: 2rem; }
+  .related__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.22);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .related__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    color: var(--color-ink);
+    margin: 0.85rem 0 0;
+  }
+  .related__hl { color: var(--color-green); font-style: italic; }
+  .related__list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .related__list a {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    background: var(--color-bg-alt);
+    border: 1px solid rgba(55, 92, 15, 0.12);
+    border-radius: var(--r-pill);
+    font-family: var(--font-sans);
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--color-ink);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  }
+  .related__list a:hover {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>

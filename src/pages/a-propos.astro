@@ -1,0 +1,1133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../data/navigation';
+import FinalCTA from '../components/FinalCTA.astro';
+
+import imgEquipe from '../assets/a_propos/IMG_20200424_173813_SAS_BONNY_ann_e_2018-700e130f-2880w (1).jpg';
+
+const formations = [
+  { lieu: 'Auxerre', label: 'Formation de 4 ans en sciences et techniques animalières, phytotechnies et agronomies' },
+  { lieu: 'Auxerre', label: 'Formation hygiène et sécurité SP' },
+  { lieu: 'Poitiers', label: 'Formation agricole Organisation AGESTIM' },
+  { lieu: 'Montpellier', label: 'Formation à la lutte contre les nuisibles 3D Hyforme' },
+  { lieu: 'Aix-en-Provence', label: 'Formation Technique Anticoagulant et Toxicovigilance AEDES' },
+  { lieu: 'Paris', label: 'Formation Technique SYNGENTA' },
+  { lieu: 'Paris', label: 'Formation agrément Certibiocide' },
+  { lieu: 'Paris', label: 'Formation agrément Certiphyto' },
+  { lieu: 'Paris', label: 'Formation sanitation 3D et HACCP AEDES' },
+];
+
+const normalisations = [
+  'NF EN166-36 — Service de gestion des nuisibles : exigences et compétences',
+  'NF P 03-200 — Constat de l\'état parasitaire des immeubles et des ouvrages',
+];
+
+const temoignages = [
+  {
+    nom: 'sKyT NerKoZe',
+    texte: 'Très satisfait de l\'intervention de la SAS BONNY. Un travail de qualité. Une intervention maîtrisée. Merci pour vos explications et pour votre contact humain, je recommande cette entreprise diplômée.',
+  },
+  {
+    nom: 'Audrey Boilard',
+    texte: 'Intervention très rapide, Thomas est très sympathique. Je recommande fortement cette entreprise.',
+  },
+  {
+    nom: 'Isidore Bonaventure',
+    texte: 'Entreprise sérieuse et service rapide, travail bien fait et employé sympathique, je recommande, entièrement satisfaite et tarif raisonnable.',
+  },
+];
+---
+
+<Layout
+  title="À propos — SAS Bonny Thomas, dératiseur diplômé à Auxerre (Yonne)"
+  description="SAS Bonny Thomas, désinsectiseur, dératiseur et entreprise de désinfection diplômée à Noyers-sur-Serein (Yonne 89). Parcours, formations, témoignages clients."
+>
+  <!-- ===================== HERO ÉDITORIAL (différent) ===================== -->
+  <section class="ahero">
+    <!-- décor fond -->
+    <svg class="ahero__dots-tl" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="aheroDotsTL" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-green)" opacity="0.22"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#aheroDotsTL)"/>
+    </svg>
+    <svg class="ahero__dots-br" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="aheroDotsBR" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-yellow)" opacity="0.65"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#aheroDotsBR)"/>
+    </svg>
+    <span class="ahero__blob ahero__blob--y" aria-hidden="true"></span>
+    <span class="ahero__blob ahero__blob--g" aria-hidden="true"></span>
+
+    <div class="container ahero__inner">
+      <!-- Colonne gauche : photo cadre éditorial -->
+      <div class="ahero__media">
+        <span class="ahero__year" aria-hidden="true">depuis 2018</span>
+        <span class="ahero__corner ahero__corner--tl" aria-hidden="true"></span>
+        <span class="ahero__corner ahero__corner--br" aria-hidden="true"></span>
+        <div class="ahero__media-frame">
+          <Image src={imgEquipe} alt="L'équipe SAS Bonny Thomas — Noyers-sur-Serein, 2018" class="ahero__img" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+        <span class="ahero__sticker" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <path id="aheroStickerPath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
+            </defs>
+            <g class="ahero__sticker-rotate">
+              <circle cx="50" cy="50" r="46" fill="var(--color-yellow)"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-green)" stroke-width="0.8" stroke-dasharray="2 3"/>
+              <text font-family="Open Sans, sans-serif" font-size="8" font-weight="800" fill="var(--color-green)" letter-spacing="3">
+                <textPath href="#aheroStickerPath" startOffset="0">
+                  DIPLÔMÉ • CERTIBIOCIDE • CERTIPHYTO •
+                </textPath>
+              </text>
+            </g>
+            <text x="50" y="46" text-anchor="middle" font-family="Merriweather, serif" font-weight="900" font-size="11" fill="var(--color-green)" letter-spacing="0.5">SAS</text>
+            <text x="50" y="58" text-anchor="middle" font-family="Merriweather, serif" font-weight="900" font-size="9" fill="var(--color-green)" letter-spacing="0.5">BONNY</text>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Colonne droite : contenu -->
+      <div class="ahero__content">
+        <span class="ahero__eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="8" x2="12" y2="13"/>
+            <circle cx="12" cy="16" r="0.8" fill="currentColor"/>
+          </svg>
+          À propos · L'équipe
+        </span>
+
+        <h1 class="ahero__title">
+          <span class="ahero__brand">SAS BONNY Thomas</span>, votre
+          <span class="ahero__hl">désinsectiseur &amp; dératiseur
+            <svg class="ahero__hl-stroke" viewBox="0 0 380 16" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 11 C 80 4, 200 4, 378 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          professionnel à Auxerre
+        </h1>
+
+        <p class="ahero__lead">
+          Située à <strong>Noyers-sur-Serein</strong> dans l'Yonne (près d'Auxerre, Avallon, Tonnerre, Chaource, Chablis et Montbard), notre entreprise est <strong>diplômée en sciences et techniques animalières et phytotechnies</strong>. Particuliers, professionnels, collectivités, copropriétés, communes, restauration et hôtellerie — y compris traitements des réseaux d'égout et pluviaux, plans sanitaires curatifs et préventifs contre les nuisibles.
+        </p>
+
+        <div class="ahero__actions">
+          <a href={`tel:${contact.phoneRaw}`} class="abtn abtn--green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Je prends contact
+          </a>
+          <a href="#parcours" class="abtn abtn--ghost">
+            Découvrir le parcours
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="5 12 12 19 19 12"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- mini stats sous le titre -->
+        <ul class="ahero__chips" aria-label="Chiffres clés">
+          <li>
+            <span class="ahero__chip-num">11+</span>
+            <span class="ahero__chip-lab">Formations &amp; certifications</span>
+          </li>
+          <li>
+            <span class="ahero__chip-num">4</span>
+            <span class="ahero__chip-lab">Départements couverts</span>
+          </li>
+          <li>
+            <span class="ahero__chip-num">24/7</span>
+            <span class="ahero__chip-lab">Intervention</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PARCOURS (TIMELINE) ===================== -->
+  <section class="parcours" id="parcours">
+    <span class="parcours__blob" aria-hidden="true"></span>
+
+    <div class="container">
+      <header class="parcours__head">
+        <span class="parcours__eyebrow">Formations &amp; certifications</span>
+        <h2 class="parcours__title">
+          Un parcours
+          <span class="parcours__hl">professionnel riche
+            <svg viewBox="0 0 380 16" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 11 C 80 4, 200 4, 378 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          pour des prestations certifiées
+        </h2>
+        <p class="parcours__sub">
+          <strong>Thomas BONNY</strong>, gérant de la société SAS BONNY, a toujours eu à cœur de vous offrir une prestation de qualité. Pour ce faire, il a réalisé de nombreuses formations afin de vous garantir une dératisation, désinsectisation et désinfection professionnelles.
+        </p>
+      </header>
+
+      <!-- Timeline -->
+      <ol class="timeline" aria-label="Formations suivies par Thomas Bonny">
+        {formations.map((f, i) => (
+          <li class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true">
+              <span class="timeline__dot-num">{String(i + 1).padStart(2, '0')}</span>
+            </span>
+            <div class="timeline__card">
+              <span class="timeline__city">{f.lieu}</span>
+              <p>{f.label}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Normalisations -->
+      <div class="norms">
+        <h3 class="norms__title">
+          <span class="norms__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </span>
+          Normalisations
+        </h3>
+        <ul class="norms__list">
+          {normalisations.map((n) => (
+            <li>{n}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Note légale -->
+      <aside class="legal" role="note">
+        <span class="legal__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/>
+          </svg>
+        </span>
+        <div class="legal__body">
+          <span class="legal__label">Bon à savoir</span>
+          <p>
+            Faire appel à un <strong>professionnel reconnu et diplômé</strong> vous protège en cas de problèmes juridiques. Les entreprises de gestion des nuisibles doivent être obligatoirement titulaires d'un <strong>diplôme délivré par le ministère de l'Agriculture</strong> ou d'un diplôme en hygiène et environnement. Dans le cas contraire, les assurances ne garantissent pas les dégâts en cas de préjudice.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== CITATION SIGNATURE ===================== -->
+  <section class="quote">
+    <div class="container quote__inner">
+      <svg class="quote__mark" viewBox="0 0 64 48" aria-hidden="true">
+        <path d="M0 28 C 0 12, 10 0, 26 0 L 26 8 C 16 8, 10 16, 10 24 L 18 24 L 18 48 L 0 48 Z" fill="var(--color-yellow)" opacity="0.85"/>
+        <path d="M38 28 C 38 12, 48 0, 64 0 L 64 8 C 54 8, 48 16, 48 24 L 56 24 L 56 48 L 38 48 Z" fill="var(--color-yellow)" opacity="0.85"/>
+      </svg>
+      <blockquote class="quote__text">
+        Une seule devise : aider les personnes du mieux que nous pouvons en trouvant des <em>solutions</em>.
+      </blockquote>
+      <footer class="quote__author">
+        <span class="quote__line" aria-hidden="true"></span>
+        <span class="quote__name">Thomas BONNY</span>
+        <span class="quote__role">Gérant — SAS Bonny Thomas</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================== TÉMOIGNAGES ===================== -->
+  <section class="reviews">
+    <span class="reviews__blob" aria-hidden="true"></span>
+
+    <div class="container">
+      <header class="reviews__head">
+        <span class="reviews__eyebrow">Témoignages clients</span>
+        <h2 class="reviews__title">
+          Nos clients
+          <span class="reviews__hl">nous recommandent
+            <svg viewBox="0 0 380 16" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 11 C 80 4, 200 4, 378 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="reviews__sub">
+          Nous intervenons rapidement, <strong>24h/24 et 7j/7</strong> dans l'Yonne, la Côte-d'Or, la Nièvre et l'Aube. Particuliers, professionnels, collectivités, copropriétés, communes, hôtels, restaurants, industriels et professionnels de l'agroalimentaire — n'hésitez pas à nous poser des questions au <a href={`tel:${contact.phoneRaw}`}>{contact.phone}</a>.
+        </p>
+      </header>
+
+      <ul class="reviews__list">
+        {temoignages.map((t) => (
+          <li class="review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">
+              {Array.from({ length: 5 }).map(() => (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9 12 2"/>
+                </svg>
+              ))}
+            </div>
+            <blockquote class="review__text">{t.texte}</blockquote>
+            <footer class="review__author">
+              <span class="review__avatar" aria-hidden="true">{t.nom.charAt(0)}</span>
+              <span class="review__name">{t.nom}</span>
+            </footer>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== BADGES ===================== -->
+  <section class="badges">
+    <svg class="badges__pattern" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><pattern id="badgeDots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="var(--color-green)" opacity="0.12"/></pattern></defs>
+      <rect width="120" height="120" fill="url(#badgeDots)"/>
+    </svg>
+    <span class="badges__deco-line" aria-hidden="true"></span>
+    <span class="badges__deco-dot" aria-hidden="true"></span>
+
+    <div class="container">
+      <h2 class="badges__title">
+        Nos
+        <span class="badges__hl">engagements
+          <svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 60 4, 140 4, 258 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h2>
+      <ul class="badges__list">
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-devis-paper" d="M18 10h20l10 10v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+              <polyline class="i-devis-corner" points="38 10 38 20 48 20"/>
+              <line class="i-devis-l1" x1="22" y1="32" x2="40" y2="32"/>
+              <line class="i-devis-l2" x1="22" y1="40" x2="40" y2="40"/>
+              <circle class="i-devis-plus" cx="44" cy="48" r="8" fill="var(--color-yellow)" stroke="none"/>
+              <line class="i-devis-plus-h" x1="40" y1="48" x2="48" y2="48" stroke="var(--color-green)"/>
+              <line class="i-devis-plus-v" x1="44" y1="44" x2="44" y2="52" stroke="var(--color-green)"/>
+            </svg>
+          </div>
+          <span class="badge__label">Devis gratuit</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="32" cy="34" r="18"/>
+              <line x1="32" y1="18" x2="32" y2="21"/>
+              <line x1="32" y1="47" x2="32" y2="50"/>
+              <line x1="14" y1="34" x2="17" y2="34"/>
+              <line x1="47" y1="34" x2="50" y2="34"/>
+              <g class="i-clock-hands">
+                <line class="i-hand i-hand--h" x1="32" y1="34" x2="32" y2="25"/>
+                <line class="i-hand i-hand--m" x1="32" y1="34" x2="40" y2="34"/>
+              </g>
+              <circle cx="32" cy="34" r="1.6" fill="currentColor" stroke="none"/>
+              <g class="i-orbit">
+                <g class="i-sun-mini" stroke-width="2.2">
+                  <circle cx="32" cy="10" r="4" fill="var(--color-yellow)" stroke="none"/>
+                  <line x1="32" y1="2" x2="32" y2="4" stroke="var(--color-yellow)"/>
+                  <line x1="40" y1="10" x2="42" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="24" y1="10" x2="22" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="26.5" y1="4.5" x2="25" y2="3" stroke="var(--color-yellow)"/>
+                  <line x1="37.5" y1="4.5" x2="39" y2="3" stroke="var(--color-yellow)"/>
+                </g>
+                <path class="i-moon-mini" d="M32 50a5 5 0 1 0 5 5 4 4 0 0 1-5-5z" fill="rgba(55,92,15,0.25)" stroke="var(--color-green)" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="badge__label">24h/24 et 7j/7</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-mouse-body" d="M 4 40 C 6 32, 14 26, 22 26 C 32 26, 56 28, 56 40 C 56 48, 48 50, 40 50 L 18 50 C 10 50, 2 46, 4 40 Z" fill="rgba(55,92,15,0.1)"/>
+              <circle class="i-mouse-ear" cx="22" cy="20" r="6.5" fill="rgba(55,92,15,0.18)"/>
+              <circle cx="22" cy="20" r="2.8" fill="rgba(55,92,15,0.42)" stroke="none"/>
+              <circle class="i-mouse-eye" cx="14" cy="34" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="5.5" cy="40" r="1.8" fill="currentColor" stroke="none"/>
+              <line class="i-mouse-whisker" x1="6" y1="42" x2="-1" y2="44"/>
+              <line class="i-mouse-whisker" x1="7" y1="44" x2="0" y2="48"/>
+              <path class="i-mouse-tail" d="M 56 44 C 64 44, 64 30, 56 28"/>
+              <path class="i-mouse-heart" d="M 46 8 c 0-2.2 1.8-4 4-4 s 4 1.8 4 4 c 0 2.4-3 5.2-4 6.2 c -1-1-4-3.8-4-6.2 z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Bien-être animal</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="i-leaf">
+                <path d="M 56 6
+                         C 30 6, 8 26, 8 46
+                         C 8 54, 14 58, 22 58
+                         C 44 58, 58 38, 56 14
+                         C 56 10, 56 8, 56 6 Z"
+                      fill="rgba(55,92,15,0.14)"/>
+                <path class="i-leaf-stem" d="M 8 58 L 4 62"/>
+                <path class="i-leaf-vein" d="M 54 8 C 40 18, 26 32, 12 54"/>
+                <path class="i-leaf-vein-s" d="M 46 18 L 50 12"/>
+                <path class="i-leaf-vein-s" d="M 36 28 L 46 24"/>
+                <path class="i-leaf-vein-s" d="M 26 38 L 42 36"/>
+                <path class="i-leaf-vein-s" d="M 18 48 L 32 46"/>
+              </g>
+              <path class="i-drop" d="M 14 14 C 14 11, 17 8, 17 8 C 17 8, 20 11, 20 14 A 3 3 0 0 1 14 14 Z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Agréé Certibiocide<br/>traitements raisonnés</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <FinalCTA
+    eyebrow="Une question ? Un projet ?"
+    title="Parlons-en *directement* — Thomas vous répond."
+    subtitle="Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Particuliers, professionnels, collectivités — on s'adapte à votre besoin."
+  />
+</Layout>
+
+<style>
+  /* =========================================
+     HERO ÉDITORIAL (split portrait)
+     ========================================= */
+  .ahero {
+    position: relative;
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 6rem);
+    background:
+      linear-gradient(180deg, #fbf9f4 0%, #fff 100%);
+    overflow: hidden;
+  }
+  .ahero__dots-tl, .ahero__dots-br { position: absolute; width: 140px; height: 140px; pointer-events: none; }
+  .ahero__dots-tl { top: 2rem; left: 2rem; }
+  .ahero__dots-br { bottom: 2rem; right: 2rem; transform: rotate(45deg); }
+  .ahero__blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .ahero__blob--y {
+    width: 320px; height: 320px;
+    background: rgba(255, 207, 6, 0.22);
+    top: -80px; right: -60px;
+  }
+  .ahero__blob--g {
+    width: 260px; height: 260px;
+    background: rgba(55, 92, 15, 0.12);
+    bottom: -60px; left: -40px;
+  }
+
+  .ahero__inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  /* Colonne média éditoriale */
+  .ahero__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-xl);
+    background: var(--color-green);
+    box-shadow:
+      0 30px 60px -25px rgba(31, 53, 6, 0.45),
+      0 14px 28px -14px rgba(0, 0, 0, 0.18);
+    transform: rotate(-1.5deg);
+    transition: transform 0.4s ease;
+  }
+  .ahero__media:hover { transform: rotate(0); }
+  .ahero__media-frame {
+    position: absolute; inset: 0;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+  }
+  .ahero__img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .ahero__media:hover .ahero__img { transform: scale(1.04); }
+
+  /* tag "depuis 2018" */
+  .ahero__year {
+    position: absolute;
+    top: -12px; left: -12px;
+    z-index: 3;
+    padding: 0.4rem 0.85rem;
+    background: var(--color-yellow);
+    color: var(--color-green);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: var(--r-pill);
+    box-shadow: 0 6px 14px -6px rgba(31, 53, 6, 0.35);
+  }
+
+  /* coins jaunes décoratifs */
+  .ahero__corner {
+    position: absolute;
+    width: 38px; height: 38px;
+    z-index: 3; pointer-events: none;
+  }
+  .ahero__corner--tl {
+    top: -10px; left: -10px;
+    border-top: 4px solid var(--color-yellow);
+    border-left: 4px solid var(--color-yellow);
+    border-top-left-radius: calc(var(--r-xl) + 10px);
+  }
+  .ahero__corner--br {
+    bottom: -10px; right: -10px;
+    border-bottom: 4px solid var(--color-yellow);
+    border-right: 4px solid var(--color-yellow);
+    border-bottom-right-radius: calc(var(--r-xl) + 10px);
+  }
+
+  /* sticker rond en bas à droite */
+  .ahero__sticker {
+    position: absolute;
+    right: -28px; bottom: -28px;
+    width: clamp(90px, 11vw, 130px);
+    height: clamp(90px, 11vw, 130px);
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 20px rgba(31, 53, 6, 0.35));
+  }
+  .ahero__sticker svg { width: 100%; height: 100%; }
+  .ahero__sticker-rotate {
+    transform-origin: 50px 50px;
+    animation: stickerSpin 22s linear infinite;
+  }
+  @keyframes stickerSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Colonne contenu */
+  .ahero__content { position: relative; z-index: 1; }
+  .ahero__eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    background: rgba(255, 207, 6, 0.22);
+    color: var(--color-green);
+    font-family: var(--font-sans);
+    font-size: 0.74rem; font-weight: 800;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    border-radius: var(--r-pill);
+  }
+  .ahero__title {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+    line-height: 1.14;
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+  }
+  .ahero__brand { color: var(--color-green); }
+  .ahero__hl {
+    position: relative; display: inline-block;
+    color: var(--color-green); font-style: italic; white-space: nowrap;
+  }
+  .ahero__hl-stroke {
+    position: absolute; left: 0; right: 0; bottom: -0.15em;
+    width: 100%; height: 0.32em; overflow: visible;
+  }
+  .ahero__hl-stroke path {
+    stroke-dasharray: 380; stroke-dashoffset: 380;
+    animation: ahuLine 1.8s ease-out 0.3s forwards;
+  }
+  @keyframes ahuLine { to { stroke-dashoffset: 0; } }
+
+  .ahero__lead {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+  .ahero__lead strong { color: var(--color-green); font-weight: 700; }
+
+  .ahero__actions {
+    margin-top: 1.75rem;
+    display: flex; flex-wrap: wrap; gap: 0.85rem;
+  }
+
+  .ahero__chips {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid rgba(55, 92, 15, 0.18);
+    display: flex; gap: clamp(1.5rem, 4vw, 3rem);
+    flex-wrap: wrap;
+  }
+  .ahero__chips li { display: flex; flex-direction: column; }
+  .ahero__chip-num {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+    color: var(--color-green);
+    line-height: 1;
+  }
+  .ahero__chip-lab {
+    margin-top: 0.4rem;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 0.04em;
+  }
+
+  /* Boutons spécifiques au hero éditorial */
+  .abtn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.55rem; padding: 0.9rem 1.5rem;
+    font-family: var(--font-sans);
+    font-weight: 700; font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .abtn:hover { transform: translateY(-2px); }
+  .abtn--green {
+    background: var(--color-green); color: #fff;
+    box-shadow: 0 10px 22px -10px rgba(55, 92, 15, 0.55);
+  }
+  .abtn--green:hover {
+    background: #2a4708;
+    box-shadow: 0 14px 28px -10px rgba(55, 92, 15, 0.65);
+  }
+  .abtn--ghost {
+    background: transparent; color: var(--color-green);
+    border-color: rgba(55, 92, 15, 0.35);
+  }
+  .abtn--ghost:hover {
+    background: rgba(55, 92, 15, 0.08);
+    border-color: var(--color-green);
+  }
+
+  @media (max-width: 900px) {
+    .ahero__inner { grid-template-columns: 1fr; }
+    .ahero__media { max-width: 480px; margin: 0 auto; }
+    .ahero__sticker { right: -10px; bottom: -10px; }
+  }
+  @media (max-width: 700px) {
+    .ahero__actions .abtn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ahero__sticker-rotate, .ahero__hl-stroke path { animation: none !important; }
+    .ahero__media { transform: none !important; }
+  }
+
+  /* =========================================
+     PARCOURS / TIMELINE
+     ========================================= */
+  .parcours {
+    position: relative;
+    padding: clamp(4rem, 8vw, 6rem) 0;
+    background: var(--color-bg-alt);
+    overflow: hidden;
+  }
+  .parcours__blob {
+    position: absolute;
+    width: 320px; height: 320px;
+    background: rgba(255, 207, 6, 0.16);
+    border-radius: 50%;
+    filter: blur(90px);
+    top: 10%; right: -100px;
+    pointer-events: none;
+  }
+  .parcours__head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto clamp(3rem, 6vw, 4rem);
+    position: relative;
+  }
+  .parcours__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.28);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .parcours__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink);
+    margin: 0.85rem 0 1rem;
+    line-height: 1.2;
+  }
+  .parcours__hl {
+    position: relative; display: inline-block;
+    color: var(--color-green); font-style: italic;
+  }
+  .parcours__hl svg {
+    position: absolute; left: 0; right: 0; bottom: -0.18em;
+    width: 100%; height: 0.36em; overflow: visible;
+  }
+  .parcours__hl svg path {
+    stroke-dasharray: 380; stroke-dashoffset: 380;
+    animation: ahuLine 1.8s ease-out 0.2s forwards;
+  }
+  .parcours__sub {
+    margin: 0; color: var(--color-text);
+    font-size: 1.02rem; line-height: 1.7;
+  }
+  .parcours__sub strong { color: var(--color-green); font-weight: 700; }
+
+  /* Timeline */
+  .timeline {
+    list-style: none; padding: 0; margin: 0 auto;
+    max-width: 880px;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 28px;
+    width: 3px;
+    background: linear-gradient(180deg, var(--color-yellow), rgba(255, 207, 6, 0.2));
+    border-radius: 2px;
+  }
+  .timeline__item {
+    position: relative;
+    padding-left: 80px;
+    padding-bottom: 1.25rem;
+  }
+  .timeline__item:last-child { padding-bottom: 0; }
+
+  .timeline__dot {
+    position: absolute;
+    left: 0; top: 0;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-yellow);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px -6px rgba(31, 53, 6, 0.25);
+    z-index: 1;
+  }
+  .timeline__dot-num {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--color-green);
+    letter-spacing: 0.02em;
+  }
+  .timeline__card {
+    background: #fff;
+    border-radius: var(--r-md);
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(55, 92, 15, 0.1);
+    box-shadow: 0 8px 18px -14px rgba(31, 53, 6, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .timeline__item:hover .timeline__card {
+    transform: translateX(4px);
+    box-shadow: 0 12px 24px -16px rgba(31, 53, 6, 0.3);
+  }
+  .timeline__city {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-green);
+    margin-bottom: 0.25rem;
+  }
+  .timeline__card p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  /* Normalisations */
+  .norms {
+    max-width: 880px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 1.5rem;
+    background: #fff;
+    border: 1px solid rgba(55, 92, 15, 0.18);
+    border-radius: var(--r-lg);
+    box-shadow: 0 10px 22px -16px rgba(31, 53, 6, 0.2);
+  }
+  .norms__title {
+    margin: 0 0 0.85rem;
+    display: flex; align-items: center; gap: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-green);
+  }
+  .norms__icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    color: var(--color-green);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .norms__icon svg { width: 18px; height: 18px; }
+  .norms__list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .norms__list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+  .norms__list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.55em;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--color-green);
+  }
+
+  /* Legal note */
+  .legal {
+    max-width: 880px;
+    margin: 1.5rem auto 0;
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+    background:
+      linear-gradient(135deg, rgba(255, 207, 6, 0.12), rgba(255, 207, 6, 0.02)),
+      #fff;
+    border: 1px solid rgba(255, 207, 6, 0.55);
+    border-left: 4px solid var(--color-yellow);
+    border-radius: var(--r-md);
+  }
+  .legal__badge {
+    flex-shrink: 0;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    color: var(--color-green);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .legal__badge svg { width: 20px; height: 20px; }
+  .legal__body { display: flex; flex-direction: column; gap: 0.3rem; }
+  .legal__label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+  }
+  .legal__body p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .legal__body strong { color: var(--color-green); font-weight: 800; }
+
+  /* =========================================
+     CITATION SIGNATURE
+     ========================================= */
+  .quote {
+    padding: clamp(4rem, 8vw, 6rem) 0;
+    background: var(--color-green);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 207, 6, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.05), transparent 40%);
+    pointer-events: none;
+  }
+  .quote__inner {
+    max-width: 880px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .quote__mark {
+    width: 80px; height: 60px;
+    margin: 0 auto 1.25rem;
+  }
+  .quote__text {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.6vw, 2.05rem);
+    line-height: 1.4;
+    font-weight: 400;
+    color: #fff;
+    margin: 0;
+    font-style: normal;
+  }
+  .quote__text em {
+    color: var(--color-yellow);
+    font-style: italic;
+    font-weight: 600;
+  }
+  .quote__author {
+    margin-top: 1.75rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  }
+  .quote__line {
+    width: 36px; height: 3px;
+    background: var(--color-yellow);
+    border-radius: 2px;
+    margin-bottom: 0.85rem;
+  }
+  .quote__name {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  .quote__role {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.04em;
+  }
+
+  /* =========================================
+     TÉMOIGNAGES
+     ========================================= */
+  .reviews {
+    padding: clamp(4rem, 8vw, 6rem) 0;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .reviews__blob {
+    position: absolute;
+    width: 320px; height: 320px;
+    background: rgba(55, 92, 15, 0.08);
+    border-radius: 50%;
+    filter: blur(90px);
+    bottom: -80px; left: -80px;
+    pointer-events: none;
+  }
+  .reviews__head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+    position: relative;
+  }
+  .reviews__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.28);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .reviews__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink);
+    margin: 0.85rem 0 1rem;
+    line-height: 1.2;
+  }
+  .reviews__hl {
+    position: relative; display: inline-block;
+    color: var(--color-green); font-style: italic;
+  }
+  .reviews__hl svg {
+    position: absolute; left: 0; right: 0; bottom: -0.18em;
+    width: 100%; height: 0.36em; overflow: visible;
+  }
+  .reviews__hl svg path {
+    stroke-dasharray: 380; stroke-dashoffset: 380;
+    animation: ahuLine 1.8s ease-out 0.2s forwards;
+  }
+  .reviews__sub {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .reviews__sub strong { color: var(--color-green); font-weight: 700; }
+  .reviews__sub a {
+    color: var(--color-green); font-weight: 700;
+    border-bottom: 2px solid var(--color-yellow);
+  }
+
+  .reviews__list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+  }
+  .review {
+    position: relative;
+    background: var(--color-bg-alt);
+    border-radius: var(--r-lg);
+    padding: 1.75rem 1.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .review:hover {
+    transform: translateY(-6px);
+    background: #fff;
+    box-shadow: 0 18px 36px -20px rgba(31, 53, 6, 0.28);
+  }
+  .review::before {
+    content: '“';
+    position: absolute;
+    top: -10px; right: 18px;
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--color-yellow);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .review__stars {
+    display: inline-flex; gap: 2px;
+    color: var(--color-yellow);
+  }
+  .review__stars svg { width: 18px; height: 18px; }
+  .review__text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    flex: 1;
+  }
+  .review__author {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-top: 0.25rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(55, 92, 15, 0.12);
+  }
+  .review__avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--color-green);
+    color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1rem;
+  }
+  .review__name {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 900px) {
+    .reviews__list { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+
+  /* =========================================
+     BADGES (identique)
+     ========================================= */
+  .badges { padding: clamp(4rem, 8vw, 6.5rem) 0; background: #fff; position: relative; overflow: hidden; }
+  .badges__pattern { position: absolute; top: 1rem; right: 1rem; width: 160px; height: 160px; opacity: 0.6; pointer-events: none; }
+  .badges__deco-line { position: absolute; bottom: 18%; left: 6%; width: 70px; height: 4px; border-radius: 2px; background: var(--color-yellow); transform: rotate(-15deg); opacity: 0.7; pointer-events: none; }
+  .badges__deco-dot { position: absolute; bottom: 12%; left: 12%; width: 12px; height: 12px; border-radius: 50%; background: var(--color-green); opacity: 0.18; pointer-events: none; }
+  .badges__title {
+    font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink); text-align: center;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem); position: relative;
+  }
+  .badges__hl { position: relative; display: inline-block; color: var(--color-green); font-style: italic; }
+  .badges__hl svg { position: absolute; left: 0; right: 0; bottom: -0.18em; width: 100%; height: 0.36em; overflow: visible; }
+  .badges__hl svg path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: badgesUnderline 1.8s ease-out 0.2s forwards; }
+  @keyframes badgesUnderline { to { stroke-dashoffset: 0; } }
+  .badges__list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 0; margin: 0; }
+  .badge {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.25rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-bg-alt);
+    border-radius: var(--r-lg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .badge::before {
+    content: ''; position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-yellow), transparent);
+    transition: transform 0.4s ease;
+  }
+  .badge:hover { transform: translateY(-6px); background: #fff; box-shadow: var(--shadow-md); }
+  .badge:hover::before { transform: translateX(-50%) scaleX(1); }
+  .badge__icon { width: 96px; height: 96px; color: var(--color-green); display: inline-flex; align-items: center; justify-content: center; }
+  .badge__icon svg { width: 100%; height: 100%; overflow: visible; }
+  .badge__label { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--color-ink); text-align: center; line-height: 1.35; }
+  @media (max-width: 900px) { .badges__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .badges__list { grid-template-columns: 1fr; } }
+
+  /* Animations icônes */
+  .i-devis-l1 { stroke-dasharray: 18; stroke-dashoffset: 18; animation: devisDraw 3.4s ease-in-out infinite; }
+  .i-devis-l2 { stroke-dasharray: 18; stroke-dashoffset: 18; animation: devisDraw 3.4s ease-in-out infinite 0.4s; }
+  .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v { transform-origin: 44px 48px; animation: devisPlus 2.4s ease-in-out infinite; }
+  .badge:hover .i-devis-plus, .badge:hover .i-devis-plus-h, .badge:hover .i-devis-plus-v { animation-duration: 1.2s; }
+  @keyframes devisDraw { 0%, 20% { stroke-dashoffset: 18; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+  @keyframes devisPlus { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  .i-clock-hands { transform-origin: 32px 34px; animation: clockSpin 6s linear infinite; }
+  .i-orbit { transform-origin: 32px 32px; animation: orbitSpin 8s linear infinite; }
+  .i-sun-mini { transform-origin: 32px 10px; animation: tinySpin 4s linear infinite; }
+  @keyframes clockSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes tinySpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+  .i-mouse-ear { transform-origin: 24px 20px; animation: mouseEar 2.6s ease-in-out infinite; }
+  .i-mouse-eye { transform-origin: 14px 34px; animation: mouseBlink 4s ease-in-out infinite; }
+  .i-mouse-tail { stroke-dasharray: 36; stroke-dashoffset: 0; transform-origin: 56px 44px; animation: mouseTail 2.4s ease-in-out infinite; }
+  .i-mouse-whisker { transform-origin: 6px 43px; animation: mouseWhisker 1.8s ease-in-out infinite; }
+  .i-mouse-heart { transform-origin: 50px 10px; animation: heartBeat 1.2s ease-in-out infinite; }
+  @keyframes mouseEar { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.15) rotate(-6deg); } 60% { transform: scale(1.05) rotate(4deg); } }
+  @keyframes mouseBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.15); } }
+  @keyframes mouseTail { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-1px); } }
+  @keyframes mouseWhisker { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+  @keyframes heartBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.2); } 50% { transform: scale(0.95); } 75% { transform: scale(1.15); } }
+
+  .i-leaf { transform-origin: 30px 56px; animation: leafSway 4s ease-in-out infinite; }
+  .i-leaf-vein { stroke-dasharray: 90; stroke-dashoffset: 90; animation: leafVein 4.2s ease-in-out infinite; }
+  .i-leaf-vein-s { stroke-dasharray: 22; stroke-dashoffset: 22; animation: leafVeinSmall 4.2s ease-in-out infinite; }
+  .i-leaf-vein-s:nth-of-type(2) { animation-delay: 0.25s; }
+  .i-leaf-vein-s:nth-of-type(3) { animation-delay: 0.5s; }
+  .i-leaf-vein-s:nth-of-type(4) { animation-delay: 0.75s; }
+  .i-drop { transform-origin: 17px 8px; animation: dropFall 3s ease-in infinite; }
+  @keyframes leafSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  @keyframes leafVein { 0%, 20% { stroke-dashoffset: 80; } 55%, 100% { stroke-dashoffset: 0; } }
+  @keyframes leafVeinSmall { 0%, 30% { stroke-dashoffset: 18; } 60%, 100% { stroke-dashoffset: 0; } }
+  @keyframes dropFall {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    55% { transform: translateY(16px) scale(0.95); opacity: 1; }
+    72% { transform: translateY(22px) scale(1.3, 0.5); opacity: 0.3; }
+    73%, 92% { transform: translateY(0) scale(0); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .i-devis-l1, .i-devis-l2, .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v,
+    .i-clock-hands, .i-orbit, .i-sun-mini,
+    .i-mouse-ear, .i-mouse-eye, .i-mouse-tail, .i-mouse-whisker, .i-mouse-heart,
+    .i-leaf, .i-leaf-vein, .i-leaf-vein-s, .i-drop,
+    .parcours__hl svg path, .reviews__hl svg path, .badges__hl svg path {
+      animation: none !important;
+    }
+  }
+</style>

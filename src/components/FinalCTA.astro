@@ -1,0 +1,572 @@
+---
+import { contact } from '../data/navigation';
+
+export interface Props {
+  /** Titre principal en serif. Inclure le mot accentué entre `*…*` pour l'italiser en jaune. */
+  title?: string;
+  /** Phrase d'accroche sous le titre. */
+  subtitle?: string;
+  /** Libellé du bouton principal (téléphone). */
+  ctaPhoneLabel?: string;
+  /** Libellé du bouton secondaire (email). */
+  ctaEmailLabel?: string;
+  /** Petit chip de couleur jaune au-dessus du titre. */
+  eyebrow?: string;
+}
+
+const {
+  title = "Un doute, une trace, un nid ? *Parlons-en* dès maintenant.",
+  subtitle = "Diagnostic gratuit et intervention rapide dans l'Yonne, la Côte d'Or, l'Aube et la Nièvre — 7j/7, 24h/24.",
+  ctaPhoneLabel = contact.phone,
+  ctaEmailLabel = 'Demander un devis gratuit',
+  eyebrow = 'Besoin d’une intervention ?',
+} = Astro.props;
+
+// transforme *mot* en <span class="cta-hero__hl">mot</span> + soulignement
+const renderedTitle = title.replace(
+  /\*([^*]+)\*/g,
+  '<span class="cta-hero__hl">$1<svg class="cta-hero__hl-stroke" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11 C 80 4, 180 4, 318 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/></svg></span>',
+);
+---
+
+<section class="cta-hero" aria-labelledby="cta-hero-title">
+  <!-- Halo lumineux -->
+  <div class="cta-hero__halo cta-hero__halo--1" aria-hidden="true"></div>
+  <div class="cta-hero__halo cta-hero__halo--2" aria-hidden="true"></div>
+  <div class="cta-hero__halo cta-hero__halo--3" aria-hidden="true"></div>
+
+  <!-- Pattern de points -->
+  <svg class="cta-hero__pattern" aria-hidden="true">
+    <defs>
+      <pattern id="ctaHeroDots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="11" cy="11" r="1" fill="rgba(255,255,255,0.18)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#ctaHeroDots)"/>
+  </svg>
+
+  <!-- Grille diagonale -->
+  <div class="cta-hero__grid" aria-hidden="true"></div>
+
+  <!-- Cachet circulaire -->
+  <div class="cta-hero__stamp" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <path id="ctaStampPath" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/>
+      </defs>
+      <g class="cta-hero__stamp-rotate">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,207,6,0.45)" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,207,6,0.28)" stroke-width="1" stroke-dasharray="3 5"/>
+        <text font-family="Open Sans, sans-serif" font-size="11" font-weight="700" fill="var(--color-yellow)" letter-spacing="5">
+          <textPath href="#ctaStampPath" startOffset="0">
+            INTERVENTION RAPIDE • 24H/24 • 7J/7 • YONNE 89 •
+          </textPath>
+        </text>
+      </g>
+      <circle cx="100" cy="100" r="56" fill="none" stroke="rgba(255,207,6,0.55)" stroke-width="1.5"/>
+      <g transform="translate(100 100)">
+        <text text-anchor="middle" y="-8" font-family="Merriweather, serif" font-weight="900" font-size="17" fill="var(--color-yellow)" letter-spacing="2.5">SAS</text>
+        <text text-anchor="middle" y="11" font-family="Merriweather, serif" font-weight="900" font-size="14" fill="rgba(255,255,255,0.95)" letter-spacing="1.2">BONNY</text>
+        <line x1="-22" y1="20" x2="22" y2="20" stroke="var(--color-yellow)" stroke-width="1.2"/>
+        <text text-anchor="middle" y="34" font-family="Open Sans, sans-serif" font-weight="700" font-size="8.5" fill="rgba(255,255,255,0.75)" letter-spacing="2.2">DEPUIS 2014</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Traits jaunes décoratifs -->
+  <span class="cta-hero__dash cta-hero__dash--1" aria-hidden="true"></span>
+  <span class="cta-hero__dash cta-hero__dash--2" aria-hidden="true"></span>
+  <span class="cta-hero__dot" aria-hidden="true"></span>
+
+  <div class="container cta-hero__inner">
+    <span class="cta-hero__eyebrow">
+      <span class="cta-hero__eyebrow-dot" aria-hidden="true"></span>
+      {eyebrow}
+    </span>
+
+    <h2 class="cta-hero__title" id="cta-hero-title" set:html={renderedTitle}></h2>
+    <p class="cta-hero__sub">{subtitle}</p>
+
+    <!-- Trust chips -->
+    <ul class="cta-hero__trust" aria-label="Garanties">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <polyline points="12 7 12 12 15 14"/>
+        </svg>
+        Disponible 24h/24 — 7j/7
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="9" y1="13" x2="15" y2="13"/>
+          <line x1="9" y1="17" x2="13" y2="17"/>
+        </svg>
+        Devis gratuit &amp; sans engagement
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        Agréé Certibiocide
+      </li>
+    </ul>
+
+    <!-- Boutons -->
+    <div class="cta-hero__actions">
+      <a href={`tel:${contact.phoneRaw}`} class="cta-btn cta-btn--phone" aria-label={`Appeler ${contact.phone}`}>
+        <span class="cta-btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </span>
+        <span class="cta-btn__text">
+          <span class="cta-btn__lead">Appelez maintenant</span>
+          <span class="cta-btn__main">{ctaPhoneLabel}</span>
+        </span>
+      </a>
+
+      <a href={`mailto:${contact.email}`} class="cta-btn cta-btn--mail">
+        <span class="cta-btn__icon cta-btn__icon--ghost" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <polyline points="3 7 12 13 21 7"/>
+          </svg>
+        </span>
+        <span class="cta-btn__text">
+          <span class="cta-btn__lead cta-btn__lead--light">Par e-mail</span>
+          <span class="cta-btn__main">{ctaEmailLabel}</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Pied : signature + zone -->
+    <div class="cta-hero__foot">
+      <span class="cta-hero__sig">
+        <strong>{contact.company}</strong> — {contact.tagline}
+      </span>
+      <span class="cta-hero__sep" aria-hidden="true">·</span>
+      <span class="cta-hero__zone">Noyers · Auxerre · Tonnerre · Yonne 89</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* =========================================
+     CTA Hero — section premium partagée
+     ========================================= */
+  .cta-hero {
+    position: relative;
+    margin: clamp(2rem, 4vw, 3.5rem) 1rem 1rem;
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem);
+    border-radius: var(--r-xl);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow:
+      0 30px 70px -30px rgba(31, 53, 6, 0.55),
+      0 12px 30px -12px rgba(0, 0, 0, 0.25);
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 207, 6, 0.22), transparent 45%),
+      radial-gradient(circle at 8% 95%, rgba(74, 117, 21, 0.5), transparent 55%),
+      linear-gradient(135deg, #16280a 0%, #2a4708 35%, var(--color-green) 70%, #4a7515 100%);
+  }
+
+  /* fine bordure jaune intérieure */
+  .cta-hero::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: calc(var(--r-xl) - 6px);
+    border: 1px solid rgba(255, 207, 6, 0.18);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* halos floutés */
+  .cta-hero__halo {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cta-hero__halo--1 {
+    width: 360px;
+    height: 360px;
+    background: rgba(255, 207, 6, 0.28);
+    top: -120px;
+    right: -60px;
+    animation: ctaHaloFloat 16s ease-in-out infinite alternate;
+  }
+  .cta-hero__halo--2 {
+    width: 260px;
+    height: 260px;
+    background: rgba(74, 117, 21, 0.55);
+    bottom: -100px;
+    left: -60px;
+    animation: ctaHaloFloat 20s ease-in-out infinite alternate-reverse;
+  }
+  .cta-hero__halo--3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.06);
+    top: 35%;
+    left: 38%;
+    animation: ctaHaloFloat 24s ease-in-out infinite alternate;
+  }
+  @keyframes ctaHaloFloat {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, -25px) scale(1.12); }
+  }
+
+  /* pattern de points subtil */
+  .cta-hero__pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* grille diagonale */
+  .cta-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(60deg, transparent 0, transparent 90px, rgba(255,255,255,0.04) 90px, rgba(255,255,255,0.04) 91px);
+    mask-image: linear-gradient(135deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+
+  /* cachet circulaire à droite */
+  .cta-hero__stamp {
+    position: absolute;
+    right: clamp(1rem, 4vw, 4rem);
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(170px, 18vw, 240px);
+    height: clamp(170px, 18vw, 240px);
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.3));
+  }
+  .cta-hero__stamp svg {
+    width: 100%;
+    height: 100%;
+  }
+  .cta-hero__stamp-rotate {
+    transform-origin: 100px 100px;
+    animation: ctaStampSpin 40s linear infinite;
+  }
+  @keyframes ctaStampSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @media (max-width: 1100px) {
+    .cta-hero__stamp {
+      opacity: 0.18;
+      right: -90px;
+      top: auto;
+      bottom: -60px;
+      transform: none;
+      width: 260px;
+      height: 260px;
+    }
+  }
+  @media (max-width: 700px) {
+    .cta-hero__stamp { display: none; }
+  }
+
+  /* traits & points jaunes */
+  .cta-hero__dash {
+    position: absolute;
+    background: var(--color-yellow);
+    border-radius: 2px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cta-hero__dash--1 {
+    top: 12%;
+    left: 6%;
+    width: 70px;
+    height: 4px;
+    transform: rotate(-18deg);
+    opacity: 0.75;
+    animation: ctaDashSlide 7s ease-in-out infinite alternate;
+  }
+  .cta-hero__dash--2 {
+    bottom: 22%;
+    left: 38%;
+    width: 46px;
+    height: 4px;
+    transform: rotate(14deg);
+    opacity: 0.5;
+    animation: ctaDashSlide 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes ctaDashSlide {
+    0%   { transform: rotate(-18deg) translateX(0); }
+    100% { transform: rotate(-18deg) translateX(14px); }
+  }
+  .cta-hero__dot {
+    position: absolute;
+    bottom: 16%;
+    left: 46%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 207, 6, 0.6);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* contenu */
+  .cta-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  .cta-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--r-pill);
+    background: rgba(255, 207, 6, 0.16);
+    border: 1px solid rgba(255, 207, 6, 0.4);
+    color: var(--color-yellow);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  .cta-hero__eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7);
+    animation: ctaEyebrowPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes ctaEyebrowPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7); }
+    50%      { box-shadow: 0 0 0 7px rgba(255, 207, 6, 0); }
+  }
+
+  .cta-hero__title {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: #fff;
+    margin: 1.25rem 0 0;
+    max-width: 24ch;
+  }
+
+  /* mot accentué dans le titre */
+  :global(.cta-hero__hl) {
+    position: relative;
+    display: inline-block;
+    color: var(--color-yellow);
+    font-style: italic;
+    white-space: nowrap;
+  }
+  :global(.cta-hero__hl-stroke) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    width: 100%;
+    height: 0.32em;
+    overflow: visible;
+  }
+  :global(.cta-hero__hl-stroke path) {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: ctaHeroUnderline 1.8s ease-out 0.3s forwards;
+  }
+  @keyframes ctaHeroUnderline {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .cta-hero__sub {
+    margin: 1.1rem 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+    line-height: 1.65;
+    max-width: 56ch;
+  }
+
+  /* trust chips */
+  .cta-hero__trust {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .cta-hero__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--r-pill);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.82rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .cta-hero__trust li:hover {
+    background: rgba(255, 207, 6, 0.14);
+    border-color: rgba(255, 207, 6, 0.45);
+    transform: translateY(-2px);
+  }
+  .cta-hero__trust svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-yellow);
+    flex-shrink: 0;
+  }
+
+  /* boutons */
+  .cta-hero__actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1.4rem 0.75rem 0.75rem;
+    border-radius: var(--r-pill);
+    font-family: var(--font-sans);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    line-height: 1.2;
+    border: 1.5px solid transparent;
+  }
+  .cta-btn:hover { transform: translateY(-2px); }
+
+  .cta-btn--phone {
+    background: var(--color-yellow);
+    color: var(--color-green);
+    box-shadow: 0 14px 30px -10px rgba(255, 207, 6, 0.55);
+  }
+  .cta-btn--phone:hover {
+    background: #f5c200;
+    box-shadow: 0 18px 36px -10px rgba(255, 207, 6, 0.7);
+  }
+  .cta-btn--mail {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+  }
+  .cta-btn--mail:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  .cta-btn__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(55, 92, 15, 0.18);
+    color: var(--color-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta-btn__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .cta-btn__icon--ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .cta-btn__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+  }
+  .cta-btn__lead {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(31, 53, 6, 0.7);
+  }
+  .cta-btn__lead--light {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .cta-btn__main {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.005em;
+  }
+
+  /* pied : signature + zone */
+  .cta-hero__foot {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+  }
+  .cta-hero__sig strong {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 700;
+  }
+  .cta-hero__sep {
+    color: var(--color-yellow);
+    font-weight: 700;
+  }
+
+  @media (max-width: 700px) {
+    .cta-hero {
+      margin: 1.5rem 0.5rem 0.5rem;
+      border-radius: var(--r-lg);
+    }
+    .cta-hero::before { inset: 8px; }
+    .cta-hero__title { max-width: 18ch; }
+    .cta-hero__actions { flex-direction: column; align-items: stretch; }
+    .cta-btn { justify-content: flex-start; }
+    .cta-hero__foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .cta-hero__sep { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-hero__halo,
+    .cta-hero__dash,
+    .cta-hero__eyebrow-dot,
+    .cta-hero__stamp-rotate,
+    :global(.cta-hero__hl-stroke path) {
+      animation: none !important;
+    }
+  }
+</style>
