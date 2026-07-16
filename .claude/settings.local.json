@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx astro *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4321/deratisation)",
+      "mcp__puppeteer__puppeteer_navigate",
+      "mcp__puppeteer__puppeteer_evaluate",
+      "mcp__puppeteer__puppeteer_screenshot",
+      "Bash(powershell -NoProfile -Command \"Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\")",
+      "Bash(grep -o '\\\\.drawer[a-z_-]*[^,{]*[,{]' \"C:\\\\Users\\\\monke\\\\OneDrive\\\\Bureau\\\\deratisation-noyer89\\\\dist\\\\_astro\\\\depigeonnage.YxYEtLcF.css\")",
+      "Bash(grep -o '\\\\.drawer-backdrop[a-z_-]*[^,{]*[,{]' \"C:\\\\Users\\\\monke\\\\OneDrive\\\\Bureau\\\\deratisation-noyer89\\\\dist\\\\_astro\\\\depigeonnage.YxYEtLcF.css\")",
+      "Bash(grep *)",
+      "Bash(node -e \"const sharp=require\\('sharp'\\);sharp\\('src/assets/accueil/BOOSTER-NOTORIETE-668h.webp'\\).metadata\\(\\).then\\(m=>console.log\\(m.width+'x'+m.height\\)\\)\")",
+      "mcp__puppeteer__puppeteer_hover"
+    ]
+  }
+}
