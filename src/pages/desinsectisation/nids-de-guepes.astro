@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgGuepe from '../../assets/guepes_frelons/IMG_20200906_164131_SAS_BONNY_gu_pe_ma_onne-96888b12-2880w.jpg';
+
+const guepeEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'Bien identifier',
+    title: 'Guêpes, guêpes maçonnes et nids',
+    intro: "Selon l'espèce et l'emplacement du nid, l'approche diffère. Un diagnostic évite les erreurs de traitement et sécurise l'intervention.",
+    items: [
+      { title: 'La guêpe commune', body: "Elle installe son nid dans le sol, les cavités, sous les toitures ou dans les volets. Agressive lorsqu'on s'approche, elle pique à répétition." },
+      { title: 'La guêpe maçonne', body: "Solitaire, elle construit de petits nids de terre sur les murs et façades. Moins agressive, mais souvent confondue avec d'autres espèces." },
+      { title: 'Où se cachent les nids ?', body: "Sols, greniers, cheminées, coffres de volets roulants, haies : les nids sont parfois difficiles d'accès et nécessitent un matériel adapté." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques & dangers',
+    title: 'Pourquoi agir sans tarder',
+    items: [
+      { title: 'Piqûres répétées', body: "Une guêpe pique plusieurs fois et alerte la colonie : un nid dérangé peut provoquer de multiples piqûres en quelques secondes." },
+      { title: 'Risque allergique', body: "Chez les personnes sensibles, une piqûre peut déclencher une réaction grave nécessitant une prise en charge immédiate." },
+      { title: 'Nid proche des habitants', body: "Un nid près d'une terrasse, d'une fenêtre ou d'un lieu de passage devient vite un danger, surtout avec des enfants ou des animaux." },
+      { title: 'Colonie en croissance', body: "Plus l'été avance, plus la colonie grossit : intervenir tôt, c'est intervenir plus simplement et plus sûrement." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: "Comment se déroule la destruction d'un nid de guêpes",
+    items: [
+      { title: 'Localisation du nid', body: "Nous repérons le nid, identifions l'espèce et évaluons l'accès pour choisir la technique la plus sûre." },
+      { title: 'Approche protégée', body: "En combinaison de protection intégrale, à la perche ou à la nacelle selon la hauteur, nous approchons le nid sans nous exposer." },
+      { title: 'Traitement ciblé', body: "Nous injectons un produit adapté directement dans le nid pour neutraliser rapidement la colonie." },
+      { title: 'Retrait & conseils', body: "Nous retirons le nid lorsque c'est possible et vous conseillons pour éviter une réinstallation." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Sécurité : ne tentez jamais de détruire un nid de guêpes vous-même, en particulier en hauteur ou près d'une entrée. L'intervention exige une combinaison de protection, un matériel adapté et un savoir-faire. SAS BONNY, entreprise diplômée, agréée Certibiocide et assurée, intervient en toute sécurité, y compris à la nacelle 20 m.",
+  },
+  {
+    type: 'checklist',
+    alt: true,
+    eyebrow: 'Prévention',
+    title: 'Limiter le risque autour de chez vous',
+    items: [
+      "Inspectez régulièrement greniers, volets et avant-toits au printemps.",
+      "Bouchez les petits trous de façade et de toiture avant l'été.",
+      "Ne laissez pas de nourriture ni de boissons sucrées à l'air libre.",
+      "Videz et couvrez les poubelles extérieures.",
+      "Gardez vos distances avec un nid actif et n'obstruez pas son entrée.",
+      "Au moindre nid, faites appel à un professionnel équipé.",
+    ],
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur les nids de guêpes',
+    items: [
+      { q: 'Intervenez-vous rapidement ?', a: "Oui, nous intervenons 7j/7. Un nid de guêpes proche d'une habitation présente un danger réel, surtout en fin d'été lorsque la colonie est nombreuse." },
+      { q: 'Et si le nid est en hauteur ou dans une cheminée ?', a: "Notre nacelle élévatrice de 20 m et nos perches télescopiques nous permettent de traiter les nids difficiles d'accès en toute sécurité." },
+      { q: 'Faut-il détruire une guêpe maçonne ?', a: "La guêpe maçonne est solitaire et peu agressive : elle ne justifie pas toujours une destruction. Notre diagnostic permet d'adapter la réponse à la situation réelle." },
+      { q: 'Dans quel secteur intervenez-vous ?', a: "SAS BONNY intervient dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre, notamment à Auxerre, Avallon, Tonnerre, Chablis et les communes alentour." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Destruction de nids de guêpes à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas détruit vos nids de guêpes dans l'Yonne : intervention rapide et sécurisée, à la nacelle 20 m si nécessaire, par un professionnel diplômé, agréé Certibiocide et assuré."
+>
+  <ServiceHero
+    chip="Guêpes — intervention sécurisée"
+    titleBefore="Destruction de nids de"
+    highlight="guêpes"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Nid dans le sol, sous un toit, dans un volet ou en hauteur : nous neutralisons la colonie rapidement et en sécurité, dans le respect des règles de l'art."
+    ctaLabel="Je fais détruire un nid de guêpes"
+    stampText="GUÊPES • FRELONS • 24H/24 • GUÊPES • FRELONS • 24H/24 •"
+  />
+
+  <ServiceLead
+    lead={`Un <strong>nid de guêpes</strong> près de chez vous n'est jamais anodin : dérangées, les guêpes piquent à répétition et alertent toute la colonie. Plutôt que de prendre des risques, confiez la <a href="/desinsectisation">désinsectisation</a> à un professionnel équipé. SAS BONNY intervient rapidement dans toute l'Yonne.`}
+    image={imgGuepe}
+    imageAlt="Intervention de SAS Bonny sur un nid de guêpe maçonne"
+    eyebrow="Un nid, plusieurs espèces"
+    title="Guêpe commune ou guêpe maçonne ?"
+    paras={[
+      "La guêpe commune niche dans le sol, les cavités, sous les toitures ou dans les coffres de volets, et se montre agressive dès qu'on approche. La guêpe maçonne, solitaire, construit de petits nids de terre sur les façades et se révèle beaucoup moins dangereuse.",
+      "Identifier l'espèce et localiser le nid est essentiel pour choisir le bon traitement. Notre nacelle élévatrice de 20 m nous permet d'atteindre les nids en hauteur, et notre agrément Certibiocide garantit une intervention maîtrisée.",
+    ]}
+  />
+
+  <EnrichBlocks sections={guepeEnrich} />
+
+  <FinalCTA
+    eyebrow="Un nid de guêpes chez vous ?"
+    title="Une intervention *rapide* et sécurisée."
+    subtitle="Ne prenez pas de risque : on se déplace vite dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Nacelle 20 m, professionnel diplômé et assuré. Diagnostic offert."
+  />
+</Layout>

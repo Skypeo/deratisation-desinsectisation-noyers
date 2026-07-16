@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { villes } from '../../data/villes';
+import type { Ville } from '../../data/villes';
+
+import imgVille from '../../assets/accueil/IMG_20200411_114915_SAS_BONNY_intervention_C_te_d_Or___Copie-4fde1428-1920w.jpg';
+
+export function getStaticPaths() {
+  return villes.map((v) => ({ params: { ville: v.slug }, props: { v } }));
+}
+
+const { v } = Astro.props as { v: Ville };
+
+const enrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: `Nos prestations à ${v.nom}`,
+    title: `Un interlocuteur unique pour tous vos nuisibles à ${v.nom}`,
+    intro: `Particuliers, professionnels, collectivités et copropriétés : SAS BONNY couvre l'ensemble des besoins de gestion des nuisibles à ${v.nom} et ses environs.`,
+    items: [
+      { title: 'Dératisation', body: "Traitement des rats et des souris, en lutte raisonnée, avec appâtage sécurisé et colmatage des accès." },
+      { title: 'Désinsectisation', body: "Cafards, punaises de lit, guêpes, frelons, chenilles processionnaires… un traitement adapté à chaque insecte." },
+      { title: 'Désinfection', body: "Assainissement de logements et de locaux, nettoyage de logements insalubres et évacuation d'encombrants." },
+      { title: 'Dépigeonnage & hauteur', body: "Filets et pics anti-pigeons, nettoyage de fientes, destruction de nids en hauteur à la nacelle 20 m." },
+    ],
+  },
+  {
+    type: 'note',
+    text: `Pourquoi nous choisir à ${v.nom} ? Une entreprise diplômée, certifiée VERITAS et agréée Certibiocide, qui intervient 7j/7 et 24h/24 sur ${v.departement} et les départements limitrophes. Un matériel professionnel, dont une nacelle élévatrice de 20 m, et des interventions couvertes par les assurances.`,
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: `SAS BONNY à ${v.nom}`,
+    items: [
+      { q: `Intervenez-vous rapidement à ${v.nom} ?`, a: `Oui. Depuis notre base de Noyers-sur-Serein, nous intervenons 7j/7 à ${v.nom} et dans ses environs, avec une réactivité adaptée à l'urgence de votre situation.` },
+      { q: `Quelles prestations proposez-vous à ${v.nom} ?`, a: `Dératisation, désinsectisation, désinfection, dépigeonnage, traitement du bois et de la mérule, location de nacelle avec chauffeur : l'ensemble de nos prestations est disponible à ${v.nom}.` },
+      { q: `Intervenez-vous pour les professionnels et collectivités à ${v.nom} ?`, a: `Oui, pour les particuliers comme pour les restaurants, commerces, syndics, copropriétés et collectivités de ${v.nom}, avec un suivi possible pour les professionnels.` },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Dératisation, désinsectisation & désinfection à ${v.nom} (${v.cp})`}
+  description={`SAS Bonny Thomas, entreprise diplômée de gestion des nuisibles à ${v.nom} — ${v.departement}. Dératisation, désinsectisation, désinfection, dépigeonnage : intervention 7j/7, professionnel agréé et assuré.`}
+>
+  <ServiceHero
+    chip={`Intervention à ${v.nom}`}
+    titleBefore="Dératisation, désinsectisation et"
+    highlight="désinfection"
+    titleAfter={`à ${v.nom}`}
+    sub={`Entreprise diplômée de gestion des nuisibles, SAS BONNY intervient 7j/7 à ${v.nom} (${v.departement}) : rongeurs, insectes, désinfection, dépigeonnage et interventions en hauteur.`}
+    ctaLabel={`Je demande une intervention à ${v.nom}`}
+    stampText={`${v.nom.toUpperCase()} • 24H/24 • 7J/7 • ${v.nom.toUpperCase()} • 24H/24 •`}
+  />
+
+  <ServiceLead
+    lead={`${v.intro} Retrouvez à ${v.nom} nos prestations de <a href="/deratisation">dératisation</a>, <a href="/desinsectisation">désinsectisation</a>, <a href="/desinfection">désinfection</a> et <a href="/depigeonnage">dépigeonnage</a>.`}
+    image={imgVille}
+    imageAlt={`SAS Bonny, gestion des nuisibles à ${v.nom}`}
+    eyebrow={v.departement}
+    title={`SAS BONNY, votre expert des nuisibles à ${v.nom}`}
+    paras={[
+      v.contexte,
+      "Entreprise familiale diplômée, nous mettons au service de nos clients plusieurs années d'expérience de terrain, une connaissance fine du comportement des nuisibles et un matériel professionnel — dont une nacelle élévatrice de 20 m pour les interventions en hauteur.",
+    ]}
+  />
+
+  <EnrichBlocks sections={enrich} />
+
+  <FinalCTA
+    eyebrow={`Un nuisible à ${v.nom} ?`}
+    title="Une intervention *rapide* et professionnelle."
+    subtitle={`Diagnostic offert à ${v.nom} et dans les environs. Entreprise diplômée, agréée Certibiocide et assurée. Intervention 7j/7.`}
+  />
+</Layout>

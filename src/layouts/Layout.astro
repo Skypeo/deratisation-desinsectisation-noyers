@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FloatingCTA from '../components/FloatingCTA.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { contact } from '../data/navigation';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'SAS Bonny Thomas — Spécialiste de la gestion des nuisibles à Noyers (Yonne 89). Dératisation, désinsectisation, désinfection, dépigeonnage.' } = Astro.props;
+const fullTitle = `${title} | ${contact.company}`;
+
+const siteUrl = Astro.site?.href ?? 'https://www.deratisation-noyer89.fr/';
+
+// Données structurées LocalBusiness (présentes sur toutes les pages)
+const localBusinessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PestControlService',
+  '@id': siteUrl,
+  name: contact.company,
+  image: new URL('/logo-sas-bonny-thomas-168w.webp', siteUrl).href,
+  url: siteUrl,
+  telephone: contact.phoneRaw,
+  email: contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '28 Rue de la Gare',
+    postalCode: '89310',
+    addressLocality: 'Noyers-sur-Serein',
+    addressRegion: 'Yonne',
+    addressCountry: 'FR',
+  },
+  areaServed: ["Yonne", "Côte-d'Or", "Aube", "Nièvre", 'Auxerre', 'Sens', 'Avallon', 'Tonnerre', 'Chablis', 'Montbard', 'Dijon', 'Troyes', 'Nevers'],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  sameAs: [contact.facebook],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/webp" href="/logo-sas-bonny-thomas-168w.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, siteUrl).href} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+  </head>
+  <body>
+    <Navbar />
+    <Breadcrumb />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <FloatingCTA />
+  </body>
+</html>

@@ -1,0 +1,1293 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../data/navigation';
+import FinalCTA from '../components/FinalCTA.astro';
+import EnrichBlocks from '../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../components/EnrichBlocks.astro';
+
+import imgComment from '../assets/deratisation/IMG_20200403_150400_SAS_BONNY_d_gats_caus_s_par_des_rongeurs___Copie-307d860b-2880w.jpg';
+import imgDiplome from '../assets/accueil/BOOSTER-NOTORIETE-668h.webp';
+
+const deratEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'Les nuisibles concernés',
+    title: 'Rats et souris : bien identifier pour bien traiter',
+    intro: "Une dératisation efficace commence par l'identification de l'espèce présente. Rats et souris n'ont ni le même comportement, ni les mêmes habitudes, ni les mêmes cachettes : c'est ce qui détermine la stratégie de traitement.",
+    items: [
+      { title: 'Le rat brun (surmulot)', body: "Le plus répandu. Bon nageur, il vit près du sol, dans les caves, égouts et vides sanitaires. Méfiant et néophobe, il exige un appâtage progressif et bien positionné." },
+      { title: 'Le rat noir', body: "Plus agile et grimpeur, il s'installe volontiers dans les combles, charpentes et faux plafonds. Sa présence en hauteur oriente le plan de traitement." },
+      { title: 'La souris grise', body: "Petite et très prolifique, elle se faufile par le moindre interstice. Curieuse, elle explore de nombreux points : le traitement repose sur une multiplication des postes." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques sanitaires & dégâts',
+    title: "Pourquoi il ne faut pas laisser l'invasion s'installer",
+    items: [
+      { title: 'Maladies transmissibles', body: "Rats et souris peuvent véhiculer leptospirose, salmonellose ou hantavirus, par contact avec leurs urines, déjections ou poils. Un risque réel pour les habitants comme pour les salariés." },
+      { title: "Dégâts matériels & risque d'incendie", body: "Les rongeurs rongent en permanence : câbles électriques, gaines, isolants, cloisons, canalisations. Un câble dénudé, c'est un risque de court-circuit et d'incendie." },
+      { title: 'Contamination alimentaire', body: "Denrées souillées, emballages percés, stocks contaminés : dans la restauration et l'agroalimentaire, la présence de rongeurs engage aussi la conformité hygiène." },
+      { title: 'Une prolifération très rapide', body: "Une femelle peut avoir plusieurs portées par an. Sans intervention, quelques individus deviennent vite une colonie difficile à maîtriser." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: "Comment se déroule une dératisation SAS BONNY",
+    intro: "Une dératisation de qualité se réalise en plusieurs étapes et sur plusieurs jours. Nous pratiquons la lutte raisonnée : traiter juste, sans acharnement, dans le respect de l'animal et de la législation.",
+    items: [
+      { title: 'Diagnostic & expertise', body: "Nous déterminons l'espèce, le nombre de sujets et le taux d'infestation à partir des indices relevés (terriers, traces, déjections, points de passage)." },
+      { title: 'Plan sanitaire adapté', body: "En fonction du diagnostic, nous établissons un plan équilibré : nature des produits, dosage et emplacement des postes selon la configuration des lieux." },
+      { title: 'Appâtage raisonné & sécurisé', body: "Nous posons des postes d'appâtage sécurisés, inaccessibles aux enfants et aux animaux domestiques. Nous privilégions cette approche aux pièges mécaniques pour limiter la souffrance animale." },
+      { title: 'Contrôle & suivi', body: "Nous repassons pour vérifier la consommation, réajuster si besoin et confirmer que le nuisible est complètement maîtrisé." },
+      { title: 'Prévention & exclusion', body: "Nous identifions les points d'entrée à colmater pour éviter toute réinfestation et vous conseillons sur les bons réflexes à adopter." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Matériel & solutions',
+    title: 'Des solutions adaptées à chaque situation',
+    items: [
+      { title: "Postes d'appâtage sécurisés", body: "Stations verrouillées qui protègent l'appât des intempéries et le rendent inaccessible aux non-cibles — indispensables en présence d'enfants ou d'animaux." },
+      { title: 'Traitement raisonné', body: "Des anticoagulants professionnels dosés au plus juste, appliqués par un intervenant agréé Certibiocide, pour une efficacité maîtrisée." },
+      { title: 'Colmatage & exclusion', body: "Rebouchage des accès, grillages et protections des points sensibles : la meilleure façon d'éviter le retour des rongeurs." },
+      { title: 'Contrat de suivi', body: "Pour les professionnels (restauration, agroalimentaire, collectivités), un suivi régulier avec traçabilité, en cohérence avec vos obligations d'hygiène." },
+    ],
+  },
+  {
+    type: 'checklist',
+    eyebrow: 'Prévention',
+    title: 'Nos conseils pour éviter le retour des rongeurs',
+    items: [
+      "Bouchez les fissures, passages de gaines et espaces sous les portes.",
+      "Stockez les aliments dans des contenants hermétiques.",
+      "Ne laissez pas traîner de restes ni de gamelles d'animaux la nuit.",
+      "Sortez et fermez correctement vos poubelles.",
+      "Éliminez les points d'eau accessibles (fuites, coupelles).",
+      "Débroussaillez et rangez les abords (bois, encombrants).",
+      "Inspectez régulièrement caves, combles et vides sanitaires.",
+      "Au moindre indice (bruit, déjection), agissez vite : c'est plus simple et moins coûteux.",
+    ],
+  },
+  {
+    type: 'note',
+    text: "Réglementation : la lutte contre les rongeurs fait appel à des produits biocides dont l'usage est strictement encadré. SAS BONNY est agréée Certibiocide et applique la lutte raisonnée, dans le respect de la législation et des arrêtés préfectoraux. Faire appel à une entreprise diplômée, c'est aussi la garantie d'une intervention couverte par les assurances en cas de préjudice.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur la dératisation',
+    items: [
+      { q: 'Combien de temps dure une dératisation ?', a: "Une dératisation de qualité se déroule sur plusieurs jours et nécessite généralement plusieurs passages : un premier pour le diagnostic et l'appâtage, puis un ou plusieurs contrôles pour s'assurer que l'infestation est totalement maîtrisée." },
+      { q: 'Les appâts sont-ils dangereux pour mes animaux et mes enfants ?', a: "Nous utilisons des postes d'appâtage sécurisés et verrouillés, conçus pour rester inaccessibles aux enfants et aux animaux domestiques. Le positionnement et le dosage sont réalisés par un intervenant agréé Certibiocide." },
+      { q: "Comment savoir si j'ai des rats ou des souris ?", a: "Les indices diffèrent : taille des déjections, bruits (grattements en hauteur pour le rat noir, trottinements pour la souris), traces de gras le long des murs, dégâts sur les câbles ou les denrées. Notre diagnostic permet d'identifier précisément l'espèce." },
+      { q: 'Intervenez-vous pour les professionnels ?', a: "Oui. Nous intervenons chez les particuliers comme pour les restaurants, commerces, communes, collectivités et industriels, avec des solutions de suivi adaptées à leurs obligations d'hygiène." },
+      { q: 'Dans quel secteur intervenez-vous ?', a: "SAS BONNY intervient 7j/7 dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre, notamment à Auxerre, Avallon, Tonnerre, Chablis, Montbard et les communes alentour." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Dératisation à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas — Dératiseur professionnel diplômé à Noyers (Yonne 89). Intervention 7j/7 et 24h/24 pour particuliers, restaurants, communes, entreprises."
+>
+  <!-- ===================== HERO (sans image) ===================== -->
+  <section class="hero">
+    <!-- pattern dot subtil -->
+    <svg class="hero__pattern" aria-hidden="true">
+      <defs>
+        <pattern id="heroDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1" fill="rgba(255,255,255,0.18)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#heroDots)"/>
+    </svg>
+
+    <!-- formes lumineuses -->
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+
+    <!-- lignes diagonales décoratives -->
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <!-- traits jaunes flottants -->
+    <span class="hero__deco hero__deco--1" aria-hidden="true"></span>
+    <span class="hero__deco hero__deco--2" aria-hidden="true"></span>
+
+    <!-- cachet circulaire à droite -->
+    <div class="hero__stamp" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <path id="stampPath" d="M 110,110 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"/>
+        </defs>
+        <!-- groupe rotatif : anneaux + texte courbe -->
+        <g class="hero__stamp-rotate">
+          <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,207,6,0.55)" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,207,6,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
+          <text font-family="Open Sans, sans-serif" font-size="13.5" font-weight="700" fill="var(--color-yellow)" letter-spacing="6">
+            <textPath href="#stampPath" startOffset="0">
+              DÉRATISATION • 24H/24 • 7J/7 • DÉRATISATION • 24H/24 • 7J/7 •
+            </textPath>
+          </text>
+        </g>
+        <!-- centre fixe -->
+        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,207,6,0.7)" stroke-width="2"/>
+        <g transform="translate(110 110)">
+          <text text-anchor="middle" y="-14" font-family="Merriweather, serif" font-weight="900" font-size="22" fill="var(--color-yellow)" letter-spacing="3">SAS</text>
+          <text text-anchor="middle" y="10" font-family="Merriweather, serif" font-weight="900" font-size="18" fill="rgba(255,255,255,0.95)" letter-spacing="1.5">BONNY</text>
+          <line x1="-26" y1="18" x2="26" y2="18" stroke="var(--color-yellow)" stroke-width="1.5"/>
+          <text text-anchor="middle" y="34" font-family="Open Sans, sans-serif" font-weight="700" font-size="10" fill="rgba(255,255,255,0.78)" letter-spacing="2.5">YONNE · 89</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container hero__content">
+      <span class="hero__chip">
+        <span class="hero__chip-dot" aria-hidden="true"></span>
+        Dératisation 24h/24 — 7j/7
+      </span>
+      <h1 class="hero__title">
+        Consultez nos services professionnels en
+        <span class="hero__hl">
+          dératisation
+          <svg class="hero__hl-stroke" viewBox="0 0 280 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 60 4, 140 4, 278 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        à Auxerre
+      </h1>
+      <p class="hero__sub">
+        Diplômé · Certibiocide · Lutte raisonnée — Intervention rapide dans l'Yonne, la Côte d'Or, l'Aube et la Nièvre.
+      </p>
+      <div class="hero__actions">
+        <a href={`tel:${contact.phoneRaw}`} class="btn btn--yellow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Je fais appel à un dératiseur professionnel
+        </a>
+        <a href={`mailto:${contact.email}`} class="btn btn--ghost-light">Devis gratuit</a>
+      </div>
+
+      <!-- mini-stats sous le hero -->
+      <ul class="hero__stats" aria-label="Chiffres clés">
+        <li>
+          <span class="hero__stat-num">24/7</span>
+          <span class="hero__stat-lab">Intervention</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">4</span>
+          <span class="hero__stat-lab">Départements couverts</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">100%</span>
+          <span class="hero__stat-lab">Diplômé &amp; certifié</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro">
+    <!-- déco arrière-plan -->
+    <svg class="intro__dots intro__dots--tl" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsTL" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-green)" opacity="0.18"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsTL)"/>
+    </svg>
+    <svg class="intro__dots intro__dots--br" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsBR" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-yellow)" opacity="0.55"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsBR)"/>
+    </svg>
+
+    <div class="container intro__inner">
+      <span class="intro__deco" aria-hidden="true">
+        <svg width="60" height="14" viewBox="0 0 60 14" fill="none">
+          <path d="M2 8 C 12 3, 28 3, 58 7" stroke="var(--color-yellow)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <p class="intro__lead">
+        La dératisation consiste à supprimer la présence de rats, souris ou tout autre rongeur de votre domicile ou local professionnel. En effet, ces nuisibles doivent être traités rapidement pour éviter toute prolifération, mais aussi dans un souci d'hygiène et de protection de votre logement. Les rats et souris rongent les matériaux, s'attaquent aux câbles, fils électriques, cartons, tissus ou encore denrées périssables dans vos placards. Ne vous laissez pas envahir : contactez SAS BONNY pour une dératisation ou une <a href="/desinfection">désinfection</a> !
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== COMMENT ===================== -->
+  <section class="block">
+    <span class="block__num" aria-hidden="true">01</span>
+    <span class="block__blob block__blob--y" aria-hidden="true"></span>
+    <div class="container block__inner">
+      <div class="block__media">
+        <span class="block__corner block__corner--tl" aria-hidden="true"></span>
+        <span class="block__corner block__corner--br" aria-hidden="true"></span>
+        <Image src={imgComment} alt="" class="block__img" widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="block__text">
+        <span class="block__eyebrow">Notre méthode</span>
+        <h2 class="block__title">Comment se déroule une dératisation ?</h2>
+        <p>
+          SAS BONNY se déplace 24h/24 et 7j/7, principalement chez les particuliers, mais également chez les professionnels (entreprises, restaurants, bureaux, communes…). Nous venons tout d'abord réaliser une expertise précise afin de déterminer le nombre de rats et/ou de souris présents. Nombre de terriers, traces, déjections…, autant d'indications pour nous permettre de calculer le taux d'infestation.
+        </p>
+        <p>
+          Ensuite, grâce à ces informations, nous pouvons réaliser un plan sanitaire équilibré. Cela nous permet de réaliser un appâtage en fonction du nombre de sujets, pour mettre une masse de produit adapté. Nous pratiquons la lutte raisonnée, c'est-à-dire que nous ne nous acharnons pas sur les animaux, car même si ce sont des nuisibles, nous respectons l'animal. Dans cette optique, nous évitons les pièges mécaniques pour éviter la souffrance animale.
+        </p>
+        <p>
+          N'hésitez pas à nous poser des questions au <a href={`tel:${contact.phoneRaw}`} class="link-phone">{contact.phone}</a> sur nos services en dératisation et <a href="/depigeonnage" class="link-inline">dépigeonnage</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ICÔNES ANIMÉES ===================== -->
+  <section class="badges">
+    <svg class="badges__pattern" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><pattern id="badgeDots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="var(--color-green)" opacity="0.12"/></pattern></defs>
+      <rect width="120" height="120" fill="url(#badgeDots)"/>
+    </svg>
+    <span class="badges__deco-line" aria-hidden="true"></span>
+    <span class="badges__deco-dot" aria-hidden="true"></span>
+
+    <div class="container">
+      <h2 class="badges__title">
+        Nos
+        <span class="badges__hl">engagements
+          <svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 60 4, 140 4, 258 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h2>
+      <ul class="badges__list">
+        <!-- Devis gratuit -->
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-devis-paper" d="M18 10h20l10 10v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+              <polyline class="i-devis-corner" points="38 10 38 20 48 20"/>
+              <line class="i-devis-l1" x1="22" y1="32" x2="40" y2="32"/>
+              <line class="i-devis-l2" x1="22" y1="40" x2="40" y2="40"/>
+              <circle class="i-devis-plus" cx="44" cy="48" r="8" fill="var(--color-yellow)" stroke="none"/>
+              <line class="i-devis-plus-h" x1="40" y1="48" x2="48" y2="48" stroke="var(--color-green)"/>
+              <line class="i-devis-plus-v" x1="44" y1="44" x2="44" y2="52" stroke="var(--color-green)"/>
+            </svg>
+          </div>
+          <span class="badge__label">Devis gratuit</span>
+        </li>
+
+        <!-- 24h / 7j : horloge + soleil/lune qui pivotent -->
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- cadran -->
+              <circle cx="32" cy="34" r="18"/>
+              <!-- marques 12/3/6/9 -->
+              <line x1="32" y1="18" x2="32" y2="21"/>
+              <line x1="32" y1="47" x2="32" y2="50"/>
+              <line x1="14" y1="34" x2="17" y2="34"/>
+              <line x1="47" y1="34" x2="50" y2="34"/>
+              <!-- aiguilles qui tournent -->
+              <g class="i-clock-hands">
+                <line class="i-hand i-hand--h" x1="32" y1="34" x2="32" y2="25"/>
+                <line class="i-hand i-hand--m" x1="32" y1="34" x2="40" y2="34"/>
+              </g>
+              <!-- centre -->
+              <circle cx="32" cy="34" r="1.6" fill="currentColor" stroke="none"/>
+              <!-- soleil/lune qui orbite -->
+              <g class="i-orbit">
+                <!-- soleil -->
+                <g class="i-sun-mini" stroke-width="2.2">
+                  <circle cx="32" cy="10" r="4" fill="var(--color-yellow)" stroke="none"/>
+                  <line x1="32" y1="2" x2="32" y2="4" stroke="var(--color-yellow)"/>
+                  <line x1="40" y1="10" x2="42" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="24" y1="10" x2="22" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="26.5" y1="4.5" x2="25" y2="3" stroke="var(--color-yellow)"/>
+                  <line x1="37.5" y1="4.5" x2="39" y2="3" stroke="var(--color-yellow)"/>
+                </g>
+                <!-- lune (opposée, en bas) -->
+                <path class="i-moon-mini" d="M32 50a5 5 0 1 0 5 5 4 4 0 0 1-5-5z" fill="rgba(55,92,15,0.25)" stroke="var(--color-green)" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="badge__label">24h/24 et 7j/7</span>
+        </li>
+
+        <!-- Bien-être animal : souris profil museau pointu -->
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- corps : museau pointu à gauche + grosse arrière -->
+              <path class="i-mouse-body" d="M 4 40 C 6 32, 14 26, 22 26 C 32 26, 56 28, 56 40 C 56 48, 48 50, 40 50 L 18 50 C 10 50, 2 46, 4 40 Z" fill="rgba(55,92,15,0.1)"/>
+              <!-- grande oreille ronde -->
+              <circle class="i-mouse-ear" cx="22" cy="20" r="6.5" fill="rgba(55,92,15,0.18)"/>
+              <circle cx="22" cy="20" r="2.8" fill="rgba(55,92,15,0.42)" stroke="none"/>
+              <!-- oeil bien visible -->
+              <circle class="i-mouse-eye" cx="14" cy="34" r="2" fill="currentColor" stroke="none"/>
+              <!-- nez à la pointe -->
+              <circle cx="5.5" cy="40" r="1.8" fill="currentColor" stroke="none"/>
+              <!-- moustaches -->
+              <line class="i-mouse-whisker" x1="6" y1="42" x2="-1" y2="44"/>
+              <line class="i-mouse-whisker" x1="7" y1="44" x2="0" y2="48"/>
+              <!-- queue longue qui boucle -->
+              <path class="i-mouse-tail" d="M 56 44 C 64 44, 64 30, 56 28"/>
+              <!-- coeur jaune flottant au-dessus -->
+              <path class="i-mouse-heart" d="M 46 8 c 0-2.2 1.8-4 4-4 s 4 1.8 4 4 c 0 2.4-3 5.2-4 6.2 c -1-1-4-3.8-4-6.2 z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Bien-être animal</span>
+        </li>
+
+        <!-- Certibiocide : feuille pointue en biais -->
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="i-leaf">
+                <!-- forme feuille : pointe nette en haut-droite, base arrondie en bas-gauche -->
+                <path d="M 56 6
+                         C 30 6, 8 26, 8 46
+                         C 8 54, 14 58, 22 58
+                         C 44 58, 58 38, 56 14
+                         C 56 10, 56 8, 56 6 Z"
+                      fill="rgba(55,92,15,0.14)"/>
+                <!-- tige -->
+                <path class="i-leaf-stem" d="M 8 58 L 4 62"/>
+                <!-- nervure centrale -->
+                <path class="i-leaf-vein" d="M 54 8 C 40 18, 26 32, 12 54"/>
+                <!-- nervures secondaires -->
+                <path class="i-leaf-vein-s" d="M 46 18 L 50 12"/>
+                <path class="i-leaf-vein-s" d="M 36 28 L 46 24"/>
+                <path class="i-leaf-vein-s" d="M 26 38 L 42 36"/>
+                <path class="i-leaf-vein-s" d="M 18 48 L 32 46"/>
+              </g>
+              <!-- goutte d'eau -->
+              <path class="i-drop" d="M 14 14 C 14 11, 17 8, 17 8 C 17 8, 20 11, 20 14 A 3 3 0 0 1 14 14 Z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Agréé Certibiocide<br/>traitements raisonnés</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== DIPLÔMÉ ===================== -->
+  <section class="block block--alt">
+    <span class="block__num block__num--right" aria-hidden="true">02</span>
+    <span class="block__blob block__blob--g" aria-hidden="true"></span>
+    <div class="container block__inner block__inner--reverse block__inner--portrait">
+      <div class="block__media block__media--portrait">
+        <span class="block__corner block__corner--tr" aria-hidden="true"></span>
+        <span class="block__corner block__corner--bl" aria-hidden="true"></span>
+        <Image src={imgDiplome} alt="" class="block__img" widths={[260, 300]} sizes="300px" />
+      </div>
+      <div class="block__text">
+        <span class="block__eyebrow">Sérénité &amp; assurance</span>
+        <h2 class="block__title">Faire appel à un dératiseur diplômé</h2>
+        <p>
+          Choisir un bon dératiseur professionnel n'est pas chose facile. Il existe de nombreuses entreprises sur ce marché et il est parfois compliqué de savoir à qui confier une dératisation. En faisant appel à SAS BONNY, vous vous assurez les services d'un professionnel diplômé. C'est important, notamment par rapport aux assurances.
+        </p>
+        <p>
+          De nombreuses entreprises dites de dératisation ne sont pas diplômées et, en cas de problèmes juridiques, vous ne serez pas couvert. Voilà pourquoi il est important de faire appel à une entreprise qui dispose de compétences et de connaissances au cœur de ce métier afin de comprendre les réels enjeux et d'offrir un service de qualité aux clients.
+        </p>
+        <p>
+          Nous pratiquons la lutte raisonnée ainsi que des méthodes visant à protéger l'animal au maximum, toujours dans le respect de la législation et des arrêtés préfectoraux. SAS BONNY intervient également pour la <a href="/desinsectisation" class="link-inline">désinsectisation</a> et la <a href="/desinfection" class="link-inline">désinfection</a>.
+        </p>
+        <p>
+          N'hésitez pas à nous poser des questions au <a href={`tel:${contact.phoneRaw}`} class="link-phone">{contact.phone}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTENU ENRICHI ===================== -->
+  <EnrichBlocks sections={deratEnrich} />
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <FinalCTA
+    eyebrow="Un doute, un bruit, une trace ?"
+    title="Une intervention *rapide*, une tranquillité retrouvée."
+    subtitle="Contactez-nous, on se déplace rapidement dans l'Yonne, la Côte d'Or, l'Aube et la Nièvre. Diagnostic offert."
+  />
+</Layout>
+
+<style>
+  /* =========================================
+     Boutons partagés
+     ========================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.6rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+  }
+  @media (max-width: 700px) {
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.88rem; }
+    .hero__actions .btn { width: 100%; }
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--yellow {
+    background: var(--color-yellow);
+    color: var(--color-green);
+    box-shadow: 0 8px 20px -5px rgba(255, 207, 6, 0.5);
+  }
+  .btn--yellow:hover {
+    background: #f5c200;
+    box-shadow: 0 12px 28px -5px rgba(255, 207, 6, 0.65);
+  }
+  .btn--ghost-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .btn--ghost-light:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+  }
+
+  .link-phone {
+    color: var(--color-green);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-yellow);
+    transition: color 0.2s ease;
+  }
+  .link-phone:hover { color: #2a4708; }
+  .link-inline {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 207, 6, 0.7);
+    text-underline-offset: 3px;
+  }
+  .link-inline:hover { text-decoration-color: var(--color-yellow); }
+
+  /* =========================================
+     HERO (text-first, sans image)
+     ========================================= */
+  .hero {
+    position: relative;
+    margin: 1rem;
+    border-radius: var(--r-xl);
+    min-height: clamp(440px, 60vh, 560px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    background:
+      radial-gradient(circle at 85% 18%, rgba(255, 207, 6, 0.22), transparent 50%),
+      radial-gradient(circle at 12% 92%, rgba(255, 255, 255, 0.06), transparent 45%),
+      linear-gradient(135deg, #1f3506 0%, var(--color-green) 50%, #4a7515 100%);
+  }
+  .hero__pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(60deg, transparent 0, transparent 80px, rgba(255,255,255,0.045) 80px, rgba(255,255,255,0.045) 81px);
+    mask-image: linear-gradient(135deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+  .hero__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero__blob--1 {
+    width: 360px;
+    height: 360px;
+    background: rgba(255, 207, 6, 0.28);
+    top: -110px;
+    right: 14%;
+    animation: blobFloat 14s ease-in-out infinite alternate;
+  }
+  .hero__blob--2 {
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.08);
+    bottom: -80px;
+    left: 18%;
+    animation: blobFloat 18s ease-in-out infinite alternate-reverse;
+  }
+  .hero__blob--3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(74, 117, 21, 0.6);
+    top: 40%;
+    left: -60px;
+    animation: blobFloat 22s ease-in-out infinite alternate;
+  }
+  @keyframes blobFloat {
+    0%   { transform: translate(0,0) scale(1); }
+    100% { transform: translate(40px,-30px) scale(1.1); }
+  }
+
+  /* petits traits jaunes flottants */
+  .hero__deco {
+    position: absolute;
+    background: var(--color-yellow);
+    border-radius: 2px;
+    z-index: 1;
+    opacity: 0.7;
+  }
+  .hero__deco--1 {
+    width: 80px;
+    height: 4px;
+    top: 22%;
+    left: 4%;
+    transform: rotate(-12deg);
+    animation: decoSlide 7s ease-in-out infinite alternate;
+  }
+  .hero__deco--2 {
+    width: 50px;
+    height: 4px;
+    bottom: 18%;
+    right: 36%;
+    transform: rotate(20deg);
+    opacity: 0.5;
+    animation: decoSlide 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes decoSlide {
+    0%   { transform: rotate(-12deg) translateX(0); }
+    100% { transform: rotate(-12deg) translateX(20px); }
+  }
+
+  /* contenu */
+  .hero__content {
+    position: relative;
+    z-index: 3;
+    max-width: 780px;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: var(--r-pill);
+    background: rgba(255, 207, 6, 0.18);
+    border: 1px solid rgba(255, 207, 6, 0.4);
+    color: var(--color-yellow);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .hero__chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.6);
+    animation: chipPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes chipPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7); }
+    50%      { box-shadow: 0 0 0 6px rgba(255, 207, 6, 0); }
+  }
+  .hero__title {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    color: #fff;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-top: 1.5rem;
+    max-width: 30ch;
+  }
+  .hero__hl {
+    position: relative;
+    display: inline-block;
+    color: var(--color-yellow);
+    white-space: nowrap;
+    font-style: italic;
+  }
+  .hero__hl-stroke {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: -0.15em;
+    width: 100%;
+    height: 0.35em;
+    overflow: visible;
+  }
+  .hero__hl-stroke path {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: heroUnderline 1.6s ease-out 0.4s forwards;
+  }
+  @keyframes heroUnderline {
+    to { stroke-dashoffset: 0; }
+  }
+  .hero__sub {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+  .hero__actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero__stats {
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 540px;
+  }
+  .hero__stats li {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__stat-num {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    color: var(--color-yellow);
+    line-height: 1;
+  }
+  .hero__stat-lab {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.04em;
+  }
+
+  /* cachet circulaire */
+  .hero__stamp {
+    position: absolute;
+    right: clamp(-30px, 2vw, 30px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(200px, 22vw, 300px);
+    height: clamp(200px, 22vw, 300px);
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
+  }
+  .hero__stamp svg {
+    width: 100%;
+    height: 100%;
+  }
+  .hero__stamp-rotate {
+    transform-origin: 110px 110px;
+    animation: stampSpin 30s linear infinite;
+  }
+  @keyframes stampSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 1100px) {
+    .hero__stamp {
+      opacity: 0.2;
+      right: -140px;
+      width: clamp(220px, 28vw, 320px);
+      height: clamp(220px, 28vw, 320px);
+    }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: clamp(440px, 78vh, 560px); }
+    .hero__stamp { display: none; }
+    .hero__title { font-size: clamp(1.6rem, 6.4vw, 2rem); max-width: 22ch; }
+    .hero__sub { font-size: 0.95rem; }
+    .hero__stats {
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+    }
+    .hero__stat-num { font-size: 1.4rem; }
+    .hero__stat-lab { font-size: 0.7rem; }
+  }
+
+  /* =========================================
+     INTRO (lead pleine largeur)
+     ========================================= */
+  .intro {
+    position: relative;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+    background: #fff;
+    overflow: hidden;
+  }
+  .intro__dots {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+  }
+  .intro__dots--tl { top: 1.5rem; left: 1.5rem; }
+  .intro__dots--br { bottom: 1.5rem; right: 1.5rem; transform: rotate(45deg); }
+  .intro__inner { max-width: 920px; margin: 0 auto; position: relative; }
+  .intro__deco {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .intro__lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.65;
+    color: var(--color-ink);
+    text-align: center;
+    margin: 0;
+  }
+  .intro__lead a {
+    color: var(--color-green);
+    text-decoration: underline;
+    text-decoration-color: var(--color-yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* =========================================
+     BLOCS texte + image
+     ========================================= */
+  .block {
+    position: relative;
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .block--alt { background: var(--color-bg-alt); }
+
+  /* numéro géant en filigrane */
+  .block__num {
+    position: absolute;
+    top: clamp(1rem, 3vw, 2rem);
+    left: clamp(-0.5rem, 0vw, 0.5rem);
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(8rem, 16vw, 14rem);
+    line-height: 0.8;
+    color: var(--color-yellow);
+    opacity: 0.13;
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+  .block__num--right {
+    left: auto;
+    right: clamp(-0.5rem, 0vw, 0.5rem);
+    color: var(--color-green);
+    opacity: 0.09;
+  }
+
+  /* blob pastel discret */
+  .block__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .block__blob--y {
+    width: 280px;
+    height: 280px;
+    background: rgba(255, 207, 6, 0.22);
+    top: 30%;
+    right: -80px;
+  }
+  .block__blob--g {
+    width: 240px;
+    height: 240px;
+    background: rgba(55, 92, 15, 0.15);
+    bottom: -60px;
+    left: 10%;
+  }
+
+  /* coins jaunes sur les médias — courbe interne du cadre alignée sur celle de la photo */
+  .block__corner {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.5s ease;
+  }
+  .block__corner--tl {
+    top: -3px;
+    left: -3px;
+    border-top: 3px solid var(--color-yellow);
+    border-left: 3px solid var(--color-yellow);
+    border-top-left-radius: calc(var(--r-lg) + 3px);
+  }
+  .block__corner--br {
+    bottom: -3px;
+    right: -3px;
+    border-bottom: 3px solid var(--color-yellow);
+    border-right: 3px solid var(--color-yellow);
+    border-bottom-right-radius: calc(var(--r-lg) + 3px);
+  }
+  .block__corner--tr {
+    top: -3px;
+    right: -3px;
+    border-top: 3px solid var(--color-yellow);
+    border-right: 3px solid var(--color-yellow);
+    border-top-right-radius: calc(var(--r-lg) + 3px);
+  }
+  .block__corner--bl {
+    bottom: -3px;
+    left: -3px;
+    border-bottom: 3px solid var(--color-yellow);
+    border-left: 3px solid var(--color-yellow);
+    border-bottom-left-radius: calc(var(--r-lg) + 3px);
+  }
+
+  .block__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .block__inner--reverse .block__media { order: 2; }
+
+  .block__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--color-green);
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+  .block__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-xl);
+    box-shadow: inset 0 0 0 6px rgba(255, 207, 6, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .block__media:hover::after { opacity: 1; }
+  .block__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--r-xl);
+    transition: transform 0.7s ease;
+  }
+  .block__media:hover .block__img { transform: scale(1.04); }
+
+  /* variante portrait (image source petite : aucune bordure verte) */
+  .block__inner--portrait {
+    grid-template-columns: minmax(280px, 320px) 1fr;
+    justify-content: start;
+  }
+  .block__inner--portrait.block__inner--reverse {
+    grid-template-columns: 1fr minmax(280px, 320px);
+  }
+  .block__media--portrait {
+    aspect-ratio: 300 / 379;
+    width: 100%;
+    max-width: 320px;
+    justify-self: end;
+    background: transparent;
+    box-shadow: none;
+    border-radius: var(--r-lg);
+    overflow: visible;
+    transform-origin: center center;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .block__media--portrait .block__img {
+    object-fit: contain;
+    border-radius: var(--r-lg);
+    transition: none;
+  }
+  .block__media--portrait::after { display: none; }
+  /* Au hover : la photo ET ses angles jaunes grandissent ensemble — alignement préservé */
+  .block__media--portrait:hover {
+    transform: scale(1.04);
+  }
+  .block__media--portrait:hover .block__img {
+    transform: none;
+  }
+  .block__inner--reverse .block__media--portrait { justify-self: start; }
+  @media (max-width: 900px) {
+    .block__inner--portrait,
+    .block__inner--portrait.block__inner--reverse {
+      grid-template-columns: 1fr;
+    }
+    .block__media--portrait { justify-self: center; max-width: 280px; }
+  }
+
+  .block__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .block__eyebrow {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.22);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .block__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.18;
+    color: var(--color-ink);
+    margin: 0.25rem 0 0.5rem;
+  }
+  .block__text p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .block__inner { grid-template-columns: 1fr; }
+    .block__inner--reverse .block__media { order: 0; }
+  }
+
+  /* =========================================
+     BADGES (icônes animées)
+     ========================================= */
+  .badges {
+    padding: clamp(4rem, 8vw, 6.5rem) 0;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .badges__pattern {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 160px;
+    height: 160px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .badges__deco-line {
+    position: absolute;
+    bottom: 18%;
+    left: 6%;
+    width: 70px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-yellow);
+    transform: rotate(-15deg);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .badges__deco-dot {
+    position: absolute;
+    bottom: 12%;
+    left: 12%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-green);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .badges__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink);
+    text-align: center;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    position: relative;
+  }
+  .badges__hl {
+    position: relative;
+    display: inline-block;
+    color: var(--color-green);
+    font-style: italic;
+  }
+  .badges__hl svg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.18em;
+    width: 100%;
+    height: 0.36em;
+    overflow: visible;
+  }
+  .badges__hl svg path {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: badgesUnderline 1.8s ease-out 0.2s forwards;
+  }
+  @keyframes badgesUnderline {
+    to { stroke-dashoffset: 0; }
+  }
+  .badges__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+  .badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-bg-alt);
+    border-radius: var(--r-lg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .badge::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-yellow), transparent);
+    transition: transform 0.4s ease;
+  }
+  .badge:hover {
+    transform: translateY(-6px);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .badge:hover::before { transform: translateX(-50%) scaleX(1); }
+
+  .badge__icon {
+    width: 96px;
+    height: 96px;
+    color: var(--color-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .badge__icon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .badge__label {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 900px) {
+    .badges__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .badges__list { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- ANIMATIONS ICÔNES ---------- */
+
+  /* Devis : feuille flottante + signe + qui pulse */
+  .i-devis-paper,
+  .i-devis-corner,
+  .i-devis-l1,
+  .i-devis-l2 {
+    transition: stroke 0.3s ease;
+  }
+  .i-devis-l1 {
+    stroke-dasharray: 18;
+    stroke-dashoffset: 18;
+    animation: devisDraw 3.4s ease-in-out infinite;
+  }
+  .i-devis-l2 {
+    stroke-dasharray: 18;
+    stroke-dashoffset: 18;
+    animation: devisDraw 3.4s ease-in-out infinite 0.4s;
+  }
+  .i-devis-plus,
+  .i-devis-plus-h,
+  .i-devis-plus-v {
+    transform-origin: 44px 48px;
+    animation: devisPlus 2.4s ease-in-out infinite;
+  }
+  .badge:hover .i-devis-plus,
+  .badge:hover .i-devis-plus-h,
+  .badge:hover .i-devis-plus-v {
+    animation-duration: 1.2s;
+  }
+  @keyframes devisDraw {
+    0%, 20% { stroke-dashoffset: 18; }
+    50%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes devisPlus {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.18); }
+  }
+
+  /* 24h/7j : horloge tourne + soleil/lune en orbite (jour/nuit) */
+  .i-clock-hands {
+    transform-origin: 32px 34px;
+    animation: clockSpin 6s linear infinite;
+  }
+  .i-orbit {
+    transform-origin: 32px 32px;
+    animation: orbitSpin 8s linear infinite;
+  }
+  .i-sun-mini {
+    transform-origin: 32px 10px;
+    animation: tinySpin 4s linear infinite;
+  }
+  @keyframes clockSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes tinySpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+  }
+
+  /* Souris : oreille frémit, oeil cligne, queue ondule, moustache, coeur bat */
+  .i-mouse-ear {
+    transform-origin: 24px 20px;
+    animation: mouseEar 2.6s ease-in-out infinite;
+  }
+  .i-mouse-eye {
+    transform-origin: 14px 34px;
+    animation: mouseBlink 4s ease-in-out infinite;
+  }
+  .i-mouse-tail {
+    stroke-dasharray: 36;
+    stroke-dashoffset: 0;
+    transform-origin: 56px 44px;
+    animation: mouseTail 2.4s ease-in-out infinite;
+  }
+  .i-mouse-whisker {
+    transform-origin: 6px 43px;
+    animation: mouseWhisker 1.8s ease-in-out infinite;
+  }
+  .i-mouse-heart {
+    transform-origin: 50px 10px;
+    animation: heartBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes mouseEar {
+    0%, 100% { transform: scale(1) rotate(0); }
+    40%      { transform: scale(1.15) rotate(-6deg); }
+    60%      { transform: scale(1.05) rotate(4deg); }
+  }
+  @keyframes mouseBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96%           { transform: scaleY(0.15); }
+  }
+  @keyframes mouseTail {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50%      { transform: rotate(6deg) translateY(-1px); }
+  }
+  @keyframes mouseWhisker {
+    0%, 100% { transform: rotate(0); }
+    50%      { transform: rotate(-4deg); }
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25%      { transform: scale(1.2); }
+    50%      { transform: scale(0.95); }
+    75%      { transform: scale(1.15); }
+  }
+
+  /* Feuille : ondulation, nervures qui se dessinent, goutte qui tombe */
+  .i-leaf {
+    transform-origin: 30px 56px;
+    animation: leafSway 4s ease-in-out infinite;
+  }
+  .i-leaf-vein {
+    stroke-dasharray: 90;
+    stroke-dashoffset: 90;
+    animation: leafVein 4.2s ease-in-out infinite;
+  }
+  .i-leaf-vein-s {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    animation: leafVeinSmall 4.2s ease-in-out infinite;
+  }
+  .i-leaf-vein-s:nth-of-type(2) { animation-delay: 0.25s; }
+  .i-leaf-vein-s:nth-of-type(3) { animation-delay: 0.5s; }
+  .i-leaf-vein-s:nth-of-type(4) { animation-delay: 0.75s; }
+  .i-drop {
+    transform-origin: 17px 8px;
+    animation: dropFall 3s ease-in infinite;
+  }
+  @keyframes leafSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(5deg); }
+  }
+  @keyframes leafVein {
+    0%, 20%   { stroke-dashoffset: 80; }
+    55%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes leafVeinSmall {
+    0%, 30%   { stroke-dashoffset: 18; }
+    60%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes dropFall {
+    0%        { transform: translateY(0) scale(1); opacity: 1; }
+    55%       { transform: translateY(16px) scale(0.95); opacity: 1; }
+    72%       { transform: translateY(22px) scale(1.3, 0.5); opacity: 0.3; }
+    73%, 92%  { transform: translateY(0) scale(0); opacity: 0; }
+    100%      { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .i-devis-l1, .i-devis-l2, .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v,
+    .i-clock-hands, .i-orbit, .i-sun-mini,
+    .i-mouse-ear, .i-mouse-eye, .i-mouse-tail, .i-mouse-whisker, .i-mouse-heart,
+    .i-leaf, .i-leaf-vein, .i-leaf-vein-s, .i-drop,
+    .hero__blob, .hero__chip-dot, .hero__deco, .hero__stamp-rotate, .hero__hl-stroke path {
+      animation: none !important;
+    }
+  }
+
+</style>

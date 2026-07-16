@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import ServiceLead from '../components/ServiceLead.astro';
+import EnrichBlocks from '../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../components/EnrichBlocks.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+
+import imgMerule from '../assets/traitement_bois/IMG_20210422_095154_SAS_BONNY_traitement_de_charpente-da4f573c-2880w.jpg';
+
+const meruleEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'Le nuisible',
+    title: 'La mérule et les champignons lignivores',
+    intro: "La mérule est un champignon qui dévore le bois de l'intérieur. Silencieuse et destructrice, elle prospère dans l'humidité et l'obscurité.",
+    items: [
+      { title: 'La mérule pleureuse', body: "Le plus redouté des champignons lignivores : elle décompose le bois des charpentes, planchers et boiseries, parfois sans signe visible au début." },
+      { title: 'Autres champignons lignivores', body: "Coniophore, polypore… d'autres champignons attaquent également le bois de construction dans les zones humides et mal ventilées." },
+      { title: "Les conditions favorables", body: "Humidité persistante, manque de ventilation, obscurité : une fuite non traitée ou un défaut d'aération suffisent à déclencher le développement." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques & dégâts',
+    title: 'Pourquoi la mérule est si dangereuse',
+    items: [
+      { title: 'Atteinte à la structure', body: "En décomposant le bois, la mérule fragilise charpentes, planchers et poutres, jusqu'à mettre en cause la solidité du bâtiment." },
+      { title: 'Propagation rapide', body: "Elle progresse à travers murs et maçonneries pour atteindre d'autres bois : plus on tarde, plus les dégâts s'étendent." },
+      { title: 'Développement discret', body: "Souvent installée dans des zones peu visibles (vides sanitaires, sous-planchers), elle peut agir longtemps avant d'être détectée." },
+      { title: "Coûts qui s'envolent", body: "Détectée tard, la mérule impose des reprises lourdes : d'où l'importance d'un diagnostic et d'un traitement précoces." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule un traitement de la mérule',
+    items: [
+      { title: 'Diagnostic & recherche des causes', body: "Nous identifions l'étendue de l'attaque et surtout la source d'humidité qui l'a provoquée : sans traiter la cause, le problème revient." },
+      { title: 'Mise à nu & retrait des bois atteints', body: "Nous dégageons les zones touchées et retirons les bois trop dégradés pour être conservés." },
+      { title: 'Traitement fongicide', body: "Nous appliquons un traitement adapté sur les bois et les maçonneries concernées pour éradiquer le champignon." },
+      { title: 'Assèchement & prévention', body: "Nous traitons la cause (ventilation, étanchéité) pour assainir durablement et éviter toute réapparition." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Réglementation : dans les zones délimitées par arrêté préfectoral, la présence de mérule doit être signalée en mairie, et une information est due lors d'une vente immobilière. Un traitement sérieux passe toujours par le traitement de la cause d'humidité. SAS BONNY, entreprise diplômée, intervient sur le bâti, y compris les charpentes et les bâtiments anciens.",
+  },
+  {
+    type: 'checklist',
+    alt: true,
+    eyebrow: 'Prévention',
+    title: 'Protéger votre bâtiment de la mérule',
+    items: [
+      "Traitez sans attendre toute fuite ou infiltration.",
+      "Ventilez les pièces humides, caves et vides sanitaires.",
+      "Surveillez les zones sombres et confinées où le bois reste humide.",
+      "Vérifiez l'état des charpentes et planchers, surtout dans le bâti ancien.",
+      "Au moindre doute (odeur de moisi, bois qui s'effrite), faites diagnostiquer.",
+      "N'obstruez pas les aérations existantes.",
+    ],
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur la mérule',
+    items: [
+      { q: "Comment savoir si j'ai de la mérule ?", a: "Odeur de moisi, bois qui s'effrite ou se déforme, filaments ou plaques brunâtres, souvent dans des zones humides et peu ventilées. Un diagnostic permet de confirmer et d'évaluer l'étendue." },
+      { q: 'Suffit-il de traiter le champignon ?', a: "Non : il faut impérativement traiter la cause d'humidité (fuite, défaut de ventilation). Sinon, la mérule réapparaît malgré le traitement." },
+      { q: 'La mérule doit-elle être déclarée ?', a: "Dans les zones délimitées par arrêté préfectoral, sa présence doit être signalée en mairie, et une information est requise lors d'une vente immobilière." },
+      { q: 'Intervenez-vous sur le bâti ancien ?', a: "Oui. Nous intervenons sur les charpentes, planchers et bâtiments anciens dans l'Yonne et les départements limitrophes." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Traitement de la mérule à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas traite la mérule et les champignons lignivores dans l'Yonne : diagnostic, retrait des bois atteints, traitement fongicide et assèchement. Entreprise diplômée et assurée."
+>
+  <ServiceHero
+    chip="Mérule — champignons lignivores"
+    titleBefore="Traitement de la"
+    highlight="mérule"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Un champignon qui dévore le bois de l'intérieur et menace la structure. Diagnostic, retrait des bois atteints, traitement fongicide et traitement de la cause d'humidité."
+    ctaLabel="Je demande un diagnostic mérule"
+    stampText="MÉRULE • TRAITEMENT DU BOIS • MÉRULE • TRAITEMENT DU BOIS •"
+  />
+
+  <ServiceLead
+    lead={`La <strong>mérule</strong> est le plus destructeur des champignons du bois : elle décompose charpentes et planchers, souvent en silence. Un traitement efficace passe toujours par la suppression de la cause d'humidité. SAS BONNY intervient sur le bâti, en complément de son <a href="/traitement-bois-insectes">traitement des insectes du bois</a>.`}
+    image={imgMerule}
+    imageAlt="Traitement de charpente réalisé par SAS Bonny"
+    eyebrow="Un ennemi silencieux du bâti"
+    title="Comprendre pour traiter durablement"
+    paras={[
+      "La mérule prospère dans l'humidité, l'obscurité et le confinement : une fuite non traitée ou un défaut de ventilation suffit à la déclencher. Elle progresse à travers murs et maçonneries et peut agir longtemps avant d'être repérée.",
+      "C'est pourquoi notre intervention ne se limite jamais au champignon : nous recherchons et traitons la cause d'humidité, retirons les bois trop atteints, appliquons un traitement fongicide et assainissons durablement la zone.",
+    ]}
+  />
+
+  <EnrichBlocks sections={meruleEnrich} />
+
+  <FinalCTA
+    eyebrow="Un doute sur la présence de mérule ?"
+    title="Un diagnostic *précoce* évite de lourdes reprises."
+    subtitle="Nous recherchons la cause et traitons durablement. Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Entreprise diplômée et assurée."
+  />
+</Layout>

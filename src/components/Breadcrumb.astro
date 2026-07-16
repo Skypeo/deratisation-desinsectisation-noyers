@@ -1,0 +1,108 @@
+---
+/**
+ * Breadcrumb — fil d'Ariane automatique basé sur l'URL,
+ * avec données structurées BreadcrumbList (JSON-LD).
+ * Inséré une seule fois dans le Layout : actif sur toutes les pages profondes.
+ */
+import { navigation, topNav } from '../data/navigation';
+import { villes } from '../data/villes';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '');
+
+// Table de correspondance href -> libellé lisible
+const labelMap = new Map<string, string>();
+labelMap.set('/zones-intervention', "Zones d'intervention");
+for (const item of [...navigation, ...topNav]) {
+  labelMap.set(item.href, item.label);
+  for (const child of item.children ?? []) {
+    labelMap.set(child.href, child.label);
+  }
+}
+for (const v of villes) {
+  labelMap.set(`/zones-intervention/${v.slug}`, v.nom);
+}
+
+function prettify(segment: string): string {
+  const s = segment.replace(/-/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const segments = pathname.split('/').filter(Boolean);
+
+type Crumb = { href: string; label: string };
+const crumbs: Crumb[] = [{ href: '/', label: 'Accueil' }];
+let acc = '';
+for (const seg of segments) {
+  acc += `/${seg}`;
+  crumbs.push({ href: acc, label: labelMap.get(acc) ?? prettify(seg) });
+}
+
+const show = segments.length > 0;
+
+const ldItems = crumbs.map((c, i) => ({
+  '@type': 'ListItem',
+  position: i + 1,
+  name: c.label,
+  item: new URL(c.href, Astro.site).href,
+}));
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: ldItems,
+};
+---
+
+{show && (
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <div class="container">
+      <ol class="crumbs__list">
+        {crumbs.map((c, i) => (
+          <li class="crumbs__item">
+            {i < crumbs.length - 1 ? (
+              <a href={c.href}>{c.label}</a>
+            ) : (
+              <span aria-current="page">{c.label}</span>
+            )}
+            {i < crumbs.length - 1 && (
+              <svg class="crumbs__sep" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+)}
+
+<style>
+  .crumbs {
+    background: var(--color-bg-alt);
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.82rem;
+  }
+  .crumbs__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.7rem 0;
+    margin: 0;
+  }
+  .crumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-muted);
+  }
+  .crumbs__item a {
+    color: var(--color-green);
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+  .crumbs__item a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .crumbs__item span[aria-current] { color: var(--color-ink); font-weight: 600; }
+  .crumbs__sep { color: var(--color-muted); opacity: 0.6; }
+</style>

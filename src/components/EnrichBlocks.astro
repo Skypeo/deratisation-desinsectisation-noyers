@@ -1,0 +1,366 @@
+---
+/**
+ * EnrichBlocks — blocs de contenu enrichi partagés par les pages prestation.
+ * Gabarit défini dans le plan d'action : nuisibles, risques, méthode,
+ * matériel, solutions, prévention, réglementation, FAQ (+ données structurées).
+ *
+ * Types de section supportés :
+ *  - 'cards'     : grille de cartes { title, body }
+ *  - 'steps'     : étapes numérotées { title, body }
+ *  - 'checklist' : liste de conseils (string[])
+ *  - 'note'      : encart mis en avant (text: string)
+ *  - 'faq'       : accordéon { q, a } + JSON-LD FAQPage
+ */
+export interface EnrichSection {
+  type: 'cards' | 'steps' | 'checklist' | 'note' | 'faq';
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  text?: string;
+  alt?: boolean;
+  columns?: 2 | 3;
+  items?: any[];
+}
+
+interface Props {
+  sections: EnrichSection[];
+}
+
+const { sections } = Astro.props as Props;
+
+const faqSection = sections.find((s) => s.type === 'faq');
+const faqLd = faqSection?.items?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqSection.items.map((it: { q: string; a: string }) => ({
+        '@type': 'Question',
+        name: it.q,
+        acceptedAnswer: { '@type': 'Answer', text: it.a },
+      })),
+    }
+  : null;
+---
+
+{sections.map((s) => (
+  <section class:list={['eb', s.alt && 'eb--alt']}>
+    <span class="eb__blob" aria-hidden="true"></span>
+    <div class="container eb__inner">
+      {(s.eyebrow || s.title || s.intro) && (
+        <header class="eb__head">
+          {s.eyebrow && <span class="eb__eyebrow">{s.eyebrow}</span>}
+          {s.title && <h2 class="eb__title">{s.title}</h2>}
+          {s.intro && <p class="eb__intro">{s.intro}</p>}
+        </header>
+      )}
+
+      {s.type === 'cards' && (
+        <ul class:list={['eb-cards', s.columns === 2 && 'eb-cards--2']}>
+          {s.items?.map((it: { title: string; body: string }) => (
+            <li class="eb-card">
+              <span class="eb-card__mark" aria-hidden="true"></span>
+              <h3 class="eb-card__title">{it.title}</h3>
+              <p class="eb-card__body">{it.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {s.type === 'steps' && (
+        <ol class="eb-steps">
+          {s.items?.map((it: { title: string; body: string }, i: number) => (
+            <li class="eb-step">
+              <span class="eb-step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="eb-step__body">
+                <h3 class="eb-step__title">{it.title}</h3>
+                <p>{it.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {s.type === 'checklist' && (
+        <ul class="eb-check">
+          {s.items?.map((it: string) => (
+            <li class="eb-check__item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>{it}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {s.type === 'note' && (
+        <div class="eb-note">
+          <span class="eb-note__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </span>
+          <p class="eb-note__text">{s.text}</p>
+        </div>
+      )}
+
+      {s.type === 'faq' && (
+        <div class="eb-faq">
+          {s.items?.map((it: { q: string; a: string }) => (
+            <details class="eb-faq__item">
+              <summary class="eb-faq__q">
+                <span>{it.q}</span>
+                <svg class="eb-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </summary>
+              <p class="eb-faq__a">{it.a}</p>
+            </details>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+))}
+
+{faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+
+<style>
+  .eb {
+    position: relative;
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .eb--alt { background: var(--color-bg-alt); }
+  .eb__blob {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    background: rgba(255, 207, 6, 0.14);
+    top: -80px; right: -70px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .eb--alt .eb__blob { background: rgba(55, 92, 15, 0.1); left: -70px; right: auto; }
+  .eb__inner { position: relative; z-index: 1; }
+
+  .eb__head {
+    max-width: 760px;
+    margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .eb__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.22);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+    margin-bottom: 1rem;
+  }
+  .eb__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+  .eb__intro {
+    margin: 1rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  /* Cards */
+  .eb-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding: 0; margin: 0;
+  }
+  .eb-cards--2 { grid-template-columns: repeat(2, 1fr); }
+  .eb-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-lg);
+    padding: 1.6rem 1.5rem 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+  }
+  .eb--alt .eb-card { background: #fff; }
+  .eb-card__mark {
+    position: absolute;
+    top: 0; left: 1.5rem;
+    width: 42px; height: 4px;
+    border-radius: 0 0 3px 3px;
+    background: var(--color-yellow);
+  }
+  .eb-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .eb-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+    margin: 0.5rem 0 0.6rem;
+  }
+  .eb-card__body {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--color-text);
+    margin: 0;
+  }
+  @media (max-width: 900px) { .eb-cards, .eb-cards--2 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .eb-cards, .eb-cards--2 { grid-template-columns: 1fr; } }
+
+  /* Steps */
+  .eb-steps {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .eb-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    background: #fff;
+    border-radius: var(--r-lg);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--color-yellow);
+  }
+  .eb--alt .eb-step { background: #fff; }
+  .eb-step__num {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--color-green);
+    opacity: 0.85;
+    min-width: 2.2ch;
+  }
+  .eb-step__title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-ink);
+    margin: 0 0 0.35rem;
+  }
+  .eb-step__body p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  /* Checklist */
+  .eb-check {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 2rem;
+  }
+  .eb-check__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+  .eb-check__item svg {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.35);
+    border-radius: 50%;
+    padding: 3px;
+    width: 22px; height: 22px;
+  }
+  @media (max-width: 620px) { .eb-check { grid-template-columns: 1fr; } }
+
+  /* Note */
+  .eb-note {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    background: linear-gradient(160deg, var(--color-green) 0%, #2a4708 100%);
+    color: #fff;
+    border-radius: var(--r-lg);
+    padding: 1.6rem 1.75rem;
+    box-shadow: var(--shadow-md);
+  }
+  .eb-note__icon {
+    flex-shrink: 0;
+    color: var(--color-yellow);
+  }
+  .eb-note__text {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* FAQ */
+  .eb-faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 860px;
+  }
+  .eb-faq__item {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .eb--alt .eb-faq__item { background: #fff; }
+  .eb-faq__item[open] {
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+  .eb-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.35rem;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    list-style: none;
+  }
+  .eb-faq__q::-webkit-details-marker { display: none; }
+  .eb-faq__chev {
+    flex-shrink: 0;
+    color: var(--color-green);
+    transition: transform 0.3s ease;
+  }
+  .eb-faq__item[open] .eb-faq__chev { transform: rotate(180deg); }
+  .eb-faq__a {
+    margin: 0;
+    padding: 0 1.35rem 1.25rem;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eb-card, .eb-faq__chev { transition: none; }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgInsalubre from '../../assets/maisons_locaux/IMG_20210408_092844_SAS_BONNY_d_sinfection_de_locaux__retrait_d_encombrants-dfa209bc-2880w.jpg';
+
+const insalubreEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Quand intervenir',
+    title: 'Des situations que nous prenons en charge',
+    intro: "Nous intervenons avec le plus grand soin, dans le respect des personnes et des lieux, sur des situations souvent délicates.",
+    items: [
+      { title: 'Logement très encombré', body: "Accumulation d'objets et de déchets (syndrome de Diogène, incurie) rendant le logement difficilement habitable." },
+      { title: 'Insalubrité & saleté extrême', body: "Locaux dégradés, souillés, nécessitant un nettoyage en profondeur et une désinfection complète." },
+      { title: 'Présence de nuisibles', body: "Insalubrité et nuisibles vont souvent de pair : l'intervention s'accompagne alors d'une dératisation ou d'une désinsectisation." },
+      { title: 'Remise en état', body: "Après débarras et désinfection, nous laissons un logement assaini, prêt à être réoccupé ou remis en location." },
+    ],
+  },
+  {
+    type: 'steps',
+    alt: true,
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule une intervention',
+    items: [
+      { title: 'Évaluation & sécurisation', body: "Nous évaluons l'état du logement, les risques et les protections nécessaires, en toute discrétion." },
+      { title: 'Débarras & évacuation', body: "Nous retirons encombrants et déchets et les évacuons en toute sécurité." },
+      { title: 'Nettoyage en profondeur', body: "Nous nettoyons l'ensemble des surfaces avant toute désinfection." },
+      { title: 'Désinfection & assainissement', body: "Nous désinfectons par pulvérisation et nébulisation et traitons, si besoin, les nuisibles associés." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Discrétion et respect : ces interventions touchent souvent à des situations humaines difficiles. SAS BONNY agit avec tact, sans jugement, et avec les équipements de protection adaptés. Entreprise diplômée en hygiène et sécurité, certifiée VERITAS, nos interventions sont couvertes par les assurances.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur les logements insalubres',
+    items: [
+      { q: 'Prenez-vous en charge le débarras complet ?', a: "Oui : nous réalisons le débarras des encombrants et déchets, le nettoyage en profondeur puis la désinfection, jusqu'à la remise en état du logement." },
+      { q: 'Traitez-vous aussi les nuisibles ?', a: "Oui. L'insalubrité s'accompagne souvent de nuisibles : nous pouvons associer dératisation et désinsectisation à la désinfection pour un assainissement complet." },
+      { q: 'Intervenez-vous avec discrétion ?', a: "Absolument. Ces situations sont souvent délicates : nous intervenons avec tact, respect et sans jugement." },
+      { q: 'Pour les particuliers, bailleurs et collectivités ?', a: "Oui, pour les particuliers, les familles, les bailleurs, les copropriétés et les collectivités de l'Yonne et des départements limitrophes." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Nettoyage de logements insalubres à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas nettoie, désinfecte et remet en état les logements insalubres dans l'Yonne : débarras, nettoyage en profondeur, désinfection et traitement des nuisibles. Discrétion assurée."
+>
+  <ServiceHero
+    chip="Logements insalubres — discrétion assurée"
+    titleBefore="Nettoyage de"
+    highlight="logements insalubres"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Débarras, nettoyage en profondeur, désinfection et remise en état, avec tact et discrétion. Un travail de professionnel diplômé, équipé et assuré."
+    ctaLabel="Je demande une intervention"
+    stampText="DÉSINFECTION • REMISE EN ÉTAT • DÉSINFECTION • REMISE EN ÉTAT •"
+  />
+
+  <ServiceLead
+    lead={`Le nettoyage d'un <strong>logement insalubre</strong> demande méthode, équipement et discrétion. SAS BONNY prend en charge l'ensemble — du débarras à la désinfection — dans le cadre de ses prestations de <a href="/desinfection">désinfection</a>, avec le plus grand respect des personnes et des lieux.`}
+    image={imgInsalubre}
+    imageAlt="Désinfection de locaux et retrait d'encombrants par SAS Bonny"
+    eyebrow="Une intervention délicate"
+    title="Assainir en profondeur, avec respect"
+    paras={[
+      "Logements très encombrés, locaux dégradés, situations d'incurie : ces interventions touchent souvent à des réalités humaines difficiles. Nous agissons avec tact, sans jugement, et avec les protections adaptées.",
+      "Après le débarras et l'évacuation des encombrants, nous nettoyons en profondeur puis désinfectons par pulvérisation et nébulisation. Lorsque des nuisibles sont présents, nous associons dératisation ou désinsectisation pour un assainissement complet.",
+    ]}
+  />
+
+  <EnrichBlocks sections={insalubreEnrich} />
+
+  <FinalCTA
+    eyebrow="Un logement à assainir ?"
+    title="On débarrasse, on nettoie, on *désinfecte*."
+    subtitle="Intervention discrète et complète, par un professionnel diplômé et assuré. Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre."
+  />
+</Layout>

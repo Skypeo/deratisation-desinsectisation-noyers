@@ -1,0 +1,1096 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../../data/navigation';
+import FinalCTA from '../../components/FinalCTA.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+
+import imgCafards from '../../assets/desinsectisation/IMG_20200109_150728_SAS_BONNY_traitement_contre_les_blattes-16b15d19-2880w.jpg';
+import imgPunaises from '../../assets/desinsectisation/IMG_20210518_104247_PUNAISES_DE_LITS-aa4f5152-2880w.jpg';
+import imgChenilles from '../../assets/desinsectisation/IMG_20200512_164955_SAS_BONNY_retrait_de_cocons_de_chenilles_processionnaires___Tonnerre_89-7d77bb3d-2880w.jpg';
+import imgFrelons from '../../assets/desinsectisation/IMG_20201207_094903_SAS_BONNY_traitement_nid_de_frelons_asiatiques-72590758-2880w.jpg';
+
+const desinsectEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Risques sanitaires & nuisances',
+    title: "Pourquoi ne pas laisser les insectes s'installer",
+    intro: "Rampants ou volants, les insectes ne sont pas qu'une gêne : selon l'espèce, ils présentent des risques réels pour la santé, l'alimentation et le bâti. Agir tôt, c'est traiter plus simplement et plus efficacement.",
+    items: [
+      { title: 'Allergies & asthme', body: "Les blattes (cafards) libèrent des allergènes qui contaminent l'air intérieur et peuvent déclencher réactions allergiques et crises d'asthme, en particulier chez les enfants." },
+      { title: 'Piqûres & réactions', body: "Punaises de lit, guêpes et frelons provoquent piqûres, démangeaisons et parfois réactions sévères. Les frelons, notamment asiatiques, imposent une intervention prudente et équipée." },
+      { title: 'Poils urticants', body: "Les chenilles processionnaires projettent des poils urticants dangereux pour l'homme et surtout pour les animaux domestiques : leur retrait exige un matériel et un savoir-faire adaptés." },
+      { title: 'Contamination & dégâts', body: "Mouches et mites contaminent les denrées et abîment textiles et stocks. Dans la restauration et l'hôtellerie, la présence d'insectes engage aussi la conformité hygiène." },
+    ],
+  },
+  {
+    type: 'steps',
+    alt: true,
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule une désinsectisation',
+    intro: "Chaque insecte a sa biologie et son cycle : c'est notre connaissance du monde animalier qui permet de choisir le traitement juste, au bon moment.",
+    items: [
+      { title: 'Inspection & identification', body: "Nous identifions l'espèce, localisons les foyers (nids, gîtes, zones de ponte) et évaluons l'ampleur de l'infestation." },
+      { title: 'Choix du traitement adapté', body: "Selon l'insecte et le lieu, nous sélectionnons la technique la plus efficace : gel, pulvérisation, traitement thermique ou intervention en hauteur à la nacelle." },
+      { title: 'Traitement ciblé', body: "Nous traitons les foyers et les zones de passage avec des produits professionnels, en protégeant occupants, animaux et denrées." },
+      { title: 'Contrôle & prévention', body: "Nous vérifions l'efficacité, renouvelons si nécessaire (cas des punaises de lit) et vous conseillons pour éviter toute réinfestation." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Matériel & techniques',
+    title: 'Le bon traitement pour chaque insecte',
+    items: [
+      { title: 'Gel & pulvérisation', body: "Traitements de précision pour les rampants (cafards, blattes, fourmis), appliqués aux points stratégiques pour un résultat durable." },
+      { title: 'Traitement des punaises de lit', body: "Protocole rigoureux et passages de contrôle : les punaises de lit exigent méthode et rigueur pour être totalement éradiquées." },
+      { title: 'Nacelle élévatrice de 20 m', body: "Indispensable pour atteindre en sécurité les nids de guêpes et de frelons dans les cheminées, les arbres ou en hauteur sur les bâtiments." },
+      { title: 'Une approche raisonnée', body: "Nous adaptons produits et dosages à chaque situation, en agréé Certibiocide, pour une efficacité maîtrisée et respectueuse de l'environnement." },
+    ],
+  },
+  {
+    type: 'checklist',
+    eyebrow: 'Prévention',
+    title: 'Nos conseils pour limiter les insectes',
+    items: [
+      "Maintenez cuisine et plans de travail propres et secs.",
+      "Stockez les aliments dans des contenants hermétiques.",
+      "Videz et nettoyez régulièrement les poubelles.",
+      "Colmatez fissures, plinthes et passages de gaines.",
+      "Aérez et surveillez les zones humides (salles d'eau, caves).",
+      "Inspectez matelas et sommiers, surtout après un voyage (punaises).",
+      "Ne tentez pas de détruire seul un nid de guêpes ou de frelons.",
+      "Au moindre foyer, faites appel à un professionnel équipé.",
+    ],
+  },
+  {
+    type: 'note',
+    text: "Réglementation : la désinsectisation fait appel à des produits biocides à l'usage encadré. SAS BONNY est agréée Certibiocide et applique la lutte raisonnée. La destruction des nids de guêpes et de frelons, comme le traitement des chenilles processionnaires, nécessite un équipement de protection et un savoir-faire spécifiques : mieux vaut confier ces interventions à une entreprise diplômée et assurée.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur la désinsectisation',
+    items: [
+      { q: 'Contre quels insectes intervenez-vous ?', a: "Cafards et blattes, punaises de lit, guêpes et frelons (dont le frelon asiatique), chenilles processionnaires, mouches, mites… Qu'il s'agisse d'insectes rampants ou volants, nous employons la méthode adaptée à chaque espèce." },
+      { q: 'Faut-il plusieurs passages ?', a: "Cela dépend de l'insecte. Certains traitements sont réglés en une intervention, d'autres — comme les punaises de lit — demandent un protocole avec contrôle pour garantir une éradication complète." },
+      { q: 'Pouvez-vous retirer un nid de frelons en hauteur ?', a: "Oui. Grâce à notre nacelle élévatrice de 20 m, nous intervenons en sécurité sur les nids situés dans les cheminées, les arbres ou en hauteur sur les bâtiments." },
+      { q: 'Le traitement est-il dangereux pour mes animaux ?', a: "Nous appliquons les produits de façon ciblée et raisonnée, en vous indiquant les précautions à prendre. Notre approche vise l'efficacité tout en protégeant occupants et animaux domestiques." },
+      { q: 'Intervenez-vous pour les professionnels ?', a: "Oui : restaurants, hôtels, commerces, collectivités et industriels, avec des solutions adaptées à leurs obligations d'hygiène, dans l'Yonne et les départements limitrophes." },
+    ],
+  },
+];
+
+const nuisibles = [
+  {
+    n: '01',
+    slug: 'cafards-et-blattes',
+    title: 'Cafards, blattes ou cancrelats',
+    img: imgCafards,
+    alt: 'Traitement contre les blattes par SAS Bonny Thomas',
+    text: `Si les appellations sont différentes, le cafard, la blatte et le cancrelat sont en réalité un seul et même insecte ! Un cafard a la réputation d'être tenace et s'attaque à tout sur son passage : nourriture, vêtements… Il se réfugie principalement dans les zones chaudes et humides et est porteur de nombreuses maladies transmissibles à l'homme.`,
+    cta: 'En savoir plus sur le cafard',
+  },
+  {
+    n: '02',
+    slug: 'punaises-de-lit',
+    title: 'Punaises de lit',
+    img: imgPunaises,
+    alt: 'Punaises de lit — intervention SAS Bonny Thomas',
+    text: `La Cimex Lectularius de son nom latin est un nuisible infestant principalement les matelas, d'où leur nom. Elles se nourrissent de sang humain et, à ce titre, piquent pour prélever du sang. Les piqûres de punaises de lit démangent et il n'est pas aisé de se débarrasser de ces intruses…`,
+    cta: 'En savoir plus sur les punaises de lit',
+  },
+  {
+    n: '03',
+    slug: 'chenilles-processionnaires',
+    title: 'Chenilles processionnaires',
+    img: imgChenilles,
+    alt: 'Retrait de cocons de chenilles processionnaires à Tonnerre (89)',
+    text: `Pin, chêne, voilà des arbres appréciés par les chenilles processionnaires. Facilement reconnaissables, ces dernières se déplacent à la queue leu leu et colonisent les pins en y fabriquant des « nids ». Très urticantes, les chenilles processionnaires peuvent être dangereuses pour l'homme et endommagent l'arbre sur lequel elles vivent.`,
+    cta: 'En savoir plus sur les chenilles processionnaires',
+  },
+  {
+    n: '04',
+    slug: 'guepes-et-frelons',
+    title: 'Guêpes et frelons',
+    img: imgFrelons,
+    alt: 'Traitement d’un nid de frelons asiatiques par SAS Bonny Thomas',
+    text: `Quoi de plus désagréable que de ne pas pouvoir profiter de son extérieur, car ce dernier est envahi par les guêpes ou frelons ? Les guêpes et frelons sont des insectes envahissants et, de plus, leurs piqûres sont très douloureuses. Vous constatez la présence d'un nid proche de votre habitation ? Découvrez nos conseils pour vous en débarrasser.`,
+    cta: 'En savoir plus sur les guêpes et frelons',
+  },
+];
+---
+
+<Layout
+  title="Désinsectisation à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas — Désinsectisation professionnelle à Noyers (Yonne 89) : cafards, punaises de lit, chenilles processionnaires, guêpes et frelons. Intervention 7j/7."
+>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <svg class="hero__pattern" aria-hidden="true">
+      <defs>
+        <pattern id="heroDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1" fill="rgba(255,255,255,0.18)"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#heroDots)"/>
+    </svg>
+
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <span class="hero__deco hero__deco--1" aria-hidden="true"></span>
+    <span class="hero__deco hero__deco--2" aria-hidden="true"></span>
+
+    <!-- cachet circulaire à droite -->
+    <div class="hero__stamp" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <path id="stampPath" d="M 110,110 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"/>
+        </defs>
+        <g class="hero__stamp-rotate">
+          <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,207,6,0.55)" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,207,6,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
+          <text font-family="Open Sans, sans-serif" font-size="13.5" font-weight="700" fill="var(--color-yellow)" letter-spacing="6">
+            <textPath href="#stampPath" startOffset="0">
+              DÉSINSECTISATION • 24H/24 • 7J/7 • DÉSINSECTISATION •
+            </textPath>
+          </text>
+        </g>
+        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,207,6,0.7)" stroke-width="2"/>
+        <g transform="translate(110 110)">
+          <text text-anchor="middle" y="-14" font-family="Merriweather, serif" font-weight="900" font-size="22" fill="var(--color-yellow)" letter-spacing="3">SAS</text>
+          <text text-anchor="middle" y="10" font-family="Merriweather, serif" font-weight="900" font-size="18" fill="rgba(255,255,255,0.95)" letter-spacing="1.5">BONNY</text>
+          <line x1="-26" y1="18" x2="26" y2="18" stroke="var(--color-yellow)" stroke-width="1.5"/>
+          <text text-anchor="middle" y="34" font-family="Open Sans, sans-serif" font-weight="700" font-size="10" fill="rgba(255,255,255,0.78)" letter-spacing="2.5">YONNE · 89</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container hero__content">
+      <span class="hero__chip">
+        <span class="hero__chip-dot" aria-hidden="true"></span>
+        Désinsectisation 24h/24 — 7j/7
+      </span>
+      <h1 class="hero__title">
+        Notre entreprise assure la
+        <span class="hero__hl">
+          désinsectisation
+          <svg class="hero__hl-stroke" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 80 4, 180 4, 318 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        de votre maison à Auxerre
+      </h1>
+      <p class="hero__sub">
+        Cafards, punaises de lit, chenilles processionnaires, guêpes et frelons — protocoles précis et minutieux, traitements raisonnés Certibiocide.
+      </p>
+      <div class="hero__actions">
+        <a href={`tel:${contact.phoneRaw}`} class="btn btn--yellow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Je fais appel à un désinsectiseur professionnel
+        </a>
+        <a href={`mailto:${contact.email}`} class="btn btn--ghost-light">Devis gratuit</a>
+      </div>
+
+      <ul class="hero__stats" aria-label="Chiffres clés">
+        <li>
+          <span class="hero__stat-num">4</span>
+          <span class="hero__stat-lab">Familles d'insectes traitées</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">24/7</span>
+          <span class="hero__stat-lab">Intervention</span>
+        </li>
+        <li>
+          <span class="hero__stat-num">100%</span>
+          <span class="hero__stat-lab">Certibiocide</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro">
+    <svg class="intro__dots intro__dots--tl" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsTL" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-green)" opacity="0.18"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsTL)"/>
+    </svg>
+    <svg class="intro__dots intro__dots--br" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><pattern id="introDotsBR" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="var(--color-yellow)" opacity="0.55"/></pattern></defs>
+      <rect width="80" height="80" fill="url(#introDotsBR)"/>
+    </svg>
+
+    <div class="container intro__inner">
+      <span class="intro__deco" aria-hidden="true">
+        <svg width="60" height="14" viewBox="0 0 60 14" fill="none">
+          <path d="M2 8 C 12 3, 28 3, 58 7" stroke="var(--color-yellow)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h2 class="intro__kicker">Je fais appel à un désinsectiseur professionnel</h2>
+      <p class="intro__lead">
+        Envahi par les mouches ? Par des punaises de lit ? Des frelons asiatiques ? Les insectes peuvent vite devenir envahissants du fait de leur reproduction rapide. Il est urgent de faire appel à une <strong>entreprise de nettoyage</strong> et plus particulièrement de désinsectisation pour appliquer des traitements efficaces, propres à l'insecte vous envahissant.
+      </p>
+      <p class="intro__lead">
+        SAS Bonny utilise des <strong>protocoles précis et minutieux</strong> en plusieurs étapes pour vous fournir un résultat probant et, surtout, une tranquillité retrouvée. Mouches, guêpes, frelons, mites, chenilles processionnaires, punaises de lit, cafards, puces, araignées… Faites appel à SAS BONNY !
+      </p>
+      <p class="intro__lead intro__lead--small">
+        N'hésitez pas à nous poser des questions au <a href={`tel:${contact.phoneRaw}`}>{contact.phone}</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== 4 NUISIBLES ===================== -->
+  <section class="pests">
+    <span class="pests__blob pests__blob--1" aria-hidden="true"></span>
+    <span class="pests__blob pests__blob--2" aria-hidden="true"></span>
+
+    <div class="container">
+      <header class="pests__head">
+        <span class="pests__eyebrow">Nos spécialités</span>
+        <h2 class="pests__title">
+          Insectes
+          <span class="pests__hl">traités
+            <svg viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 11 C 60 4, 140 4, 218 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="pests__sub">Chaque insecte demande un protocole spécifique. Cliquez pour découvrir nos méthodes.</p>
+      </header>
+
+      <ul class="pests__list">
+        {nuisibles.map((p, i) => (
+          <li class={`pest ${i % 2 === 1 ? 'pest--reverse' : ''}`}>
+            <span class="pest__num" aria-hidden="true">{p.n}</span>
+            <div class="pest__media">
+              <span class="pest__corner pest__corner--tl" aria-hidden="true"></span>
+              <span class="pest__corner pest__corner--br" aria-hidden="true"></span>
+              <Image src={p.img} alt={p.alt} class="pest__img" widths={[500, 800, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
+            </div>
+            <div class="pest__body">
+              <h3 class="pest__title">{p.title}</h3>
+              <p class="pest__text">{p.text}</p>
+              <a href={`/desinsectisation/${p.slug}`} class="pest__cta">
+                {p.cta}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== BADGES (icônes animées) ===================== -->
+  <section class="badges">
+    <svg class="badges__pattern" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><pattern id="badgeDots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="var(--color-green)" opacity="0.12"/></pattern></defs>
+      <rect width="120" height="120" fill="url(#badgeDots)"/>
+    </svg>
+    <span class="badges__deco-line" aria-hidden="true"></span>
+    <span class="badges__deco-dot" aria-hidden="true"></span>
+
+    <div class="container">
+      <h2 class="badges__title">
+        Nos
+        <span class="badges__hl">engagements
+          <svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11 C 60 4, 140 4, 258 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h2>
+      <ul class="badges__list">
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-devis-paper" d="M18 10h20l10 10v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+              <polyline class="i-devis-corner" points="38 10 38 20 48 20"/>
+              <line class="i-devis-l1" x1="22" y1="32" x2="40" y2="32"/>
+              <line class="i-devis-l2" x1="22" y1="40" x2="40" y2="40"/>
+              <circle class="i-devis-plus" cx="44" cy="48" r="8" fill="var(--color-yellow)" stroke="none"/>
+              <line class="i-devis-plus-h" x1="40" y1="48" x2="48" y2="48" stroke="var(--color-green)"/>
+              <line class="i-devis-plus-v" x1="44" y1="44" x2="44" y2="52" stroke="var(--color-green)"/>
+            </svg>
+          </div>
+          <span class="badge__label">Devis gratuit</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="32" cy="34" r="18"/>
+              <line x1="32" y1="18" x2="32" y2="21"/>
+              <line x1="32" y1="47" x2="32" y2="50"/>
+              <line x1="14" y1="34" x2="17" y2="34"/>
+              <line x1="47" y1="34" x2="50" y2="34"/>
+              <g class="i-clock-hands">
+                <line class="i-hand i-hand--h" x1="32" y1="34" x2="32" y2="25"/>
+                <line class="i-hand i-hand--m" x1="32" y1="34" x2="40" y2="34"/>
+              </g>
+              <circle cx="32" cy="34" r="1.6" fill="currentColor" stroke="none"/>
+              <g class="i-orbit">
+                <g class="i-sun-mini" stroke-width="2.2">
+                  <circle cx="32" cy="10" r="4" fill="var(--color-yellow)" stroke="none"/>
+                  <line x1="32" y1="2" x2="32" y2="4" stroke="var(--color-yellow)"/>
+                  <line x1="40" y1="10" x2="42" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="24" y1="10" x2="22" y2="10" stroke="var(--color-yellow)"/>
+                  <line x1="26.5" y1="4.5" x2="25" y2="3" stroke="var(--color-yellow)"/>
+                  <line x1="37.5" y1="4.5" x2="39" y2="3" stroke="var(--color-yellow)"/>
+                </g>
+                <path class="i-moon-mini" d="M32 50a5 5 0 1 0 5 5 4 4 0 0 1-5-5z" fill="rgba(55,92,15,0.25)" stroke="var(--color-green)" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <span class="badge__label">24h/24 et 7j/7</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="i-mouse-body" d="M 4 40 C 6 32, 14 26, 22 26 C 32 26, 56 28, 56 40 C 56 48, 48 50, 40 50 L 18 50 C 10 50, 2 46, 4 40 Z" fill="rgba(55,92,15,0.1)"/>
+              <circle class="i-mouse-ear" cx="22" cy="20" r="6.5" fill="rgba(55,92,15,0.18)"/>
+              <circle cx="22" cy="20" r="2.8" fill="rgba(55,92,15,0.42)" stroke="none"/>
+              <circle class="i-mouse-eye" cx="14" cy="34" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="5.5" cy="40" r="1.8" fill="currentColor" stroke="none"/>
+              <line class="i-mouse-whisker" x1="6" y1="42" x2="-1" y2="44"/>
+              <line class="i-mouse-whisker" x1="7" y1="44" x2="0" y2="48"/>
+              <path class="i-mouse-tail" d="M 56 44 C 64 44, 64 30, 56 28"/>
+              <path class="i-mouse-heart" d="M 46 8 c 0-2.2 1.8-4 4-4 s 4 1.8 4 4 c 0 2.4-3 5.2-4 6.2 c -1-1-4-3.8-4-6.2 z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Bien-être animal</span>
+        </li>
+
+        <li class="badge">
+          <div class="badge__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="i-leaf">
+                <path d="M 56 6
+                         C 30 6, 8 26, 8 46
+                         C 8 54, 14 58, 22 58
+                         C 44 58, 58 38, 56 14
+                         C 56 10, 56 8, 56 6 Z"
+                      fill="rgba(55,92,15,0.14)"/>
+                <path class="i-leaf-stem" d="M 8 58 L 4 62"/>
+                <path class="i-leaf-vein" d="M 54 8 C 40 18, 26 32, 12 54"/>
+                <path class="i-leaf-vein-s" d="M 46 18 L 50 12"/>
+                <path class="i-leaf-vein-s" d="M 36 28 L 46 24"/>
+                <path class="i-leaf-vein-s" d="M 26 38 L 42 36"/>
+                <path class="i-leaf-vein-s" d="M 18 48 L 32 46"/>
+              </g>
+              <path class="i-drop" d="M 14 14 C 14 11, 17 8, 17 8 C 17 8, 20 11, 20 14 A 3 3 0 0 1 14 14 Z" fill="var(--color-yellow)" stroke="none"/>
+            </svg>
+          </div>
+          <span class="badge__label">Agréé Certibiocide<br/>traitements raisonnés</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CONTENU ENRICHI ===================== -->
+  <EnrichBlocks sections={desinsectEnrich} />
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <FinalCTA
+    eyebrow="Une invasion d'insectes ?"
+    title="Plus on intervient tôt, plus le traitement est *efficace*."
+    subtitle="Cafards, punaises, frelons, chenilles… On se déplace rapidement dans toute l'Yonne et les départements limitrophes. Diagnostic offert."
+  />
+</Layout>
+
+<style>
+  /* =========================================
+     Boutons partagés
+     ========================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.6rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+  }
+  @media (max-width: 700px) {
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.88rem; }
+    .hero__actions .btn { width: 100%; }
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--yellow {
+    background: var(--color-yellow);
+    color: var(--color-green);
+    box-shadow: 0 8px 20px -5px rgba(255, 207, 6, 0.5);
+  }
+  .btn--yellow:hover {
+    background: #f5c200;
+    box-shadow: 0 12px 28px -5px rgba(255, 207, 6, 0.65);
+  }
+  .btn--ghost-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .btn--ghost-light:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+  }
+
+  /* =========================================
+     HERO (identique à /deratisation)
+     ========================================= */
+  .hero {
+    position: relative;
+    margin: 1rem;
+    border-radius: var(--r-xl);
+    min-height: clamp(440px, 60vh, 560px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    background:
+      radial-gradient(circle at 85% 18%, rgba(255, 207, 6, 0.22), transparent 50%),
+      radial-gradient(circle at 12% 92%, rgba(255, 255, 255, 0.06), transparent 45%),
+      linear-gradient(135deg, #1f3506 0%, var(--color-green) 50%, #4a7515 100%);
+  }
+  .hero__pattern {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0.45; z-index: 1; pointer-events: none;
+  }
+  .hero__grid {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image:
+      repeating-linear-gradient(60deg, transparent 0, transparent 80px, rgba(255,255,255,0.045) 80px, rgba(255,255,255,0.045) 81px);
+    mask-image: linear-gradient(135deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+  .hero__blob {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    z-index: 0; pointer-events: none;
+  }
+  .hero__blob--1 {
+    width: 360px; height: 360px; background: rgba(255, 207, 6, 0.28);
+    top: -110px; right: 14%;
+    animation: blobFloat 14s ease-in-out infinite alternate;
+  }
+  .hero__blob--2 {
+    width: 260px; height: 260px; background: rgba(255, 255, 255, 0.08);
+    bottom: -80px; left: 18%;
+    animation: blobFloat 18s ease-in-out infinite alternate-reverse;
+  }
+  .hero__blob--3 {
+    width: 200px; height: 200px; background: rgba(74, 117, 21, 0.6);
+    top: 40%; left: -60px;
+    animation: blobFloat 22s ease-in-out infinite alternate;
+  }
+  @keyframes blobFloat {
+    0%   { transform: translate(0,0) scale(1); }
+    100% { transform: translate(40px,-30px) scale(1.1); }
+  }
+
+  .hero__deco {
+    position: absolute; background: var(--color-yellow);
+    border-radius: 2px; z-index: 1; opacity: 0.7;
+  }
+  .hero__deco--1 {
+    width: 80px; height: 4px; top: 22%; left: 4%;
+    transform: rotate(-12deg);
+    animation: decoSlide 7s ease-in-out infinite alternate;
+  }
+  .hero__deco--2 {
+    width: 50px; height: 4px; bottom: 18%; right: 36%;
+    transform: rotate(20deg); opacity: 0.5;
+    animation: decoSlide 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes decoSlide {
+    0%   { transform: rotate(-12deg) translateX(0); }
+    100% { transform: rotate(-12deg) translateX(20px); }
+  }
+
+  .hero__content {
+    position: relative; z-index: 3;
+    max-width: 780px;
+    padding-top: 3.5rem; padding-bottom: 3.5rem;
+  }
+  .hero__chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 1rem; border-radius: var(--r-pill);
+    background: rgba(255, 207, 6, 0.18);
+    border: 1px solid rgba(255, 207, 6, 0.4);
+    color: var(--color-yellow);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .hero__chip-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-yellow);
+    box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.6);
+    animation: chipPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes chipPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7); }
+    50%      { box-shadow: 0 0 0 6px rgba(255, 207, 6, 0); }
+  }
+  .hero__title {
+    font-family: var(--font-serif);
+    font-weight: 900; color: #fff;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.15; letter-spacing: -0.015em;
+    margin-top: 1.5rem; max-width: 30ch;
+  }
+  .hero__hl {
+    position: relative; display: inline-block;
+    color: var(--color-yellow); white-space: nowrap;
+    font-style: italic;
+  }
+  .hero__hl-stroke {
+    position: absolute; left: 0; right: 0; bottom: -0.15em;
+    width: 100%; height: 0.35em; overflow: visible;
+  }
+  .hero__hl-stroke path {
+    stroke-dasharray: 320; stroke-dashoffset: 320;
+    animation: heroUnderline 1.6s ease-out 0.4s forwards;
+  }
+  @keyframes heroUnderline { to { stroke-dashoffset: 0; } }
+  .hero__sub {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 60ch; line-height: 1.6;
+  }
+  .hero__actions {
+    margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem;
+  }
+  .hero__stats {
+    margin: 3rem 0 0; padding: 0; list-style: none;
+    display: flex; gap: clamp(1.5rem, 4vw, 3rem);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 540px;
+  }
+  .hero__stats li { display: flex; flex-direction: column; }
+  .hero__stat-num {
+    font-family: var(--font-serif); font-weight: 900;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    color: var(--color-yellow); line-height: 1;
+  }
+  .hero__stat-lab {
+    margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600;
+    color: rgba(255, 255, 255, 0.7); letter-spacing: 0.04em;
+  }
+  .hero__stamp {
+    position: absolute;
+    right: clamp(-30px, 2vw, 30px); top: 50%;
+    transform: translateY(-50%);
+    width: clamp(200px, 22vw, 300px);
+    height: clamp(200px, 22vw, 300px);
+    z-index: 2; pointer-events: none;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25));
+  }
+  .hero__stamp svg { width: 100%; height: 100%; }
+  .hero__stamp-rotate {
+    transform-origin: 110px 110px;
+    animation: stampSpin 30s linear infinite;
+  }
+  @keyframes stampSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @media (max-width: 1100px) {
+    .hero__stamp {
+      opacity: 0.2; right: -140px;
+      width: clamp(220px, 28vw, 320px);
+      height: clamp(220px, 28vw, 320px);
+    }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: clamp(440px, 78vh, 560px); }
+    .hero__stamp { display: none; }
+    .hero__title { font-size: clamp(1.6rem, 6.4vw, 2rem); max-width: 22ch; }
+    .hero__sub { font-size: 0.95rem; }
+    .hero__stats { gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; }
+    .hero__stat-num { font-size: 1.4rem; }
+    .hero__stat-lab { font-size: 0.7rem; }
+  }
+
+  /* =========================================
+     INTRO
+     ========================================= */
+  .intro {
+    position: relative;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+    background: #fff;
+    overflow: hidden;
+  }
+  .intro__dots {
+    position: absolute; width: 120px; height: 120px; pointer-events: none;
+  }
+  .intro__dots--tl { top: 1.5rem; left: 1.5rem; }
+  .intro__dots--br { bottom: 1.5rem; right: 1.5rem; transform: rotate(45deg); }
+  .intro__inner { max-width: 920px; margin: 0 auto; position: relative; }
+  .intro__deco { display: flex; justify-content: center; margin-bottom: 1.25rem; }
+  .intro__kicker {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    line-height: 1.25;
+    color: var(--color-green);
+    text-align: center;
+    margin: 0 0 1.5rem;
+    font-weight: 800;
+  }
+  .intro__lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--color-text);
+    text-align: center;
+    margin: 0 auto 1.25rem;
+    max-width: 780px;
+  }
+  .intro__lead--small {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-top: 1.75rem;
+  }
+  .intro__lead strong {
+    color: var(--color-green);
+    font-weight: 700;
+  }
+  .intro__lead a {
+    color: var(--color-green);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-yellow);
+  }
+
+  /* =========================================
+     LISTE NUISIBLES (4 alternés)
+     ========================================= */
+  .pests {
+    position: relative;
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 7vw, 6rem);
+    background: var(--color-bg-alt);
+    overflow: hidden;
+  }
+  .pests__blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); pointer-events: none; z-index: 0;
+  }
+  .pests__blob--1 {
+    width: 320px; height: 320px;
+    background: rgba(255, 207, 6, 0.18);
+    top: 6%; left: -120px;
+  }
+  .pests__blob--2 {
+    width: 280px; height: 280px;
+    background: rgba(55, 92, 15, 0.14);
+    bottom: 8%; right: -100px;
+  }
+  .pests__head {
+    position: relative; z-index: 1;
+    text-align: center;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+    max-width: 720px;
+  }
+  .pests__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green);
+    background: rgba(255, 207, 6, 0.28);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--r-pill);
+  }
+  .pests__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink);
+    margin: 0.85rem 0 0.5rem;
+  }
+  .pests__hl {
+    position: relative; display: inline-block;
+    color: var(--color-green); font-style: italic;
+  }
+  .pests__hl svg {
+    position: absolute; left: 0; right: 0; bottom: -0.18em;
+    width: 100%; height: 0.36em; overflow: visible;
+  }
+  .pests__hl svg path {
+    stroke-dasharray: 260; stroke-dashoffset: 260;
+    animation: pestsUnderline 1.8s ease-out 0.2s forwards;
+  }
+  @keyframes pestsUnderline { to { stroke-dashoffset: 0; } }
+  .pests__sub {
+    margin: 0; color: var(--color-text);
+    font-size: 1rem; line-height: 1.6;
+  }
+  .pests__list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    position: relative; z-index: 1;
+  }
+
+  .pest {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    background: #fff;
+    border-radius: var(--r-xl);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .pest:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.18);
+  }
+  .pest--reverse {
+    grid-template-columns: 1fr 1.05fr;
+  }
+  .pest--reverse .pest__media { order: 2; }
+
+  .pest__num {
+    position: absolute;
+    top: -0.4em; right: clamp(1rem, 2vw, 2rem);
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    line-height: 1;
+    color: var(--color-yellow);
+    opacity: 0.55;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+  }
+  .pest--reverse .pest__num {
+    right: auto; left: clamp(1rem, 2vw, 2rem);
+    color: var(--color-green);
+    opacity: 0.18;
+  }
+
+  .pest__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--color-green);
+    box-shadow: var(--shadow-md);
+  }
+  .pest__media::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: var(--r-lg);
+    box-shadow: inset 0 0 0 5px rgba(255, 207, 6, 0.4);
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .pest:hover .pest__media::after { opacity: 1; }
+  .pest__img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .pest:hover .pest__img { transform: scale(1.05); }
+
+  .pest__corner {
+    position: absolute; width: 28px; height: 28px;
+    z-index: 2; pointer-events: none;
+  }
+  .pest__corner--tl {
+    top: -6px; left: -6px;
+    border-top: 3px solid var(--color-yellow);
+    border-left: 3px solid var(--color-yellow);
+    border-top-left-radius: calc(var(--r-lg) + 6px);
+  }
+  .pest__corner--br {
+    bottom: -6px; right: -6px;
+    border-bottom: 3px solid var(--color-yellow);
+    border-right: 3px solid var(--color-yellow);
+    border-bottom-right-radius: calc(var(--r-lg) + 6px);
+  }
+
+  .pest__body {
+    display: flex; flex-direction: column;
+    gap: 1rem;
+  }
+  .pest__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .pest__text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    margin: 0;
+  }
+  .pest__cta {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-green);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: var(--r-pill);
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 18px -8px rgba(55, 92, 15, 0.45);
+  }
+  .pest__cta svg {
+    transition: transform 0.3s ease;
+  }
+  .pest__cta:hover {
+    background: #2a4708;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px -10px rgba(55, 92, 15, 0.55);
+  }
+  .pest__cta:hover svg { transform: translateX(4px); }
+
+  @media (max-width: 900px) {
+    .pest,
+    .pest--reverse {
+      grid-template-columns: 1fr;
+    }
+    .pest--reverse .pest__media { order: 0; }
+    .pest__num {
+      font-size: clamp(2.8rem, 12vw, 4rem);
+      top: -0.55em;
+    }
+  }
+
+  /* =========================================
+     BADGES (icônes animées) — identique deratisation
+     ========================================= */
+  .badges {
+    padding: clamp(4rem, 8vw, 6.5rem) 0;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .badges__pattern {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 160px; height: 160px;
+    opacity: 0.6; pointer-events: none;
+  }
+  .badges__deco-line {
+    position: absolute; bottom: 18%; left: 6%;
+    width: 70px; height: 4px; border-radius: 2px;
+    background: var(--color-yellow);
+    transform: rotate(-15deg); opacity: 0.7;
+    pointer-events: none;
+  }
+  .badges__deco-dot {
+    position: absolute; bottom: 12%; left: 12%;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--color-green); opacity: 0.18;
+    pointer-events: none;
+  }
+  .badges__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--color-ink);
+    text-align: center;
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+    position: relative;
+  }
+  .badges__hl {
+    position: relative; display: inline-block;
+    color: var(--color-green); font-style: italic;
+  }
+  .badges__hl svg {
+    position: absolute; left: 0; right: 0; bottom: -0.18em;
+    width: 100%; height: 0.36em; overflow: visible;
+  }
+  .badges__hl svg path {
+    stroke-dasharray: 300; stroke-dashoffset: 300;
+    animation: badgesUnderline 1.8s ease-out 0.2s forwards;
+  }
+  @keyframes badgesUnderline { to { stroke-dashoffset: 0; } }
+  .badges__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; padding: 0; margin: 0;
+  }
+  .badge {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.25rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-bg-alt);
+    border-radius: var(--r-lg);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .badge::before {
+    content: '';
+    position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-yellow), transparent);
+    transition: transform 0.4s ease;
+  }
+  .badge:hover {
+    transform: translateY(-6px);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .badge:hover::before { transform: translateX(-50%) scaleX(1); }
+
+  .badge__icon {
+    width: 96px; height: 96px;
+    color: var(--color-green);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .badge__icon svg { width: 100%; height: 100%; overflow: visible; }
+  .badge__label {
+    font-family: var(--font-serif);
+    font-size: 1rem; font-weight: 700;
+    color: var(--color-ink);
+    text-align: center; line-height: 1.35;
+  }
+  @media (max-width: 900px) {
+    .badges__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .badges__list { grid-template-columns: 1fr; }
+  }
+
+  /* Animations icônes (copiées telles quelles depuis /deratisation) */
+  .i-devis-l1 {
+    stroke-dasharray: 18; stroke-dashoffset: 18;
+    animation: devisDraw 3.4s ease-in-out infinite;
+  }
+  .i-devis-l2 {
+    stroke-dasharray: 18; stroke-dashoffset: 18;
+    animation: devisDraw 3.4s ease-in-out infinite 0.4s;
+  }
+  .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v {
+    transform-origin: 44px 48px;
+    animation: devisPlus 2.4s ease-in-out infinite;
+  }
+  .badge:hover .i-devis-plus,
+  .badge:hover .i-devis-plus-h,
+  .badge:hover .i-devis-plus-v { animation-duration: 1.2s; }
+  @keyframes devisDraw {
+    0%, 20% { stroke-dashoffset: 18; }
+    50%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes devisPlus {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.18); }
+  }
+
+  .i-clock-hands { transform-origin: 32px 34px; animation: clockSpin 6s linear infinite; }
+  .i-orbit { transform-origin: 32px 32px; animation: orbitSpin 8s linear infinite; }
+  .i-sun-mini { transform-origin: 32px 10px; animation: tinySpin 4s linear infinite; }
+  @keyframes clockSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes tinySpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+  .i-mouse-ear { transform-origin: 24px 20px; animation: mouseEar 2.6s ease-in-out infinite; }
+  .i-mouse-eye { transform-origin: 14px 34px; animation: mouseBlink 4s ease-in-out infinite; }
+  .i-mouse-tail {
+    stroke-dasharray: 36; stroke-dashoffset: 0;
+    transform-origin: 56px 44px;
+    animation: mouseTail 2.4s ease-in-out infinite;
+  }
+  .i-mouse-whisker { transform-origin: 6px 43px; animation: mouseWhisker 1.8s ease-in-out infinite; }
+  .i-mouse-heart { transform-origin: 50px 10px; animation: heartBeat 1.2s ease-in-out infinite; }
+  @keyframes mouseEar {
+    0%, 100% { transform: scale(1) rotate(0); }
+    40%      { transform: scale(1.15) rotate(-6deg); }
+    60%      { transform: scale(1.05) rotate(4deg); }
+  }
+  @keyframes mouseBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96%           { transform: scaleY(0.15); }
+  }
+  @keyframes mouseTail {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50%      { transform: rotate(6deg) translateY(-1px); }
+  }
+  @keyframes mouseWhisker {
+    0%, 100% { transform: rotate(0); }
+    50%      { transform: rotate(-4deg); }
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25%      { transform: scale(1.2); }
+    50%      { transform: scale(0.95); }
+    75%      { transform: scale(1.15); }
+  }
+
+  .i-leaf { transform-origin: 30px 56px; animation: leafSway 4s ease-in-out infinite; }
+  .i-leaf-vein {
+    stroke-dasharray: 90; stroke-dashoffset: 90;
+    animation: leafVein 4.2s ease-in-out infinite;
+  }
+  .i-leaf-vein-s {
+    stroke-dasharray: 22; stroke-dashoffset: 22;
+    animation: leafVeinSmall 4.2s ease-in-out infinite;
+  }
+  .i-leaf-vein-s:nth-of-type(2) { animation-delay: 0.25s; }
+  .i-leaf-vein-s:nth-of-type(3) { animation-delay: 0.5s; }
+  .i-leaf-vein-s:nth-of-type(4) { animation-delay: 0.75s; }
+  .i-drop { transform-origin: 17px 8px; animation: dropFall 3s ease-in infinite; }
+  @keyframes leafSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(5deg); }
+  }
+  @keyframes leafVein {
+    0%, 20%   { stroke-dashoffset: 80; }
+    55%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes leafVeinSmall {
+    0%, 30%   { stroke-dashoffset: 18; }
+    60%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes dropFall {
+    0%        { transform: translateY(0) scale(1); opacity: 1; }
+    55%       { transform: translateY(16px) scale(0.95); opacity: 1; }
+    72%       { transform: translateY(22px) scale(1.3, 0.5); opacity: 0.3; }
+    73%, 92%  { transform: translateY(0) scale(0); opacity: 0; }
+    100%      { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .i-devis-l1, .i-devis-l2, .i-devis-plus, .i-devis-plus-h, .i-devis-plus-v,
+    .i-clock-hands, .i-orbit, .i-sun-mini,
+    .i-mouse-ear, .i-mouse-eye, .i-mouse-tail, .i-mouse-whisker, .i-mouse-heart,
+    .i-leaf, .i-leaf-vein, .i-leaf-vein-s, .i-drop,
+    .hero__blob, .hero__chip-dot, .hero__deco, .hero__stamp-rotate, .hero__hl-stroke path,
+    .pests__hl svg path, .badges__hl svg path {
+      animation: none !important;
+    }
+  }
+
+</style>

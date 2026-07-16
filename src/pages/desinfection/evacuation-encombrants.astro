@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgEncombrants from '../../assets/maisons_locaux/IMG_20200525_143331_SAS_BONNY_retrait_d_emcombrant_en_toutes_s_curit_s-e41d5eda-2880w.jpg';
+
+const encombrantsEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Ce que nous évacuons',
+    title: 'Un débarras complet, en toute sécurité',
+    items: [
+      { title: 'Encombrants & mobilier', body: "Meubles, matelas, électroménager et objets volumineux retirés et évacués sans que vous ayez à vous en soucier." },
+      { title: 'Déchets & accumulations', body: "Débarras des accumulations, y compris dans les situations d'incurie ou de logements très encombrés." },
+      { title: 'Locaux, caves & greniers', body: "Vidage de caves, greniers, garages et locaux professionnels, même difficiles d'accès." },
+      { title: 'Avant remise en état', body: "L'évacuation prépare le nettoyage et la désinfection : nous prenons en charge l'ensemble de la chaîne." },
+    ],
+  },
+  {
+    type: 'steps',
+    alt: true,
+    eyebrow: 'Notre méthode',
+    title: "Comment se déroule une évacuation d'encombrants",
+    items: [
+      { title: 'État des lieux', body: "Nous évaluons le volume, l'accès et les éventuelles précautions (nuisibles, insalubrité)." },
+      { title: 'Tri & retrait', body: "Nous retirons les encombrants et déchets en sécurisant l'accès et les zones de passage." },
+      { title: 'Évacuation', body: "Nous évacuons les volumes en toute sécurité, en vue d'un traitement approprié." },
+      { title: 'Nettoyage & désinfection', body: "Si besoin, nous enchaînons avec le nettoyage et la désinfection des lieux pour une remise en état complète." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Une prestation qui va souvent de pair avec la désinfection et le traitement des nuisibles. SAS BONNY, entreprise diplômée et assurée, prend en charge l'ensemble — évacuation, nettoyage, désinfection — pour vous livrer un lieu sain et prêt à l'emploi.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: "Vos questions sur l'évacuation d'encombrants",
+    items: [
+      { q: 'Évacuez-vous les gros volumes ?', a: "Oui : mobilier, électroménager, accumulations… Nous prenons en charge le retrait et l'évacuation, même en accès difficile ou en hauteur." },
+      { q: 'Intervenez-vous après un débarras difficile ?', a: "Oui, y compris dans les situations d'incurie ou de logements insalubres, avec discrétion et les protections adaptées." },
+      { q: "Nettoyez-vous après l'évacuation ?", a: "Oui, nous pouvons enchaîner avec le nettoyage et la désinfection des lieux pour une remise en état complète." },
+      { q: 'Pour les particuliers et les professionnels ?', a: "Oui, pour les particuliers, bailleurs, copropriétés et collectivités de l'Yonne et des départements limitrophes." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Évacuation d'encombrants à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas évacue vos encombrants dans l'Yonne : débarras de logements, caves, greniers et locaux, en toute sécurité, avec nettoyage et désinfection si besoin. Entreprise diplômée et assurée."
+>
+  <ServiceHero
+    chip="Évacuation d'encombrants — débarras complet"
+    titleBefore="Évacuation d'"
+    highlight="encombrants"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Débarras de logements, caves, greniers et locaux, en toute sécurité, avec nettoyage et désinfection si nécessaire. Un service complet, par un professionnel diplômé et assuré."
+    ctaLabel="Je demande une évacuation"
+    stampText="ENCOMBRANTS • DÉBARRAS • ENCOMBRANTS • DÉBARRAS •"
+  />
+
+  <ServiceLead
+    lead={`L'<strong>évacuation d'encombrants</strong> est souvent la première étape avant un nettoyage ou une <a href="/desinfection">désinfection</a>. SAS BONNY prend en charge le débarras complet, en toute sécurité, puis assainit les lieux si nécessaire — pour vous livrer un espace propre et prêt à l'emploi.`}
+    image={imgEncombrants}
+    imageAlt="Retrait d'encombrants en toute sécurité par SAS Bonny"
+    eyebrow="Un service complet"
+    title="Du débarras à la remise en état"
+    paras={[
+      "Meubles, électroménager, accumulations dans une cave, un grenier ou un logement entier : nous retirons et évacuons les encombrants en sécurisant l'accès et les zones de passage.",
+      "Parce que l'évacuation prépare souvent le nettoyage et la désinfection, nous prenons en charge l'ensemble de la chaîne — et associons, si besoin, une dératisation ou une désinsectisation pour un résultat sain et durable.",
+    ]}
+  />
+
+  <EnrichBlocks sections={encombrantsEnrich} />
+
+  <FinalCTA
+    eyebrow="Un débarras à organiser ?"
+    title="On évacue, on nettoie, on *assainit*."
+    subtitle="Service complet, par un professionnel diplômé et assuré. Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre."
+  />
+</Layout>

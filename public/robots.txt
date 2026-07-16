@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.deratisation-noyer89.fr/sitemap-index.xml

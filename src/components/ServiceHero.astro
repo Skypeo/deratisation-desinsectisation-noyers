@@ -1,0 +1,237 @@
+---
+/**
+ * ServiceHero — hero « text-first » partagé par les pages prestation.
+ * Reprend exactement le hero sans image de la page dératisation
+ * (pattern de points, blobs, chip, titre avec mot souligné, cachet, mini-stats).
+ */
+import { contact } from '../data/navigation';
+
+interface Stat { num: string; lab: string; }
+
+interface Props {
+  chip: string;
+  titleBefore: string;
+  highlight: string;
+  titleAfter?: string;
+  sub: string;
+  ctaLabel?: string;
+  stampText?: string;
+  stats?: Stat[];
+}
+
+const {
+  chip,
+  titleBefore,
+  highlight,
+  titleAfter = '',
+  sub,
+  ctaLabel = 'Je demande une intervention',
+  stampText = 'SAS BONNY • 24H/24 • 7J/7 • SAS BONNY • 24H/24 • 7J/7 •',
+  stats = [
+    { num: '24/7', lab: 'Intervention' },
+    { num: '4', lab: 'Départements couverts' },
+    { num: '100%', lab: 'Diplômé & certifié' },
+  ],
+} = Astro.props as Props;
+---
+
+<section class="hero">
+  <svg class="hero__pattern" aria-hidden="true">
+    <defs>
+      <pattern id="heroDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="12" r="1" fill="rgba(255,255,255,0.18)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#heroDots)"/>
+  </svg>
+
+  <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <span class="hero__deco hero__deco--1" aria-hidden="true"></span>
+  <span class="hero__deco hero__deco--2" aria-hidden="true"></span>
+
+  <div class="hero__stamp" aria-hidden="true">
+    <svg viewBox="0 0 220 220">
+      <defs>
+        <path id="stampPath" d="M 110,110 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"/>
+      </defs>
+      <g class="hero__stamp-rotate">
+        <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,207,6,0.55)" stroke-width="1.5"/>
+        <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,207,6,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
+        <text font-family="Open Sans, sans-serif" font-size="13.5" font-weight="700" fill="var(--color-yellow)" letter-spacing="6">
+          <textPath href="#stampPath" startOffset="0">{stampText}</textPath>
+        </text>
+      </g>
+      <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,207,6,0.7)" stroke-width="2"/>
+      <g transform="translate(110 110)">
+        <text text-anchor="middle" y="-14" font-family="Merriweather, serif" font-weight="900" font-size="22" fill="var(--color-yellow)" letter-spacing="3">SAS</text>
+        <text text-anchor="middle" y="10" font-family="Merriweather, serif" font-weight="900" font-size="18" fill="rgba(255,255,255,0.95)" letter-spacing="1.5">BONNY</text>
+        <line x1="-26" y1="18" x2="26" y2="18" stroke="var(--color-yellow)" stroke-width="1.5"/>
+        <text text-anchor="middle" y="34" font-family="Open Sans, sans-serif" font-weight="700" font-size="10" fill="rgba(255,255,255,0.78)" letter-spacing="2.5">YONNE · 89</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero__content">
+    <span class="hero__chip">
+      <span class="hero__chip-dot" aria-hidden="true"></span>
+      {chip}
+    </span>
+    <h1 class="hero__title">
+      {titleBefore}{' '}
+      <span class="hero__hl">
+        {highlight}
+        <svg class="hero__hl-stroke" viewBox="0 0 280 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 11 C 60 4, 140 4, 278 9" fill="none" stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      {titleAfter && <>{' '}{titleAfter}</>}
+    </h1>
+    <p class="hero__sub">{sub}</p>
+    <div class="hero__actions">
+      <a href={`tel:${contact.phoneRaw}`} class="btn btn--yellow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        {ctaLabel}
+      </a>
+      <a href={`mailto:${contact.email}`} class="btn btn--ghost-light">Devis gratuit</a>
+    </div>
+
+    <ul class="hero__stats" aria-label="Chiffres clés">
+      {stats.map((s) => (
+        <li>
+          <span class="hero__stat-num">{s.num}</span>
+          <span class="hero__stat-lab">{s.lab}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.6rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.01em;
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+  }
+  @media (max-width: 700px) {
+    .btn { padding: 0.85rem 1.25rem; font-size: 0.88rem; }
+    .hero__actions .btn { width: 100%; }
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--yellow {
+    background: var(--color-yellow);
+    color: var(--color-green);
+    box-shadow: 0 8px 20px -5px rgba(255, 207, 6, 0.5);
+  }
+  .btn--yellow:hover {
+    background: #f5c200;
+    box-shadow: 0 12px 28px -5px rgba(255, 207, 6, 0.65);
+  }
+  .btn--ghost-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  .btn--ghost-light:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+  }
+
+  .hero {
+    position: relative;
+    margin: 1rem;
+    border-radius: var(--r-xl);
+    min-height: clamp(440px, 60vh, 560px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+    background:
+      radial-gradient(circle at 85% 18%, rgba(255, 207, 6, 0.22), transparent 50%),
+      radial-gradient(circle at 12% 92%, rgba(255, 255, 255, 0.06), transparent 45%),
+      linear-gradient(135deg, #1f3506 0%, var(--color-green) 50%, #4a7515 100%);
+  }
+  .hero__pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; z-index: 1; pointer-events: none; }
+  .hero__grid {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image: repeating-linear-gradient(60deg, transparent 0, transparent 80px, rgba(255,255,255,0.045) 80px, rgba(255,255,255,0.045) 81px);
+    mask-image: linear-gradient(135deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+  .hero__blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none; }
+  .hero__blob--1 { width: 360px; height: 360px; background: rgba(255, 207, 6, 0.28); top: -110px; right: 14%; animation: blobFloat 14s ease-in-out infinite alternate; }
+  .hero__blob--2 { width: 260px; height: 260px; background: rgba(255, 255, 255, 0.08); bottom: -80px; left: 18%; animation: blobFloat 18s ease-in-out infinite alternate-reverse; }
+  .hero__blob--3 { width: 200px; height: 200px; background: rgba(74, 117, 21, 0.6); top: 40%; left: -60px; animation: blobFloat 22s ease-in-out infinite alternate; }
+  @keyframes blobFloat { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px,-30px) scale(1.1); } }
+
+  .hero__deco { position: absolute; background: var(--color-yellow); border-radius: 2px; z-index: 1; opacity: 0.7; }
+  .hero__deco--1 { width: 80px; height: 4px; top: 22%; left: 4%; transform: rotate(-12deg); animation: decoSlide 7s ease-in-out infinite alternate; }
+  .hero__deco--2 { width: 50px; height: 4px; bottom: 18%; right: 36%; transform: rotate(20deg); opacity: 0.5; animation: decoSlide 9s ease-in-out infinite alternate-reverse; }
+  @keyframes decoSlide { 0% { transform: rotate(-12deg) translateX(0); } 100% { transform: rotate(-12deg) translateX(20px); } }
+
+  .hero__content { position: relative; z-index: 3; max-width: 780px; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .hero__chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 1rem; border-radius: var(--r-pill);
+    background: rgba(255, 207, 6, 0.18); border: 1px solid rgba(255, 207, 6, 0.4);
+    color: var(--color-yellow); font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(8px);
+  }
+  .hero__chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-yellow); box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.6); animation: chipPulse 1.6s ease-in-out infinite; }
+  @keyframes chipPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 207, 6, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(255, 207, 6, 0); } }
+  .hero__title {
+    font-family: var(--font-serif); font-weight: 900; color: #fff;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.15; letter-spacing: -0.015em;
+    margin-top: 1.5rem; max-width: 30ch;
+  }
+  .hero__hl { position: relative; display: inline-block; color: var(--color-yellow); white-space: nowrap; font-style: italic; }
+  .hero__hl-stroke { position: absolute; left: 0; right: 0; bottom: -0.15em; width: 100%; height: 0.35em; overflow: visible; }
+  .hero__hl-stroke path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: heroUnderline 1.6s ease-out 0.4s forwards; }
+  @keyframes heroUnderline { to { stroke-dashoffset: 0; } }
+  .hero__sub { margin-top: 1.25rem; font-size: clamp(1rem, 1.3vw, 1.1rem); color: rgba(255, 255, 255, 0.82); max-width: 60ch; line-height: 1.6; }
+  .hero__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+
+  .hero__stats { margin: 3rem 0 0; padding: 2rem 0 0; list-style: none; display: flex; gap: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid rgba(255, 255, 255, 0.18); max-width: 540px; }
+  .hero__stats li { display: flex; flex-direction: column; }
+  .hero__stat-num { font-family: var(--font-serif); font-weight: 900; font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: var(--color-yellow); line-height: 1; }
+  .hero__stat-lab { margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600; color: rgba(255, 255, 255, 0.7); letter-spacing: 0.04em; }
+
+  .hero__stamp { position: absolute; right: clamp(-30px, 2vw, 30px); top: 50%; transform: translateY(-50%); width: clamp(200px, 22vw, 300px); height: clamp(200px, 22vw, 300px); z-index: 2; pointer-events: none; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25)); }
+  .hero__stamp svg { width: 100%; height: 100%; }
+  .hero__stamp-rotate { transform-origin: 110px 110px; animation: stampSpin 30s linear infinite; }
+  @keyframes stampSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  @media (max-width: 1100px) {
+    .hero__stamp { opacity: 0.2; right: -140px; width: clamp(220px, 28vw, 320px); height: clamp(220px, 28vw, 320px); }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: clamp(440px, 78vh, 560px); }
+    .hero__stamp { display: none; }
+    .hero__title { font-size: clamp(1.6rem, 6.4vw, 2rem); max-width: 22ch; }
+    .hero__sub { font-size: 0.95rem; }
+    .hero__stats { gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; }
+    .hero__stat-num { font-size: 1.4rem; }
+    .hero__stat-lab { font-size: 0.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__blob, .hero__chip-dot, .hero__deco, .hero__stamp-rotate, .hero__hl-stroke path { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgRats from '../../assets/deratisation/IMG_20200403_150400_SAS_BONNY_d_gats_caus_s_par_des_rongeurs___Copie-307d860b-2880w.jpg';
+
+const ratsEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'Les rats concernés',
+    title: 'Rat brun ou rat noir ?',
+    intro: "Identifier l'espèce est déterminant : le rat brun vit près du sol, le rat noir grimpe. Leur comportement oriente toute la stratégie de traitement.",
+    items: [
+      { title: 'Le rat brun (surmulot)', body: "Le plus fréquent. Il colonise caves, égouts, vides sanitaires et abords. Méfiant, il exige un appâtage progressif et bien placé." },
+      { title: 'Le rat noir', body: "Excellent grimpeur, il s'installe dans les combles, charpentes et faux plafonds. Sa présence en hauteur change le plan d'intervention." },
+      { title: 'Reconnaître leur présence', body: "Déjections, traces de gras le long des murs, bruits, terriers, câbles et denrées rongés : autant d'indices que nous analysons au diagnostic." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques sanitaires & dégâts',
+    title: "Pourquoi traiter les rats rapidement",
+    items: [
+      { title: 'Maladies transmissibles', body: "Le rat peut véhiculer la leptospirose, la salmonellose ou d'autres agents pathogènes, par ses urines et déjections." },
+      { title: "Dégâts & risque d'incendie", body: "Câbles, gaines, isolants et canalisations rongés : un câble dénudé, c'est un risque de court-circuit et d'incendie." },
+      { title: 'Contamination alimentaire', body: "Denrées souillées et stocks contaminés : un enjeu majeur pour la restauration, les commerces et l'agroalimentaire." },
+      { title: 'Reproduction rapide', body: "Un couple de rats engendre vite une colonie : sans traitement, l'infestation devient difficile à maîtriser." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule un traitement des rats',
+    intro: "Nous appliquons la lutte raisonnée : un traitement efficace, dosé au plus juste, dans le respect de l'animal et de la législation.",
+    items: [
+      { title: 'Diagnostic & évaluation', body: "Nous déterminons l'espèce, le niveau d'infestation et les points de passage à partir des indices relevés." },
+      { title: 'Plan sanitaire', body: "Nous établissons un plan adapté : nature du produit, dosage et emplacement des postes selon la configuration des lieux." },
+      { title: 'Appâtage sécurisé', body: "Des postes verrouillés, inaccessibles aux enfants et aux animaux domestiques, positionnés sur les zones stratégiques." },
+      { title: 'Contrôle & exclusion', body: "Nous vérifions l'efficacité, réajustons si besoin et identifions les accès à colmater pour éviter le retour." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Réglementation : les produits utilisés contre les rats sont des biocides à l'usage encadré. SAS BONNY est agréée Certibiocide et applique la lutte raisonnée, dans le respect des arrêtés préfectoraux. Faire appel à une entreprise diplômée, c'est aussi la garantie d'une intervention couverte par les assurances.",
+  },
+  {
+    type: 'checklist',
+    alt: true,
+    eyebrow: 'Prévention',
+    title: 'Éviter le retour des rats',
+    items: [
+      "Bouchez les accès, passages de gaines et espaces sous les portes.",
+      "Stockez les aliments dans des contenants hermétiques.",
+      "Gérez déchets et poubelles (contenants fermés).",
+      "Supprimez les points d'eau accessibles.",
+      "Dégagez et rangez les abords (bois, encombrants, végétation).",
+      "Agissez dès les premiers indices, avant l'installation de la colonie.",
+    ],
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur le traitement des rats',
+    items: [
+      { q: 'Combien de temps pour se débarrasser des rats ?', a: "Le traitement se déroule sur plusieurs jours avec un ou plusieurs passages : diagnostic et appâtage, puis contrôle pour confirmer que la colonie est maîtrisée." },
+      { q: 'Les appâts sont-ils dangereux pour les animaux ?', a: "Nous utilisons des postes d'appâtage sécurisés et verrouillés, inaccessibles aux enfants et aux animaux domestiques, avec un dosage réalisé par un intervenant agréé Certibiocide." },
+      { q: 'Traitez-vous les combles et les caves ?', a: "Oui. Le rat noir niche en hauteur (combles, charpentes) et le rat brun près du sol (caves, vides sanitaires) : nous adaptons le traitement à chaque configuration." },
+      { q: 'Intervenez-vous pour les professionnels ?', a: "Oui, chez les particuliers comme pour les restaurants, commerces, collectivités et industriels, avec un suivi adapté à leurs obligations d'hygiène." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Traitement des rats à Auxerre — Dératisation Yonne (89)"
+  description="SAS Bonny Thomas, dératiseur diplômé dans l'Yonne : traitement des rats (surmulot, rat noir) rapide et raisonné, appâtage sécurisé, pour particuliers et professionnels. Agréé Certibiocide."
+>
+  <ServiceHero
+    chip="Rats — dératisation professionnelle"
+    titleBefore="Traitement des"
+    highlight="rats"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Rat brun ou rat noir, à la maison ou en local professionnel : nous éliminons l'infestation avec méthode, en lutte raisonnée, par un dératiseur diplômé et assuré."
+    ctaLabel="Je fais traiter une invasion de rats"
+    stampText="RATS • DÉRATISATION • 24H/24 • RATS • DÉRATISATION • 24H/24 •"
+  />
+
+  <ServiceLead
+    lead={`Les <strong>rats</strong> rongent, souillent et se reproduisent vite : câbles, denrées, isolants… il ne faut pas laisser l'infestation s'installer. SAS BONNY intervient 7j/7 dans l'Yonne pour une <a href="/deratisation">dératisation</a> efficace et raisonnée, chez les particuliers comme chez les professionnels.`}
+    image={imgRats}
+    imageAlt="Dégâts causés par des rongeurs, constatés lors d'une intervention SAS Bonny"
+    eyebrow="Deux espèces, deux stratégies"
+    title="Bien identifier pour bien traiter"
+    paras={[
+      "Le rat brun (surmulot) vit près du sol — caves, égouts, vides sanitaires — tandis que le rat noir grimpe et s'installe dans les combles et les charpentes. Cette différence de comportement conditionne l'emplacement des appâts et la méthode d'intervention.",
+      "Nous pratiquons la lutte raisonnée : un traitement dosé au plus juste, avec des postes d'appâtage sécurisés, dans le respect de l'animal et de la législation. Notre agrément Certibiocide garantit une intervention maîtrisée.",
+    ]}
+  />
+
+  <EnrichBlocks sections={ratsEnrich} />
+
+  <FinalCTA
+    eyebrow="Des rats chez vous ?"
+    title="Une dératisation *efficace*, une tranquillité retrouvée."
+    subtitle="On se déplace rapidement dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Dératiseur diplômé et assuré. Diagnostic offert."
+  />
+</Layout>

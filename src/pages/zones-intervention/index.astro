@@ -1,0 +1,136 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { villes } from '../../data/villes';
+---
+
+<Layout
+  title="Zones d'intervention — Yonne, Côte-d'Or, Aube & Nièvre"
+  description="SAS Bonny Thomas intervient dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre : Auxerre, Sens, Joigny, Avallon, Tonnerre, Chablis, Dijon, Troyes, Nevers… Dératisation, désinsectisation, désinfection, dépigeonnage."
+>
+  <ServiceHero
+    chip="Nos secteurs d'intervention"
+    titleBefore="Nos"
+    highlight="zones d'intervention"
+    titleAfter="dans 4 départements"
+    sub="Depuis notre base de Noyers-sur-Serein, nous intervenons 7j/7 dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Découvrez nos principales villes d'intervention."
+    ctaLabel="Je demande une intervention"
+    stampText="YONNE • CÔTE-D'OR • AUBE • NIÈVRE • YONNE • CÔTE-D'OR •"
+  />
+
+  <section class="zones">
+    <span class="zones__blob" aria-hidden="true"></span>
+    <div class="container zones__inner">
+      <header class="zones__head">
+        <span class="zones__eyebrow">Villes d'intervention</span>
+        <h2 class="zones__title">Une entreprise locale, une couverture large</h2>
+        <p class="zones__lead">
+          Particuliers, professionnels, collectivités et copropriétés : nous intervenons pour tous types de nuisibles dans nos principales villes d'intervention. Sélectionnez la vôtre pour en savoir plus.
+        </p>
+      </header>
+
+      <ul class="zones__grid">
+        {villes.map((v) => (
+          <li>
+            <a class="zone-card" href={`/zones-intervention/${v.slug}`}>
+              <span class="zone-card__mark" aria-hidden="true"></span>
+              <span class="zone-card__dept">{v.departement}</span>
+              <span class="zone-card__name">{v.nom}</span>
+              <span class="zone-card__cp">{v.cp}</span>
+              <span class="zone-card__link">
+                Voir la page
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCTA
+    eyebrow="Votre ville n'est pas listée ?"
+    title="Nous intervenons dans *toute* la région."
+    subtitle="Contactez-nous : depuis Noyers, nous couvrons l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Diagnostic offert."
+  />
+</Layout>
+
+<style>
+  .zones {
+    position: relative;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .zones__blob {
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    filter: blur(80px);
+    background: rgba(255, 207, 6, 0.16);
+    top: -80px; right: -60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .zones__inner { position: relative; z-index: 1; }
+  .zones__head { max-width: 760px; margin: 0 0 clamp(2rem, 4vw, 3rem); }
+  .zones__eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-green); background: rgba(255, 207, 6, 0.22);
+    padding: 0.4rem 0.85rem; border-radius: var(--r-pill); margin-bottom: 1rem;
+  }
+  .zones__title { font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; color: var(--color-ink); }
+  .zones__lead { margin-top: 1rem; font-size: 1.05rem; line-height: 1.75; color: var(--color-text); }
+
+  .zones__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+    padding: 0; margin: 0;
+  }
+  .zone-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-lg);
+    padding: 1.4rem 1.4rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    height: 100%;
+  }
+  .zone-card__mark {
+    position: absolute;
+    top: 0; left: 1.4rem;
+    width: 42px; height: 4px;
+    border-radius: 0 0 3px 3px;
+    background: var(--color-yellow);
+  }
+  .zone-card:hover {
+    transform: translateY(-5px);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .zone-card__dept { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-green); }
+  .zone-card__name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--color-ink); line-height: 1.15; }
+  .zone-card__cp { font-size: 0.85rem; color: var(--color-muted); }
+  .zone-card__link {
+    margin-top: 0.75rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.85rem; font-weight: 700; color: var(--color-green);
+  }
+  .zone-card__link svg { transition: transform 0.25s ease; }
+  .zone-card:hover .zone-card__link svg { transform: translateX(3px); }
+
+  @media (max-width: 900px) { .zones__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .zones__grid { grid-template-columns: 1fr; } }
+</style>

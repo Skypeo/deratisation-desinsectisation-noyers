@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgSouris from '../../assets/deratisation/IMG_20200403_150400_SAS_BONNY_d_gats_caus_s_par_des_rongeurs___Copie-307d860b-2880w.jpg';
+
+const sourisEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'La souris grise',
+    title: 'Petite, discrète… et très prolifique',
+    intro: "La souris domestique se faufile par le moindre interstice et se reproduit très vite. Comprendre son comportement est la clé d'un traitement efficace.",
+    items: [
+      { title: 'Un intrus minuscule', body: "Une souris passe par une ouverture de quelques millimètres. Elle s'installe dans les cloisons, meubles, faux plafonds et zones de stockage." },
+      { title: 'Une exploratrice curieuse', body: "Contrairement au rat, la souris grignote de nombreux points différents : le traitement repose sur une multiplication des postes." },
+      { title: 'Reconnaître sa présence', body: "Petites déjections, bruits nocturnes, emballages et fils rongés, odeur caractéristique : des indices que nous analysons au diagnostic." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques & dégâts',
+    title: "Pourquoi ne pas laisser les souris s'installer",
+    items: [
+      { title: 'Contamination alimentaire', body: "Les souris souillent les denrées et surfaces de leurs déjections et urines, avec un risque sanitaire réel." },
+      { title: 'Dégâts matériels', body: "Câbles, isolants, emballages, textiles rongés : une souris cause plus de dégâts qu'on ne l'imagine." },
+      { title: 'Reproduction éclair', body: "Une femelle peut donner plusieurs portées par an : quelques souris deviennent vite une population installée." },
+      { title: 'Nuisances au quotidien', body: "Bruits nocturnes, odeurs et traces : la présence de souris dégrade rapidement le confort d'un logement ou d'un local." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule un traitement des souris',
+    items: [
+      { title: 'Diagnostic', body: "Nous évaluons l'ampleur de l'infestation et repérons les zones de passage et de nidification." },
+      { title: 'Multiplication des postes', body: "La souris explorant de nombreux points, nous répartissons les postes d'appâtage sécurisés sur l'ensemble des zones concernées." },
+      { title: 'Traitement raisonné', body: "Nous utilisons des produits dosés avec précision, appliqués par un intervenant agréé Certibiocide." },
+      { title: 'Contrôle & colmatage', body: "Nous contrôlons l'efficacité et identifions les micro-accès à boucher pour éviter toute réinfestation." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Bon à savoir : la souris se glisse par des ouvertures minuscules. Le colmatage des accès est donc aussi important que le traitement lui-même. SAS BONNY, entreprise diplômée et agréée Certibiocide, associe traitement raisonné et conseils d'exclusion pour un résultat durable.",
+  },
+  {
+    type: 'checklist',
+    alt: true,
+    eyebrow: 'Prévention',
+    title: 'Éviter le retour des souris',
+    items: [
+      "Bouchez les moindres fissures, passages de gaines et interstices.",
+      "Stockez les aliments (y compris pour animaux) dans des contenants hermétiques.",
+      "Nettoyez régulièrement les zones de stockage et derrière l'électroménager.",
+      "Gérez déchets et miettes, ne laissez rien à disposition la nuit.",
+      "Vérifiez les zones peu fréquentées (caves, greniers, placards).",
+      "Agissez dès les premiers indices : la souris se reproduit vite.",
+    ],
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur le traitement des souris',
+    items: [
+      { q: 'Une souris, est-ce vraiment un problème ?', a: "Oui : la souris se reproduit très rapidement et contamine denrées et surfaces. Traiter dès les premiers signes évite qu'une souris isolée ne devienne une population installée." },
+      { q: 'Pourquoi faut-il plusieurs postes ?', a: "La souris explore de nombreux points sur un petit territoire. Multiplier les postes d'appâtage sécurisés augmente nettement l'efficacité du traitement." },
+      { q: 'Le traitement est-il sans danger à la maison ?', a: "Nous utilisons des postes verrouillés inaccessibles aux enfants et aux animaux domestiques, avec un dosage réalisé par un intervenant agréé Certibiocide." },
+      { q: "Comment éviter qu'elles reviennent ?", a: "Le colmatage des accès est essentiel : nous vous indiquons les points à boucher, en complément du traitement, pour un résultat durable." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Traitement des souris à Auxerre — Dératisation Yonne (89)"
+  description="SAS Bonny Thomas, dératiseur diplômé dans l'Yonne : traitement des souris rapide et raisonné, appâtage sécurisé et colmatage des accès, pour particuliers et professionnels."
+>
+  <ServiceHero
+    chip="Souris — dératisation professionnelle"
+    titleBefore="Traitement des"
+    highlight="souris"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Discrète et très prolifique, la souris s'installe vite. Nous éliminons l'infestation avec méthode, en lutte raisonnée, par un dératiseur diplômé et assuré."
+    ctaLabel="Je fais traiter une invasion de souris"
+    stampText="SOURIS • DÉRATISATION • 24H/24 • SOURIS • DÉRATISATION • 24H/24 •"
+  />
+
+  <ServiceLead
+    lead={`La <strong>souris</strong> se faufile par le moindre trou et se reproduit à grande vitesse : une présence discrète peut vite devenir une infestation. SAS BONNY intervient 7j/7 dans l'Yonne pour une <a href="/deratisation">dératisation</a> efficace et un colmatage des accès, chez les particuliers comme chez les professionnels.`}
+    image={imgSouris}
+    imageAlt="Dégâts de rongeurs constatés par SAS Bonny lors d'une intervention"
+    eyebrow="Un petit rongeur, un vrai enjeu"
+    title="Pourquoi la souris demande une méthode particulière"
+    paras={[
+      "Contrairement au rat, la souris grignote de multiples points sur un petit territoire et explore en permanence. C'est pourquoi le traitement repose sur une multiplication des postes d'appâtage sécurisés, répartis sur l'ensemble des zones concernées.",
+      "Parce qu'elle passe par des ouvertures minuscules, le colmatage des accès est aussi important que le traitement. Notre approche raisonnée, agréée Certibiocide, associe les deux pour un résultat durable.",
+    ]}
+  />
+
+  <EnrichBlocks sections={sourisEnrich} />
+
+  <FinalCTA
+    eyebrow="Des souris chez vous ?"
+    title="Une dératisation *efficace*, une tranquillité retrouvée."
+    subtitle="On se déplace rapidement dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Dératiseur diplômé et assuré. Diagnostic offert."
+  />
+</Layout>

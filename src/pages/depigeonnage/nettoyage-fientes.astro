@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgFientes from '../../assets/depigeonnage/IMG_20210514_093126_D_g_ts_fientes_pigeons-ceda9039-2880w.jpg';
+
+const fientesEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Pourquoi nettoyer',
+    title: 'Les fientes, un vrai problème sanitaire et technique',
+    items: [
+      { title: 'Risque sanitaire', body: "Les fientes séchées et les plumes peuvent véhiculer des agents pathogènes (ornithose-psittacose, salmonellose) et héberger des parasites." },
+      { title: 'Dégradation des matériaux', body: "Très acides, les fientes corrodent pierres, métaux et peintures et encrassent durablement les façades." },
+      { title: 'Obstruction & infiltrations', body: "Accumulées dans les gouttières et chéneaux, elles provoquent débordements et infiltrations." },
+      { title: 'Sécurité & salubrité', body: "Les surfaces couvertes de fientes deviennent glissantes et dégagent des odeurs : un enjeu dans les lieux recevant du public." },
+    ],
+  },
+  {
+    type: 'steps',
+    alt: true,
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule un nettoyage de fientes',
+    intro: "Le nettoyage des fientes exige des protections adaptées : c'est un travail de professionnel équipé, souvent réalisé en hauteur.",
+    items: [
+      { title: 'Diagnostic & sécurisation', body: "Nous évaluons les zones souillées, sécurisons l'accès et définissons les protections nécessaires." },
+      { title: 'Retrait des fientes & des nids', body: "Nous retirons fientes accumulées, nids et débris, à la nacelle 20 m si l'intervention se fait en hauteur." },
+      { title: 'Désinfection des surfaces', body: "Nous désinfectons les surfaces contaminées avec des produits professionnels pour assainir la zone." },
+      { title: 'Protection anti-pigeons', body: "Nous vous proposons, si besoin, la pose de pics ou de filets pour éviter que le problème ne réapparaisse." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Ne nettoyez pas des fientes accumulées sans protection : sèches, elles libèrent des poussières potentiellement contaminantes. SAS BONNY intervient avec les équipements de protection adaptés, retire, désinfecte, et sécurise durablement la zone.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur le nettoyage de fientes',
+    items: [
+      { q: 'Les fientes de pigeon sont-elles dangereuses ?', a: "Oui : très acides, elles dégradent les matériaux et peuvent véhiculer des agents pathogènes. Leur retrait doit être réalisé avec des protections adaptées." },
+      { q: 'Intervenez-vous en hauteur ?', a: "Oui, grâce à notre nacelle élévatrice de 20 m, nous nettoyons corniches, toitures, clochers et façades en toute sécurité." },
+      { q: 'Faut-il installer une protection après le nettoyage ?', a: "C'est vivement conseillé : sans dispositif anti-pigeons (pics ou filets), les fientes réapparaissent. Nous pouvons enchaîner nettoyage et protection." },
+      { q: 'Intervenez-vous pour les collectivités et copropriétés ?', a: "Oui, pour les particuliers comme pour les communes, copropriétés et bâtiments publics de l'Yonne et des départements limitrophes." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Nettoyage de fientes de pigeons à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas nettoie et désinfecte les fientes de pigeons dans l'Yonne : retrait, désinfection et protection, à la nacelle 20 m. Professionnel diplômé et assuré."
+>
+  <ServiceHero
+    chip="Nettoyage de fientes — hygiène & sécurité"
+    titleBefore="Nettoyage de"
+    highlight="fientes de pigeons"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Retrait, désinfection et sécurisation des zones souillées, à la nacelle 20 m. Un travail réalisé avec les protections adaptées, par un professionnel diplômé et assuré."
+    ctaLabel="Je demande un nettoyage de fientes"
+    stampText="FIENTES • DÉPIGEONNAGE • 24H/24 • FIENTES • DÉPIGEONNAGE •"
+  />
+
+  <ServiceLead
+    lead={`Les <strong>fientes de pigeons</strong> ne sont pas qu'inesthétiques : acides et potentiellement contaminantes, elles dégradent les bâtiments et présentent un risque sanitaire. SAS BONNY retire, désinfecte et sécurise, dans le cadre d'un <a href="/depigeonnage">dépigeonnage</a> complet.`}
+    image={imgFientes}
+    imageAlt="Dégâts causés par des fientes de pigeons, constatés par SAS Bonny"
+    eyebrow="Un enjeu sanitaire et technique"
+    title="Pourquoi confier le nettoyage à un professionnel"
+    paras={[
+      "Séchées, les fientes libèrent des poussières qui peuvent être contaminantes : les retirer sans protection est déconseillé. Nous intervenons avec les équipements adaptés, à la nacelle 20 m lorsque les zones sont en hauteur.",
+      "Après le retrait des fientes et des nids, nous désinfectons les surfaces avec des produits professionnels. Pour éviter que le problème ne revienne, nous pouvons enchaîner avec la pose de pics ou de filets anti-pigeons.",
+    ]}
+  />
+
+  <EnrichBlocks sections={fientesEnrich} />
+
+  <FinalCTA
+    eyebrow="Des fientes qui s'accumulent ?"
+    title="On nettoie, on désinfecte, on *sécurise*."
+    subtitle="Retrait et désinfection à la nacelle 20 m, par un professionnel diplômé et assuré. Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre."
+  />
+</Layout>

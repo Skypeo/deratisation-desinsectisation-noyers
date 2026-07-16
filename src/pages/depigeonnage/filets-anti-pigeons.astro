@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgFilets from '../../assets/depigeonnage/IMG_20201121_173301_SAS_BONNY_prestation_en_hauteur-1c5a0e21-2880w.jpg';
+
+const filetsEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    columns: 2,
+    eyebrow: 'Pourquoi les filets',
+    title: 'La protection anti-pigeons la plus complète',
+    intro: "Quand il s'agit de fermer un volume et d'empêcher durablement les pigeons de s'installer, le filet est la solution la plus efficace.",
+    items: [
+      { title: 'Une barrière totale', body: "Le filet ferme entièrement l'accès à une zone (cour, sous-toiture, clocher) : les pigeons ne peuvent plus s'y poser ni y nicher." },
+      { title: 'Discret et esthétique', body: "Tendu correctement, le filet est quasiment invisible à distance et préserve l'aspect du bâtiment." },
+      { title: 'Durable', body: "Résistant aux intempéries et aux UV, un filet bien posé protège votre bâtiment pendant de nombreuses années." },
+      { title: 'Adapté aux bâtiments complexes', body: "Églises, monuments, bâtiments industriels, copropriétés : le filet s'adapte aux configurations les plus techniques." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Où poser des filets',
+    title: 'Des installations sur mesure',
+    items: [
+      { title: 'Cours, patios & puits de lumière', body: "Fermeture des espaces ouverts où les pigeons se réfugient et nichent." },
+      { title: 'Clochers & églises', body: "Protection des abat-sons, ouvertures et charpentes, souvent très en hauteur." },
+      { title: 'Sous-toitures & charpentes', body: "Mise hors d'accès des combles et espaces sous toiture appréciés des pigeons." },
+      { title: 'Façades, balcons & enseignes', body: "Protection des rebords, loggias et zones de perchage sur les façades." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: 'Comment se déroule une pose de filets',
+    intro: "Nos poses se font souvent en hauteur : notre nacelle élévatrice de 20 m nous permet d'intervenir partout, en toute sécurité.",
+    items: [
+      { title: 'Diagnostic & métré', body: "Nous analysons le bâtiment, les zones à protéger et les points de fixation, puis nous dimensionnons le filet." },
+      { title: 'Nettoyage & désinfection', body: "Nous retirons fientes et nids et désinfectons les surfaces avant la pose, pour repartir sur une base saine." },
+      { title: 'Pose du filet', body: "Fixation d'un câble périphérique tendu et du filet, à la nacelle si nécessaire, pour une installation nette et résistante." },
+      { title: 'Contrôle de tension', body: "Nous vérifions la tension et les fixations pour garantir une protection durable et sans faille." },
+    ],
+  },
+  {
+    type: 'note',
+    text: "Méthode non létale : le filet anti-pigeons protège votre bâtiment sans nuire aux oiseaux, dans le respect de la réglementation. Le nettoyage préalable des fientes est réalisé avec les protections adaptées, et nos interventions en hauteur sont couvertes par les assurances.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur les filets anti-pigeons',
+    items: [
+      { q: 'Le filet est-il visible ?', a: "Tendu correctement, il est quasiment invisible à quelques mètres. L'objectif est de protéger le bâtiment sans en dénaturer l'aspect." },
+      { q: 'Combien de temps dure un filet ?', a: "Un filet de qualité, bien posé, résiste aux intempéries et aux UV pendant de nombreuses années." },
+      { q: 'Intervenez-vous sur les églises et bâtiments en hauteur ?', a: "Oui. Grâce à notre nacelle élévatrice de 20 m, nous posons des filets sur les clochers, monuments, bâtiments industriels et copropriétés, en toute sécurité." },
+      { q: 'Nettoyez-vous avant la pose ?', a: "Oui : le retrait des fientes et des nids et la désinfection des surfaces font partie de la prestation, avant l'installation du filet." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Pose de filets anti-pigeons à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas pose vos filets anti-pigeons dans l'Yonne : protection durable et discrète des cours, clochers, sous-toitures et façades, à la nacelle 20 m. Professionnel diplômé et assuré."
+>
+  <ServiceHero
+    chip="Filets anti-pigeons — pose professionnelle"
+    titleBefore="Pose de"
+    highlight="filets anti-pigeons"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="La protection la plus complète contre les pigeons : discrète, durable, adaptée aux bâtiments complexes. Pose à la nacelle 20 m, par un professionnel diplômé et assuré."
+    ctaLabel="Je demande une pose de filets"
+    stampText="FILETS • DÉPIGEONNAGE • 24H/24 • FILETS • DÉPIGEONNAGE •"
+  />
+
+  <ServiceLead
+    lead={`Pour empêcher durablement les pigeons de s'installer, le <strong>filet anti-pigeons</strong> est la solution la plus efficace : il ferme complètement un volume, sans nuire aux oiseaux. SAS BONNY réalise la pose en hauteur, à la nacelle, dans le cadre d'un <a href="/depigeonnage">dépigeonnage</a> complet.`}
+    image={imgFilets}
+    imageAlt="Pose de protection anti-pigeons en hauteur par SAS Bonny"
+    eyebrow="La solution la plus complète"
+    title="Fermer l'accès, durablement et discrètement"
+    paras={[
+      "Contrairement aux pics ou aux fils tendus qui protègent des rebords, le filet ferme tout un volume : cour intérieure, clocher, sous-toiture, façade. C'est la réponse idéale lorsque les pigeons nichent dans un espace ouvert.",
+      "Nous dimensionnons chaque filet sur mesure, nettoyons et désinfectons les surfaces avant la pose, puis installons un câble périphérique tendu et le filet — à la nacelle 20 m si nécessaire — pour une protection nette, résistante et quasiment invisible.",
+    ]}
+  />
+
+  <EnrichBlocks sections={filetsEnrich} />
+
+  <FinalCTA
+    eyebrow="Des pigeons à demeure ?"
+    title="Une protection *durable* et invisible."
+    subtitle="Pose de filets à la nacelle 20 m, par un professionnel diplômé et assuré. Diagnostic offert dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre."
+  />
+</Layout>

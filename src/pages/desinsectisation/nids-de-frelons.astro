@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceLead from '../../components/ServiceLead.astro';
+import EnrichBlocks from '../../components/EnrichBlocks.astro';
+import type { EnrichSection } from '../../components/EnrichBlocks.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+import imgFrelon from '../../assets/guepes_frelons/IMG_20201125_102130_SAS_BONNY_d_sinsectisation___retrait_d_un_nid_de_frelons_asiatiques-7df9d6ce-2880w.jpg';
+
+const frelonEnrich: EnrichSection[] = [
+  {
+    type: 'cards',
+    eyebrow: 'Bien identifier',
+    title: 'Frelon européen, frelon asiatique ou guêpe ?',
+    intro: "L'identification est la première étape : espèce, emplacement et taille du nid déterminent la technique et le moment d'intervention.",
+    items: [
+      { title: 'Le frelon européen', body: "Grand insecte brun et jaune, plutôt craintif. Il installe ses nids dans les arbres creux, les greniers ou sous les toitures. Utile à l'écosystème, il n'est détruit que lorsqu'il menace les habitants." },
+      { title: 'Le frelon asiatique', body: "Plus sombre, avec des pattes jaunes, il forme d'imposants nids sphériques, souvent très en hauteur. Espèce exotique envahissante, il représente une réelle menace pour les abeilles." },
+      { title: 'Frelon ou guêpe ?', body: "La guêpe est plus petite et niche volontiers dans le sol, les volets ou les cavités. La confusion est fréquente : notre diagnostic évite les erreurs de traitement." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Risques & dangers',
+    title: "Pourquoi ne jamais détruire un nid soi-même",
+    items: [
+      { title: 'Piqûres & risque allergique', body: "Les frelons piquent à plusieurs reprises et défendent activement leur nid. Chez les personnes sensibles, une piqûre peut provoquer une réaction allergique grave." },
+      { title: "Danger d'un nid à proximité", body: "Un nid près d'une entrée, d'une fenêtre ou d'un lieu de passage devient vite dangereux, surtout en fin d'été lorsque la colonie est la plus nombreuse." },
+      { title: 'Menace pour les abeilles', body: "Le frelon asiatique s'attaque aux ruches : sa présence est un enjeu pour les apiculteurs et la biodiversité locale." },
+      { title: "Nids en hauteur", body: "Beaucoup de nids se trouvent en hauteur (arbres, cheminées, toitures) : les atteindre sans matériel adapté expose à de graves accidents." },
+    ],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Notre méthode',
+    title: "Comment se déroule la destruction d'un nid",
+    intro: "Nous intervenons rapidement et en sécurité, avec l'équipement adapté à la hauteur et à l'espèce.",
+    items: [
+      { title: 'Repérage du nid', body: "Nous localisons précisément le nid, identifions l'espèce et évaluons l'accès et les risques pour définir la meilleure approche." },
+      { title: 'Approche sécurisée', body: "Selon la hauteur, nous intervenons à la perche télescopique ou depuis notre nacelle élévatrice de 20 m, en combinaison de protection intégrale." },
+      { title: 'Traitement & neutralisation', body: "Nous injectons un produit adapté au cœur du nid pour neutraliser la colonie rapidement et efficacement." },
+      { title: 'Retrait du nid', body: "Lorsque c'est possible, nous retirons le nid pour éviter qu'il n'attire d'autres insectes et pour supprimer tout risque résiduel." },
+      { title: 'Conseils de prévention', body: "Nous vous indiquons les gestes à adopter pour limiter le risque de réinstallation autour de votre habitation." },
+    ],
+  },
+  {
+    type: 'cards',
+    columns: 2,
+    alt: true,
+    eyebrow: 'Matériel & sécurité',
+    title: 'Un équipement à la hauteur du risque',
+    items: [
+      { title: 'Nacelle élévatrice de 20 m', body: "Pour atteindre en sécurité les nids situés dans les arbres, les cheminées ou en haut des bâtiments." },
+      { title: 'Perche télescopique injectrice', body: "Pour traiter à distance les nids difficiles d'accès sans s'exposer inutilement." },
+      { title: 'Combinaison de protection', body: "Un équipement intégral anti-piqûres indispensable pour intervenir sur une colonie en défense." },
+      { title: 'Produits professionnels', body: "Des insecticides adaptés, utilisés de façon raisonnée par un intervenant agréé Certibiocide." },
+    ],
+  },
+  {
+    type: 'checklist',
+    eyebrow: 'Prévention',
+    title: 'Limiter le risque autour de chez vous',
+    items: [
+      "Au printemps, surveillez l'apparition des nids primaires (taille d'une balle).",
+      "Inspectez cabanons, avant-toits, haies et arbres creux.",
+      "Ne bouchez jamais l'entrée d'un nid actif.",
+      "Gardez vos distances et n'agitez pas les abords d'un nid.",
+      "Limitez les sources de nourriture sucrée en extérieur en fin d'été.",
+      "Au moindre nid, faites appel à un professionnel équipé plutôt que d'intervenir seul.",
+    ],
+  },
+  {
+    type: 'note',
+    text: "Bon à savoir : le frelon asiatique est classé espèce exotique envahissante, et sa prolifération est surveillée. La destruction des nids de frelons et de guêpes n'est pas un geste anodin : elle exige un équipement de protection, un savoir-faire et le respect des règles de sécurité. SAS BONNY, entreprise diplômée, agréée Certibiocide et assurée, intervient dans les règles de l'art.",
+  },
+  {
+    type: 'faq',
+    alt: true,
+    eyebrow: 'Questions fréquentes',
+    title: 'Vos questions sur les nids de frelons',
+    items: [
+      { q: 'Intervenez-vous en urgence ?', a: "Oui, nous intervenons rapidement, 7j/7, car un nid de frelons proche d'une habitation présente un danger réel, surtout en fin de saison lorsque la colonie est la plus active." },
+      { q: 'Pouvez-vous atteindre un nid très en hauteur ?', a: "Oui. Grâce à notre nacelle élévatrice de 20 m et à nos perches télescopiques, nous traitons les nids situés dans les arbres, les cheminées ou en haut des façades en toute sécurité." },
+      { q: 'Quelle différence entre frelon et guêpe ?', a: "Le frelon est nettement plus grand ; le frelon asiatique se reconnaît à ses pattes jaunes et à son gros nid sphérique en hauteur. La guêpe, plus petite, niche souvent dans le sol ou les cavités. Notre diagnostic permet de traiter la bonne espèce, de la bonne manière." },
+      { q: 'Faut-il retirer le nid après traitement ?', a: "Lorsque c'est possible, nous retirons le nid pour supprimer tout risque résiduel et éviter qu'il n'attire d'autres insectes. Ce n'est pas toujours nécessaire selon l'emplacement." },
+      { q: 'Dans quel secteur intervenez-vous ?', a: "SAS BONNY intervient dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre, notamment à Auxerre, Avallon, Tonnerre, Chablis et les communes alentour." },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Destruction de nids de frelons à Auxerre — Yonne (89)"
+  description="SAS Bonny Thomas détruit vos nids de frelons (européens et asiatiques) dans l'Yonne. Intervention rapide et sécurisée à la nacelle 20 m, par un professionnel diplômé, agréé Certibiocide et assuré."
+>
+  <ServiceHero
+    chip="Frelons — intervention sécurisée"
+    titleBefore="Destruction de nids de"
+    highlight="frelons"
+    titleAfter="à Auxerre et dans l'Yonne"
+    sub="Frelon européen ou frelon asiatique, en hauteur ou difficile d'accès : nous intervenons rapidement et en sécurité, à la nacelle 20 m, dans le respect des règles de l'art."
+    ctaLabel="Je fais détruire un nid de frelons"
+    stampText="FRELONS • GUÊPES • 24H/24 • FRELONS • GUÊPES • 24H/24 •"
+  />
+
+  <ServiceLead
+    lead={`La <strong>destruction d'un nid de frelons</strong> ne s'improvise pas : ces insectes défendent leur colonie et peuvent piquer à plusieurs reprises. Qu'il s'agisse d'un frelon européen ou d'un frelon asiatique, mieux vaut confier l'intervention à un professionnel équipé. SAS BONNY intervient rapidement dans toute l'Yonne pour une <a href="/desinsectisation">désinsectisation</a> en toute sécurité.`}
+    image={imgFrelon}
+    imageAlt="Retrait d'un nid de frelons asiatiques par SAS Bonny, intervention en hauteur"
+    eyebrow="Un nid, deux espèces"
+    title="Frelon européen ou frelon asiatique ?"
+    paras={[
+      "Le frelon européen, plutôt craintif, installe son nid dans les arbres creux, les greniers ou sous les toitures. Le frelon asiatique, reconnaissable à ses pattes jaunes, construit d'imposants nids sphériques souvent très en hauteur et représente une menace pour les abeilles.",
+      "Dans les deux cas, l'intervention exige méthode et sécurité. Notre nacelle élévatrice de 20 m nous permet d'atteindre les nids les plus inaccessibles, tandis que notre agrément Certibiocide garantit un traitement maîtrisé et raisonné.",
+    ]}
+  />
+
+  <EnrichBlocks sections={frelonEnrich} />
+
+  <FinalCTA
+    eyebrow="Un nid de frelons chez vous ?"
+    title="Une intervention *rapide* et sécurisée."
+    subtitle="Ne prenez pas de risque : on se déplace vite dans l'Yonne, la Côte-d'Or, l'Aube et la Nièvre. Nacelle 20 m, professionnel diplômé et assuré. Diagnostic offert."
+  />
+</Layout>
